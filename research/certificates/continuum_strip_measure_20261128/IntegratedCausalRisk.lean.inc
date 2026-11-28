@@ -1,5 +1,5 @@
 /-! Continuum recovery via actual measurable error sets and product measure.
-    Candidate; compilation and axiom audit are required. Include after the
+    Candidate; compilation and dependency audit are required. Include after the
     existing continuum modules, with Mathlib.MeasureTheory.Measure.WithDensity
     imported at the top of the combined file. -/
 
