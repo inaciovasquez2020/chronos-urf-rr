@@ -31,17 +31,23 @@ jobs:
           test "$(git hash-object lake-manifest.json)" = 'e2aded49c555cbe902d362dae779e0933b6568e1'
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = '69cbc416b3f58ba11e331db067644d0508e78341'
           src=../continuum_strip_measure_20261128/ContinuumStripMeasure.lean
+          ramp=../continuum_strip_measure_20261128/PositivePartIntegral.lean
+          test "$(git hash-object "$src")" = 5b049da85947c65ed20ff37070f7526bfa542a17
+          test "$(git hash-object "$ramp")" = a4cb080c88bb431a1c860c6f119b454b792449db
           out="$RUNNER_TEMP/continuum-strip"
           mkdir -p "$out"
           git rev-parse HEAD > "$out/HEAD.txt"
-          sha256sum "$src" > "$out/SHA256SUMS"
+          sha256sum "$src" "$ramp" > "$out/SHA256SUMS"
           lake env lean "$src" 2>&1 | tee "$out/LEAN.log"
-          python3 - "$src" "$out/LEAN.log" <<'PY' | tee "$out/VERIFICATION.txt"
+          lake env lean "$ramp" 2>&1 | tee "$out/RAMP.log"
+          python3 - "$src" "$ramp" "$out/LEAN.log" "$out/RAMP.log" <<'PY' | tee "$out/VERIFICATION.txt"
           import pathlib, re, sys
-          src, log = (pathlib.Path(p).read_text() for p in sys.argv[1:])
+          strip, ramp, strip_log, ramp_log = (pathlib.Path(p).read_text() for p in sys.argv[1:])
+          src, log = strip + "\n" + ramp, strip_log + "\n" + ramp_log
           expected = {"Chronos.CosmologyBridge.Continuum." + n for n in [
               "measurableSet_stripRegion", "stripRegion_section",
-              "stripRegion_section_volume", "stripRegion_prod_volume_eq_lintegral"]}
+              "stripRegion_section_volume", "stripRegion_prod_volume_eq_lintegral",
+              "integral_positivePart"]}
           assert not re.search(r"\b(?:axiom|opaque|sorry|admit|native_decide)\b", src)
           assert not re.search(r"\b(?:sorryAx|error:|warning:)\b", log)
           found = {}
@@ -53,7 +59,7 @@ jobs:
               found[name] = set()
           assert set(found) == expected, found
           assert all(a <= {"propext", "Classical.choice", "Quot.sound"} for a in found.values()), found
-          print("AXIOM_AUDIT := PASS_4_OF_4")
+          print("AXIOM_AUDIT := PASS_5_OF_5")
           print("LEAN_COMPILATION := PASS")
           PY
           git diff --exit-code -- lake-manifest.json
