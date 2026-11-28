@@ -1,0 +1,65 @@
+name: continuum-strip-measure
+on:
+  pull_request:
+    paths:
+      - 'research/certificates/continuum_strip_measure_20261128/**'
+      - '.github/workflows/continuum-strip-measure.yml'
+permissions:
+  contents: read
+jobs:
+  continuum-strip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: research/certificates/cosmology_causal_projection
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Compile and audit exact head
+        working-directory: research/certificates/cosmology_causal_projection
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          test "$(head -n 1 lean-toolchain)" = 'leanprover/lean4:v4.29.0'
+          test "$(git hash-object lake-manifest.json)" = 'e2aded49c555cbe902d362dae779e0933b6568e1'
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = '69cbc416b3f58ba11e331db067644d0508e78341'
+          src=../continuum_strip_measure_20261128/ContinuumStripMeasure.lean
+          out="$RUNNER_TEMP/continuum-strip"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/HEAD.txt"
+          sha256sum "$src" > "$out/SHA256SUMS"
+          lake env lean "$src" 2>&1 | tee "$out/LEAN.log"
+          python3 - "$src" "$out/LEAN.log" <<'PY' | tee "$out/VERIFICATION.txt"
+          import pathlib, re, sys
+          src, log = (pathlib.Path(p).read_text() for p in sys.argv[1:])
+          expected = {"Chronos.CosmologyBridge.Continuum." + n for n in [
+              "measurableSet_stripRegion", "stripRegion_section",
+              "stripRegion_section_volume", "stripRegion_prod_volume_eq_lintegral"]}
+          assert not re.search(r"\b(?:axiom|opaque|sorry|admit|native_decide)\b", src)
+          assert not re.search(r"\b(?:sorryAx|error:|warning:)\b", log)
+          found = {}
+          for name, axioms in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", log):
+              assert name not in found
+              found[name] = {a.strip() for a in axioms.split(",") if a.strip()}
+          for name in re.findall(r"'([^']+)' does not depend on any axioms", log):
+              assert name not in found
+              found[name] = set()
+          assert set(found) == expected, found
+          assert all(a <= {"propext", "Classical.choice", "Quot.sound"} for a in found.values()), found
+          print("AXIOM_AUDIT := PASS_4_OF_4")
+          print("LEAN_COMPILATION := PASS")
+          PY
+          git diff --exit-code -- lake-manifest.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: continuum-strip-receipts
+          path: ${{ runner.temp }}/continuum-strip/
+          if-no-files-found: warn
