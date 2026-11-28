@@ -9,6 +9,7 @@ open scoped ENNReal
 namespace Chronos.CosmologyBridge.Continuum
 
 section ProductRisk
+open scoped Classical
 variable {A B : Type*} [MeasurableSpace A] [MeasurableSpace B]
 
 /-- D is the measurable visible decision region for predicting comparable.
