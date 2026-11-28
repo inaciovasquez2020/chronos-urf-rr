@@ -34,6 +34,8 @@ jobs:
           ramp=../continuum_strip_measure_20261128/PositivePartIntegral.lean
           closed=../continuum_strip_measure_20261128/StripAreaClosed.lean.inc
           normalized=../continuum_strip_measure_20261128/NormalizedStripMeasure.lean.inc
+          risk=../continuum_strip_measure_20261128/IntegratedCausalRisk.lean.inc
+          test "$(git hash-object "$risk")" = a23846d199216bd79b522f0cd0f149190fe81802
           test "$(git hash-object "$normalized")" = 383387274d40f74bd520511999f9921d0de24efd
           test "$(git hash-object "$closed")" = 648bc628df58bd039916c78dd6457a940df30de9
           test "$(git hash-object "$src")" = 5b049da85947c65ed20ff37070f7526bfa542a17
@@ -41,13 +43,14 @@ jobs:
           out="$RUNNER_TEMP/continuum-strip"
           mkdir -p "$out"
           git rev-parse HEAD > "$out/HEAD.txt"
-          sha256sum "$src" "$ramp" "$closed" "$normalized" > "$out/SHA256SUMS"
+          sha256sum "$src" "$ramp" "$closed" "$normalized" "$risk" > "$out/SHA256SUMS"
           {
-            printf '%s\n' 'import Mathlib.Analysis.SpecialFunctions.Integrals.Basic'
+            printf '%s\n' 'import Mathlib.Analysis.SpecialFunctions.Integrals.Basic' 'import Mathlib.MeasureTheory.Measure.WithDensity'
             cat "$src"
             sed '/^import /d' "$ramp"
             cat "$closed"
             cat "$normalized"
+            cat "$risk"
           } > "$out/Combined.lean"
           lake env lean "$out/Combined.lean" 2>&1 | tee "$out/LEAN.log"
           python3 - "$out/Combined.lean" "$out/LEAN.log" <<'PY' | tee "$out/VERIFICATION.txt"
@@ -58,7 +61,11 @@ jobs:
               "stripRegion_section_volume", "stripRegion_prod_volume_eq_lintegral",
               "integral_positivePart", "stripLength_eq_tails", "integral_shiftRamp",
               "integral_stripTail", "integral_stripLength_closed", "stripRegion_prod_volume_closed",
-              "hiddenRectangle_volume", "uniformHiddenPair_univ", "uniformHiddenPair_strip"]}
+              "hiddenRectangle_volume", "uniformHiddenPair_univ", "uniformHiddenPair_strip",
+              "measurableSet_decoderError", "decoderError_section", "measurableSet_optimalVisibleRegion",
+              "decoderError_prod_measure", "integrated_visible_bayes", "integrated_restricted_bayes",
+              "measurableSet_pairSupport", "measurableSet_pairCausal", "fullPairLaw_univ",
+              "fullPairLaw_integrated_bayes"]}
           assert not re.search(r"\b(?:axiom|opaque|sorry|admit|native_decide)\b", src)
           assert not re.search(r"\b(?:sorryAx|error:|warning:)\b", log)
           found = {}
@@ -70,7 +77,7 @@ jobs:
               found[name] = set()
           assert set(found) == expected, found
           assert all(a <= {"propext", "Classical.choice", "Quot.sound"} for a in found.values()), found
-          print("AXIOM_AUDIT := PASS_13_OF_13")
+          print("AXIOM_AUDIT := PASS_23_OF_23")
           print("LEAN_COMPILATION := PASS")
           PY
           git diff --exit-code -- lake-manifest.json
