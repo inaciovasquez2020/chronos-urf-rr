@@ -1,0 +1,17 @@
+EXCEPTIONAL_CASES := 8
+orthant_1 p= 1 q= 1 score= 5269/5600
+orthant_2 p= 1/2 q= 1/6 score= 583/4200
+orthant_3 p= 1/4 q= 1/36 score= 1567/100800
+orthant_4 p= 1/8 q= 1/216 score= 127/604800
+orthant_5 p= 1/16 q= 1/1296 score= 937/3628800
+L3_times_0_rays p= 8/35 q= 4/175 score= 67/5600
+L3_times_1_rays p= 4/35 q= 2/525 score= 1/16800
+L3_times_2_rays p= 2/35 q= 1/1575 score= 23/50400
+SHARP_GAP := 1/16800
+HIGH_RANK_P_BOUND := 65536/1594323
+RANK_TWO_CROSSCHECKS := 126
+HIGH_RANK_EXACT_CHECKS := 55
+SHARP_MIXTURE_CHECKS := 1001
+COMPUTATION := PASS_EXACT_RATIONAL
+LEAN := NOT_RUN
+INTRINSIC_SYMMETRIC_CONE_SELECTION := OPEN
