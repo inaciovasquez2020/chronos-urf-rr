@@ -20,6 +20,18 @@ python3 tools/holonomy/verify_s3_relative_conjugation.py
 
 **OPEN** — Match the coefficients of a specified 5D→4D reduction to a Chronos event observable, then compare its predictions with a matched four-dimensional model.
 
+## Continuum causal recovery — 2026-11-28 UTC
+
+**LEAN_VERIFIED — merged [PR #1401](https://github.com/inaciovasquez2020/chronos-urf-rr/pull/1401).** For the specified dimensionless weighted continuum event-pair law, the exact minimum risk over all measurable visible-only causal classifiers is attained and equals the normalized integral of the smaller of the comparable and noncomparable hidden-section masses. The law has strictly positive finite normalization for `0 ≤ ε < 1`. Every such classifier has error probability at least
+
+`R(D) ≥ 2^(-46) * ((1-ε)/(1+ε))^10 > 0`.
+
+- [IntegratedCausalRisk.lean.inc](https://github.com/inaciovasquez2020/chronos-urf-rr/blob/64fbf6662c16efdc395c83c2a29eaeac0afefa92/research/certificates/continuum_strip_measure_20261128/IntegratedCausalRisk.lean.inc): `Chronos.CosmologyBridge.Continuum.fullPairLaw_integrated_bayes`.
+- [QuantitativeCausalRisk.lean.inc](https://github.com/inaciovasquez2020/chronos-urf-rr/blob/64fbf6662c16efdc395c83c2a29eaeac0afefa92/research/certificates/continuum_strip_measure_20261128/QuantitativeCausalRisk.lean.inc): `fullPairBase_normalization_nondegenerate`, `fullPairLaw_probability`, `fullPairLaw_every_decoder_lower`, `fullPairLaw_every_decoder_positive`.
+- [Exact-head Linux verification receipt](https://github.com/inaciovasquez2020/chronos-urf-rr/actions/runs/46186532041/job/141107594037): Lean 4.29.0; mathlib `69cbc416b3f58ba11e331db067644d0508e78341`; 34/34 declarations audited, only propext, Classical.choice, Quot.sound; all four pre-merge workflows passed. Verified head `2b45fb3205f7e85de47c7938ea29624d2dcca4b7`, merged commit `64fbf6662c16efdc395c83c2a29eaeac0afefa92`; seven added files and two dependency files byte-identical after merge. Nonblocking linter warnings remain.
+
+**Scope:** This is a measure-theoretic impossibility result in the defined model, not empirical evidence of a fifth dimension, a universal physical law, or an established novelty claim. Formal reduction from the original metric, identification with physical independent event sampling, the connection of the strip formula to the full integrated expression, independent review and empirical validation remain OPEN. The November 27 records below are historical checkpoints; their continuum-measure status is superseded for this specific law. No portfolio-wide theorem-status promotion.
+
 ## Four-event Minkowski probability — 2026-11-27 UTC
 
 [Mac-verified checkpoint (draft PR #1398, pinned revision)](https://github.com/inaciovasquez2020/chronos-urf-rr/blob/e6945b6946f500f917c8b427df411a0e796851b7/research/certificates/p42_physical_checkpoint_20261127/README.md): four IID uniform events in a unit Alexandrov interval in 3+1-dimensional Minkowski spacetime. The candidate probability that the first two elements of a uniformly selected linear extension are comparable is `p42 = 32*pi^2/7 - 13239637/294000`.
