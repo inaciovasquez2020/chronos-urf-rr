@@ -54,13 +54,13 @@ private theorem small_event_support (s x y z h : ℝ)
     (hz : z ∈ Icc (-1/32 : ℝ) (1/32))
     (hh : h ∈ Icc (-1/2 : ℝ) (1/2)) :
     |s| ≤ 1 ∧ x^2+y^2+z^2+h^2 ≤ (1-|s|)^2 := by
-  have hs' : |s| ≤ 3/8 := abs_le.mpr hs
+  have hs' : |s| ≤ 3/8 := abs_le.mpr ⟨by linarith [hs.1], hs.2⟩
   have hlow : (5/8 : ℝ)^2 ≤ (1-|s|)^2 := by
     nlinarith [mul_nonneg (show 0 ≤ 3/8-|s| by linarith)
       (show 0 ≤ 1-|s|+5/8 by linarith)]
   exact ⟨by linarith, by
-    nlinarith [sq_upper x (1/32) hx.1 hx.2, sq_upper y (1/32) hy.1 hy.2,
-      sq_upper z (1/32) hz.1 hz.2, sq_upper h (1/2) hh.1 hh.2]⟩
+    nlinarith [sq_upper x (1/32) (by linarith [hx.1]) hx.2, sq_upper y (1/32) (by linarith [hy.1]) hy.2,
+      sq_upper z (1/32) (by linarith [hz.1]) hz.2, sq_upper h (1/2) (by linarith [hh.1]) hh.2]⟩
 
 theorem small_near_subset_causal :
     smallVisibleBox ×ˢ nearHiddenBox ⊆ pairSupport ∩ pairCausal := by
