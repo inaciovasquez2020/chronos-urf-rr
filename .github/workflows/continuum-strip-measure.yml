@@ -35,6 +35,8 @@ jobs:
           closed=../continuum_strip_measure_20261128/StripAreaClosed.lean.inc
           normalized=../continuum_strip_measure_20261128/NormalizedStripMeasure.lean.inc
           risk=../continuum_strip_measure_20261128/IntegratedCausalRisk.lean.inc
+          quantitative=../continuum_strip_measure_20261128/QuantitativeCausalRisk.lean.inc
+          test "$(git hash-object "$quantitative")" = 958994c28bbe915a56ffc88e6e98a38bdb281ad5
           test "$(git hash-object "$risk")" = a23846d199216bd79b522f0cd0f149190fe81802
           test "$(git hash-object "$normalized")" = 383387274d40f74bd520511999f9921d0de24efd
           test "$(git hash-object "$closed")" = 648bc628df58bd039916c78dd6457a940df30de9
@@ -43,7 +45,7 @@ jobs:
           out="$RUNNER_TEMP/continuum-strip"
           mkdir -p "$out"
           git rev-parse HEAD > "$out/HEAD.txt"
-          sha256sum "$src" "$ramp" "$closed" "$normalized" "$risk" > "$out/SHA256SUMS"
+          sha256sum "$src" "$ramp" "$closed" "$normalized" "$risk" "$quantitative" > "$out/SHA256SUMS"
           {
             printf '%s\n' 'import Mathlib.Analysis.SpecialFunctions.Integrals.Basic' 'import Mathlib.MeasureTheory.Measure.WithDensity'
             cat "$src"
@@ -53,9 +55,11 @@ jobs:
             cat "$risk"
           } > "$out/Combined.lean"
           lake env lean "$out/Combined.lean" 2>&1 | tee "$out/LEAN.log"
-          python3 - "$out/Combined.lean" "$out/LEAN.log" <<'PY' | tee "$out/VERIFICATION.txt"
+          cat > "$out/audit.py" <<'PY'
           import pathlib, re, sys
-          src, log = (pathlib.Path(p).read_text() for p in sys.argv[1:])
+          src, log = (pathlib.Path(p).read_text() for p in sys.argv[1:3])
+          stage = int(sys.argv[3])
+          assert stage in (23, 34)
           expected = {"Chronos.CosmologyBridge.Continuum." + n for n in [
               "measurableSet_stripRegion", "stripRegion_section",
               "stripRegion_section_volume", "stripRegion_prod_volume_eq_lintegral",
@@ -66,6 +70,14 @@ jobs:
               "decoderError_prod_measure", "integrated_visible_bayes", "integrated_restricted_bayes",
               "measurableSet_pairSupport", "measurableSet_pairCausal", "fullPairLaw_univ",
               "fullPairLaw_integrated_bayes"]}
+          if stage == 34:
+              expected.update("Chronos.CosmologyBridge.Continuum." + n for n in [
+                  "pairSupport_subset_largeBox", "small_near_subset_causal",
+                  "small_far_subset_noncausal", "visibleWeight_bounds",
+                  "fullPairBase_normalization_bounds", "fullPairBase_normalization_nondegenerate",
+                  "fullPairLaw_probability", "riskNumerator_lower", "optimal_risk_quantitative",
+                  "fullPairLaw_every_decoder_lower", "fullPairLaw_every_decoder_positive"])
+          assert len(expected) == stage
           assert not re.search(r"\b(?:axiom|opaque|sorry|admit|native_decide)\b", src)
           assert not re.search(r"\b(?:sorryAx|error:|warning:)\b", log)
           found = {}
@@ -77,9 +89,14 @@ jobs:
               found[name] = set()
           assert set(found) == expected, found
           assert all(a <= {"propext", "Classical.choice", "Quot.sound"} for a in found.values()), found
-          print("AXIOM_AUDIT := PASS_23_OF_23")
+          print(f"AXIOM_AUDIT := PASS_{stage}_OF_{stage}")
           print("LEAN_COMPILATION := PASS")
           PY
+          python3 "$out/audit.py" "$out/Combined.lean" "$out/LEAN.log" 23 | tee "$out/INTEGRATED_VERIFICATION.txt"
+          cp "$out/Combined.lean" "$out/Quantitative.lean"
+          cat "$quantitative" >> "$out/Quantitative.lean"
+          lake env lean "$out/Quantitative.lean" 2>&1 | tee "$out/QUANTITATIVE.log"
+          python3 "$out/audit.py" "$out/Quantitative.lean" "$out/QUANTITATIVE.log" 34 | tee "$out/VERIFICATION.txt"
           git diff --exit-code -- lake-manifest.json
       - uses: actions/upload-artifact@v4
         if: always()
