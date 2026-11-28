@@ -36,7 +36,7 @@ jobs:
           normalized=../continuum_strip_measure_20261128/NormalizedStripMeasure.lean.inc
           risk=../continuum_strip_measure_20261128/IntegratedCausalRisk.lean.inc
           quantitative=../continuum_strip_measure_20261128/QuantitativeCausalRisk.lean.inc
-          test "$(git hash-object "$quantitative")" = 1d1a1bc79d6c6e0505bb305df3abe671c8ce6b55
+          test "$(git hash-object "$quantitative")" = de87d240b5edb056410405b4111924d55692b249
           test "$(git hash-object "$risk")" = e06d6787d4e3a49d9da4e8a3fc850224844add0d
           test "$(git hash-object "$normalized")" = 383387274d40f74bd520511999f9921d0de24efd
           test "$(git hash-object "$closed")" = 648bc628df58bd039916c78dd6457a940df30de9
