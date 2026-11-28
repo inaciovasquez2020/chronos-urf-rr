@@ -73,6 +73,7 @@ theorem integrated_visible_bayes (μ : Measure A) (ν : Measure B) [SFinite ν]
     rw [decoderError_prod_measure μ ν hC hN hD]
     apply lintegral_mono
     intro x
+    dsimp only
     by_cases hx : x ∈ D
     · rw [if_pos hx]
       exact min_le_right _ _
