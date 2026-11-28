@@ -34,7 +34,7 @@ jobs:
           ramp=../continuum_strip_measure_20261128/PositivePartIntegral.lean
           closed=../continuum_strip_measure_20261128/StripAreaClosed.lean.inc
           normalized=../continuum_strip_measure_20261128/NormalizedStripMeasure.lean.inc
-          test "$(git hash-object "$normalized")" = bedf11815f5d166c18cff70e605bd39f03c629b3
+          test "$(git hash-object "$normalized")" = 383387274d40f74bd520511999f9921d0de24efd
           test "$(git hash-object "$closed")" = 648bc628df58bd039916c78dd6457a940df30de9
           test "$(git hash-object "$src")" = 5b049da85947c65ed20ff37070f7526bfa542a17
           test "$(git hash-object "$ramp")" = a4cb080c88bb431a1c860c6f119b454b792449db
