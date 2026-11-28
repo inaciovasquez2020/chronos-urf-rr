@@ -32,22 +32,29 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = '69cbc416b3f58ba11e331db067644d0508e78341'
           src=../continuum_strip_measure_20261128/ContinuumStripMeasure.lean
           ramp=../continuum_strip_measure_20261128/PositivePartIntegral.lean
+          closed=../continuum_strip_measure_20261128/StripAreaClosed.lean.inc
+          test "$(git hash-object "$closed")" = 648bc628df58bd039916c78dd6457a940df30de9
           test "$(git hash-object "$src")" = 5b049da85947c65ed20ff37070f7526bfa542a17
           test "$(git hash-object "$ramp")" = a4cb080c88bb431a1c860c6f119b454b792449db
           out="$RUNNER_TEMP/continuum-strip"
           mkdir -p "$out"
           git rev-parse HEAD > "$out/HEAD.txt"
-          sha256sum "$src" "$ramp" > "$out/SHA256SUMS"
-          lake env lean "$src" 2>&1 | tee "$out/LEAN.log"
-          lake env lean "$ramp" 2>&1 | tee "$out/RAMP.log"
-          python3 - "$src" "$ramp" "$out/LEAN.log" "$out/RAMP.log" <<'PY' | tee "$out/VERIFICATION.txt"
+          sha256sum "$src" "$ramp" "$closed" > "$out/SHA256SUMS"
+          {
+            printf '%s\n' 'import Mathlib.Analysis.SpecialFunctions.Integrals.Basic'
+            cat "$src"
+            sed '/^import /d' "$ramp"
+            cat "$closed"
+          } > "$out/Combined.lean"
+          lake env lean "$out/Combined.lean" 2>&1 | tee "$out/LEAN.log"
+          python3 - "$out/Combined.lean" "$out/LEAN.log" <<'PY' | tee "$out/VERIFICATION.txt"
           import pathlib, re, sys
-          strip, ramp, strip_log, ramp_log = (pathlib.Path(p).read_text() for p in sys.argv[1:])
-          src, log = strip + "\n" + ramp, strip_log + "\n" + ramp_log
+          src, log = (pathlib.Path(p).read_text() for p in sys.argv[1:])
           expected = {"Chronos.CosmologyBridge.Continuum." + n for n in [
               "measurableSet_stripRegion", "stripRegion_section",
               "stripRegion_section_volume", "stripRegion_prod_volume_eq_lintegral",
-              "integral_positivePart"]}
+              "integral_positivePart", "stripLength_eq_tails", "integral_shiftRamp",
+              "integral_stripTail", "integral_stripLength_closed", "stripRegion_prod_volume_closed"]}
           assert not re.search(r"\b(?:axiom|opaque|sorry|admit|native_decide)\b", src)
           assert not re.search(r"\b(?:sorryAx|error:|warning:)\b", log)
           found = {}
@@ -59,7 +66,7 @@ jobs:
               found[name] = set()
           assert set(found) == expected, found
           assert all(a <= {"propext", "Classical.choice", "Quot.sound"} for a in found.values()), found
-          print("AXIOM_AUDIT := PASS_5_OF_5")
+          print("AXIOM_AUDIT := PASS_10_OF_10")
           print("LEAN_COMPILATION := PASS")
           PY
           git diff --exit-code -- lake-manifest.json
