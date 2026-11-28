@@ -224,6 +224,7 @@ private theorem small_weighted_lower (e : ℝ) (he : 0 ≤ e) (he1 : e < 1) :
 private theorem large_weighted_upper (e : ℝ) (he : 0 ≤ e) (he1 : e < 1) :
     weightedVisibleVolume e largeVisibleBox ≤ ENNReal.ofReal (weightUpper e * 2^8) := by
   have h := (weighted_box_bounds e he he1 largeVisibleBox measurable_largeVisibleBox large_times).2
+  have hp : 0 < 1-e := sub_pos.mpr he1
   rw [largeVisibleBox_volume, ← ENNReal.ofReal_mul (by unfold weightUpper; positivity)] at h
   exact h
 
@@ -251,6 +252,7 @@ theorem fullPairBase_normalization_bounds (e : ℝ) (he : 0 ≤ e) (he1 : e < 1)
         rw [largeHiddenBox_volume]
         exact mul_le_mul_right' (large_weighted_upper e he he1) _
       _ = ENNReal.ofReal (weightUpper e * 2^10) := by
+        have hp : 0 < 1-e := sub_pos.mpr he1
         rw [← ENNReal.ofReal_mul (by unfold weightUpper; positivity)]
         congr 1 <;> ring
 
