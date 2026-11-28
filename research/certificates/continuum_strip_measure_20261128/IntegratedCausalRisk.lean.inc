@@ -64,11 +64,11 @@ theorem integrated_visible_bayes (μ : Measure A) (ν : Measure B) [SFinite ν]
   · rw [decoderError_prod_measure μ ν hC hN (measurableSet_optimalVisibleRegion ν hC hN)]
     apply lintegral_congr
     intro x
-    change (if ν (Prod.mk x ⁻¹' N) ≤ ν (Prod.mk x ⁻¹' C) then
-      ν (Prod.mk x ⁻¹' N) else ν (Prod.mk x ⁻¹' C)) = _
     by_cases h : ν (Prod.mk x ⁻¹' N) ≤ ν (Prod.mk x ⁻¹' C)
-    · rw [if_pos h, min_eq_right h]
-    · rw [if_neg h, min_eq_left (le_of_not_ge h)]
+    · have hx : x ∈ optimalVisibleRegion ν C N := h
+      rw [if_pos hx, min_eq_right h]
+    · have hx : x ∉ optimalVisibleRegion ν C N := h
+      rw [if_neg hx, min_eq_left (le_of_not_ge h)]
   · rintro r ⟨D,hD,rfl⟩
     rw [decoderError_prod_measure μ ν hC hN hD]
     apply lintegral_mono
