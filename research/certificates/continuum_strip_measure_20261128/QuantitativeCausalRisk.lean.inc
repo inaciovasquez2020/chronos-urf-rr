@@ -65,17 +65,17 @@ private theorem small_event_support (s x y z h : ℝ)
 theorem small_near_subset_causal :
     smallVisibleBox ×ˢ nearHiddenBox ⊆ pairSupport ∩ pairCausal := by
   rintro ⟨⟨⟨s,x,y,z⟩,⟨t,X,Y,Z⟩⟩,⟨h,k⟩⟩ hm
-  change ((s ∈ Icc (-3/8 : ℝ) (-1/8) ∧ x ∈ Icc (-1/32 : ℝ) (1/32) ∧
-    y ∈ Icc (-1/32 : ℝ) (1/32) ∧ z ∈ Icc (-1/32 : ℝ) (1/32)) ∧
-    (t ∈ Icc (1/8 : ℝ) (3/8) ∧ X ∈ Icc (-1/32 : ℝ) (1/32) ∧
-    Y ∈ Icc (-1/32 : ℝ) (1/32) ∧ Z ∈ Icc (-1/32 : ℝ) (1/32))) ∧
+  change ((s ∈ Icc (-3/8 : ℝ) (-1/8) ∧ x ∈ Icc (-(1/32) : ℝ) (1/32) ∧
+    y ∈ Icc (-(1/32) : ℝ) (1/32) ∧ z ∈ Icc (-(1/32) : ℝ) (1/32)) ∧
+    (t ∈ Icc (1/8 : ℝ) (3/8) ∧ X ∈ Icc (-(1/32) : ℝ) (1/32) ∧
+    Y ∈ Icc (-(1/32) : ℝ) (1/32) ∧ Z ∈ Icc (-(1/32) : ℝ) (1/32))) ∧
     (h ∈ Icc (-1/32 : ℝ) (1/32) ∧ k ∈ Icc (-1/32 : ℝ) (1/32)) at hm
   obtain ⟨⟨⟨hs,hx,hy,hz⟩,⟨ht,hX,hY,hZ⟩⟩,hh,hk⟩ := hm
   have hp := small_event_support s x y z h
-    ⟨hs.1,by linarith [hs.2]⟩ hx hy hz
+    ⟨hs.1,by linarith [hs.2]⟩ ⟨by linarith [hx.1], hx.2⟩ ⟨by linarith [hy.1], hy.2⟩ ⟨by linarith [hz.1], hz.2⟩
     ⟨by linarith [hh.1],by linarith [hh.2]⟩
   have hq := small_event_support t X Y Z k
-    ⟨by linarith [ht.1],ht.2⟩ hX hY hZ
+    ⟨by linarith [ht.1],ht.2⟩ ⟨by linarith [hX.1], hX.2⟩ ⟨by linarith [hY.1], hY.2⟩ ⟨by linarith [hZ.1], hZ.2⟩
     ⟨by linarith [hk.1],by linarith [hk.2]⟩
   refine ⟨⟨⟨hp,hq.1⟩,hq.2⟩,?_⟩
   change (x-X)^2+(y-Y)^2+(z-Z)^2+(h-k)^2 ≤ (s-t)^2
