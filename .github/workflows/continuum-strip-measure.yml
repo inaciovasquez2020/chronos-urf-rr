@@ -1,0 +1,106 @@
+name: continuum-strip-measure
+on:
+  pull_request:
+    paths:
+      - 'research/certificates/continuum_strip_measure_20261128/**'
+      - '.github/workflows/continuum-strip-measure.yml'
+permissions:
+  contents: read
+jobs:
+  continuum-strip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: research/certificates/cosmology_causal_projection
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Compile and audit exact head
+        working-directory: research/certificates/cosmology_causal_projection
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          test "$(head -n 1 lean-toolchain)" = 'leanprover/lean4:v4.29.0'
+          test "$(git hash-object lake-manifest.json)" = 'e2aded49c555cbe902d362dae779e0933b6568e1'
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = '69cbc416b3f58ba11e331db067644d0508e78341'
+          src=../continuum_strip_measure_20261128/ContinuumStripMeasure.lean
+          ramp=../continuum_strip_measure_20261128/PositivePartIntegral.lean
+          closed=../continuum_strip_measure_20261128/StripAreaClosed.lean.inc
+          normalized=../continuum_strip_measure_20261128/NormalizedStripMeasure.lean.inc
+          risk=../continuum_strip_measure_20261128/IntegratedCausalRisk.lean.inc
+          quantitative=../continuum_strip_measure_20261128/QuantitativeCausalRisk.lean.inc
+          test "$(git hash-object "$quantitative")" = de87d240b5edb056410405b4111924d55692b249
+          test "$(git hash-object "$risk")" = e06d6787d4e3a49d9da4e8a3fc850224844add0d
+          test "$(git hash-object "$normalized")" = 383387274d40f74bd520511999f9921d0de24efd
+          test "$(git hash-object "$closed")" = 648bc628df58bd039916c78dd6457a940df30de9
+          test "$(git hash-object "$src")" = 5b049da85947c65ed20ff37070f7526bfa542a17
+          test "$(git hash-object "$ramp")" = a4cb080c88bb431a1c860c6f119b454b792449db
+          out="$RUNNER_TEMP/continuum-strip"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/HEAD.txt"
+          sha256sum "$src" "$ramp" "$closed" "$normalized" "$risk" "$quantitative" > "$out/SHA256SUMS"
+          {
+            printf '%s\n' 'import Mathlib.Analysis.SpecialFunctions.Integrals.Basic' 'import Mathlib.MeasureTheory.Measure.WithDensity'
+            cat "$src"
+            sed '/^import /d' "$ramp"
+            cat "$closed"
+            cat "$normalized"
+            cat "$risk"
+          } > "$out/Combined.lean"
+          lake env lean "$out/Combined.lean" 2>&1 | tee "$out/LEAN.log"
+          cat > "$out/audit.py" <<'PY'
+          import pathlib, re, sys
+          src, log = (pathlib.Path(p).read_text() for p in sys.argv[1:3])
+          stage = int(sys.argv[3])
+          assert stage in (23, 34)
+          expected = {"Chronos.CosmologyBridge.Continuum." + n for n in [
+              "measurableSet_stripRegion", "stripRegion_section",
+              "stripRegion_section_volume", "stripRegion_prod_volume_eq_lintegral",
+              "integral_positivePart", "stripLength_eq_tails", "integral_shiftRamp",
+              "integral_stripTail", "integral_stripLength_closed", "stripRegion_prod_volume_closed",
+              "hiddenRectangle_volume", "uniformHiddenPair_univ", "uniformHiddenPair_strip",
+              "measurableSet_decoderError", "decoderError_section", "measurableSet_optimalVisibleRegion",
+              "decoderError_prod_measure", "integrated_visible_bayes", "integrated_restricted_bayes",
+              "measurableSet_pairSupport", "measurableSet_pairCausal", "fullPairLaw_univ",
+              "fullPairLaw_integrated_bayes"]}
+          if stage == 34:
+              expected.update("Chronos.CosmologyBridge.Continuum." + n for n in [
+                  "pairSupport_subset_largeBox", "small_near_subset_causal",
+                  "small_far_subset_noncausal", "visibleWeight_bounds",
+                  "fullPairBase_normalization_bounds", "fullPairBase_normalization_nondegenerate",
+                  "fullPairLaw_probability", "riskNumerator_lower", "optimal_risk_quantitative",
+                  "fullPairLaw_every_decoder_lower", "fullPairLaw_every_decoder_positive"])
+          assert len(expected) == stage
+          assert not re.search(r"\b(?:axiom|opaque|sorry|admit|native_decide)\b", src)
+          assert not re.search(r"\b(?:sorryAx|error:|warning:)\b", log)
+          found = {}
+          for name, axioms in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", log):
+              assert name not in found
+              found[name] = {a.strip() for a in axioms.split(",") if a.strip()}
+          for name in re.findall(r"'([^']+)' does not depend on any axioms", log):
+              assert name not in found
+              found[name] = set()
+          assert set(found) == expected, found
+          assert all(a <= {"propext", "Classical.choice", "Quot.sound"} for a in found.values()), found
+          print(f"AXIOM_AUDIT := PASS_{stage}_OF_{stage}")
+          print("LEAN_COMPILATION := PASS")
+          PY
+          python3 "$out/audit.py" "$out/Combined.lean" "$out/LEAN.log" 23 | tee "$out/INTEGRATED_VERIFICATION.txt"
+          cp "$out/Combined.lean" "$out/Quantitative.lean"
+          cat "$quantitative" >> "$out/Quantitative.lean"
+          lake env lean "$out/Quantitative.lean" 2>&1 | tee "$out/QUANTITATIVE.log"
+          python3 "$out/audit.py" "$out/Quantitative.lean" "$out/QUANTITATIVE.log" 34 | tee "$out/VERIFICATION.txt"
+          git diff --exit-code -- lake-manifest.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: continuum-strip-receipts
+          path: ${{ runner.temp }}/continuum-strip/
+          if-no-files-found: warn
