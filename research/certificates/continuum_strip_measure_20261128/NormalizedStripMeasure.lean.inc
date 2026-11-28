@@ -27,7 +27,7 @@ theorem uniformHiddenPair_univ (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
   rw [uniformHiddenPair, Measure.smul_apply, smul_eq_mul,
     Measure.restrict_apply MeasurableSet.univ, Set.univ_inter,
     hiddenRectangle_volume a b ha.le hb.le]
-  exact ENNReal.inv_mul_cancel (by simp [ne_of_gt h]) ENNReal.ofReal_ne_top
+  exact ENNReal.inv_mul_cancel (ENNReal.ofReal_ne_zero_iff.mpr h) ENNReal.ofReal_ne_top
 
 theorem uniformHiddenPair_strip (a b d : ℝ)
     (ha : 0 < a) (hb : 0 < b) (hd : 0 ≤ d) :
