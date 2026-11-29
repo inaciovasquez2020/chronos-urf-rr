@@ -1,0 +1,11 @@
+'Chronos.ContinuumCertificate.anchorRead_eq_signedInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.targetRead_eq_signedInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.volumeGram_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.volumeFeatures_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.observedSignedMatrix_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.volumeGram_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.volumeFeatures_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.observedSignedMatrix_continuousAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.sqrt_intervalMass_of_timelike' depends on axioms: [propext, Classical.choice, Quot.sound]

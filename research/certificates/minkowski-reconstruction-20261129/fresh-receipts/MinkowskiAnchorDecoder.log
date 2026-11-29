@@ -1,0 +1,6 @@
+'Chronos.ContinuumCertificate.frameGram_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.frameGram_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.frameGram_det_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.signedInterval_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.decodeSignedPair_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.decodeSignedPair_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]

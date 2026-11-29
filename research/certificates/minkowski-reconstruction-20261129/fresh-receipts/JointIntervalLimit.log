@@ -1,0 +1,3 @@
+'Chronos.ContinuumCertificate.joint_interval_volume_test_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

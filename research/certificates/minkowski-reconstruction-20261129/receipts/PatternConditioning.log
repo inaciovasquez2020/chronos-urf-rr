@@ -1,0 +1,4 @@
+'Chronos.ContinuumCertificate.finite_pattern_conditioning_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.order_pattern_distinct_conditioning_tv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

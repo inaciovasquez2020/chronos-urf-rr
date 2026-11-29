@@ -1,0 +1,4 @@
+'Chronos.ContinuumCertificate.uniformVertex_sampleLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.distinctSamples_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.uniform_distinct_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.normalized_uniform_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Chronos.ContinuumCertificate.ennreal_maximal_pattern_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

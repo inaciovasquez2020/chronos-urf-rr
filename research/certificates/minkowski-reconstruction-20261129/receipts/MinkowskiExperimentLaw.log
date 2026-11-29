@@ -1,0 +1,11 @@
+'Chronos.ContinuumCertificate.split_join_anchor_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.joinAnchorEndpoints_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.splitAnchorEndpoints_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.joinAnchorEndpoints_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.splitAnchorEndpoints_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

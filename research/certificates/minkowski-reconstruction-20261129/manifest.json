@@ -1,0 +1,482 @@
+{
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "dependency_pins": {
+    "mathlib": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+    "plausible": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+    "LeanSearchClient": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+    "importGraph": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+    "proofwidgets": "c04225ee7c0585effbd933662b3151f01b600e40",
+    "aesop": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+    "Qq": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+    "batteries": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+    "Cli": "55c37290ff6186e2e965d68cf853a57c0702db82"
+  },
+  "reported_cumulative_checkpoint": 182,
+  "final_declarations_verified": 6,
+  "local_dependency_modules": 37,
+  "replay_order": [
+    "FiniteCoupling",
+    "PatternWeights",
+    "MeasureLifting",
+    "MeasureProbeTail",
+    "IntegratedBound",
+    "IIDProbeMoments",
+    "IIDIntegrated",
+    "PosetIntervalRecovery",
+    "FinitePosetInterval",
+    "NormalizedPosetInterval",
+    "PatternConditioning",
+    "UniformDistinctSampling",
+    "DistinctPatternInterval",
+    "TwoScaleLimit",
+    "EndpointTestLimit",
+    "EndpointObservation",
+    "ConditionedEndpointTest",
+    "JointIntervalLimit",
+    "AnchorReconstructionLight",
+    "MinkowskiAnchorGeometry",
+    "MinkowskiAnchorSampling",
+    "MinkowskiRestVolume",
+    "MinkowskiRestIsometry",
+    "MinkowskiIntervalCalibration",
+    "MinkowskiAnchorDecoder",
+    "MinkowskiObservableDecoder",
+    "MinkowskiAnchorRegularity",
+    "MinkowskiAnchorTrials",
+    "MinkowskiBatchDecoder",
+    "MinkowskiObservationBridge",
+    "MinkowskiExperimentLaw",
+    "EndpointWeakLaw",
+    "AlmostEverywhereMapping",
+    "MinkowskiFixedTrialInterfaces",
+    "MinkowskiFixedTrialLimit",
+    "MinkowskiContinuumLimit",
+    "MinkowskiDiagonalLimit"
+  ],
+  "modules": [
+    {
+      "module": "FiniteCoupling",
+      "source_sha256": "3d731a56a56f2a3d92485b3422d6aad1aa6eb0b577039307520e6ff0739c074a",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.finite_overlap_tv",
+        "Chronos.ContinuumCertificate.finite_maximal_coupling"
+      ],
+      "receipt_sha256": "d4724af76d397315359153da92daea50ce1a20b1410aac98a74db3b17cd5f931"
+    },
+    {
+      "module": "PatternWeights",
+      "source_sha256": "370000d8847e1feffa2fd1b83c1f91bac73b7011e3797a7d0cf8e94c0724c5f9",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.ennreal_maximal_pattern_coupling"
+      ],
+      "receipt_sha256": "0a2d36085ab1073450e32707bb74be925342e544168fe7e7129c96b07c2d290f"
+    },
+    {
+      "module": "MeasureLifting",
+      "source_sha256": "1f4b4af8dc8ae0928ed974681ad2e2832247717986a6aa603e478ffcee014447",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.normalized_cell_total",
+        "Chronos.ContinuumCertificate.normalized_cell_restore",
+        "Chronos.ContinuumCertificate.normalized_cell_self",
+        "Chronos.ContinuumCertificate.partition_mass_sum",
+        "Chronos.ContinuumCertificate.partition_normalized_restore",
+        "Chronos.ContinuumCertificate.finite_partition_measure_lift"
+      ],
+      "receipt_sha256": "6b8653ee4a444dc1cf4fcfd62d37f2993eb4d286288ac7751baec56acd142107"
+    },
+    {
+      "module": "MeasureProbeTail",
+      "source_sha256": "214c50edd51bc934347ef88695ffb265b30f447b9343da01fbc471c50d378c20",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.squared_probe_markov",
+        "Chronos.ContinuumCertificate.joint_measure_probe_tail"
+      ],
+      "receipt_sha256": "319c31e662b79b6e868d77fdefbbae260a068d740f5635f820e6e7abc53cf290"
+    },
+    {
+      "module": "IntegratedBound",
+      "source_sha256": "3336defce5f6babcf2d67dde8836eed943a21d17cb81c91a302d691718219bf8",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.integrated_pattern_probe_bound"
+      ],
+      "receipt_sha256": "e0a6226c40e3d12108c8dbb9ee471caa7a12331a9b3de4f2ea40f751ad44785d"
+    },
+    {
+      "module": "IIDProbeMoments",
+      "source_sha256": "0cb8c9d2fd1835324ece8d4670458b6e50f85a15d144d5036e87edb1f30a2342",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.iid_probe_centered_moment",
+        "Chronos.ContinuumCertificate.conditional_iid_probe_moment"
+      ],
+      "receipt_sha256": "ec91139162c83e72b2e72ff36584df58036999b69ac8f235e823545904fa2dca"
+    },
+    {
+      "module": "IIDIntegrated",
+      "source_sha256": "54ae5266d3a84c07a91fbe838458d7809000d9d7d031e60cb7bff79191d6c362",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.iid_integrated_pattern_bound"
+      ],
+      "receipt_sha256": "cde9c3bcb01ace0bfdbaf0ab22876c673b14fb118b44d9b17a600d6704ec5c69"
+    },
+    {
+      "module": "PosetIntervalRecovery",
+      "source_sha256": "4b18e88ca2fa89f99146440da971a440e0445c8aceb94e8e33c29f4f44b31197",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.orderPattern_measurable",
+        "Chronos.ContinuumCertificate.intervalProbe_measurable",
+        "Chronos.ContinuumCertificate.intervalMass_measurable",
+        "Chronos.ContinuumCertificate.iid_order_interval_coupling",
+        "Chronos.ContinuumCertificate.intervalProbe_mem_Icc",
+        "Chronos.ContinuumCertificate.squared_interval_probe_error_measurable"
+      ],
+      "receipt_sha256": "571f2087a1a98123437f2917dd2cb06b93598563b4fa6e95a01bbbba95fee25f"
+    },
+    {
+      "module": "FinitePosetInterval",
+      "source_sha256": "a391fd6a3be9a51e9d93d11c6bf4f6fbd7386d50dc320bd5339ee2ed146124b3",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.intervalMass_eq_measure",
+        "Chronos.ContinuumCertificate.uniformVertex_probability",
+        "Chronos.ContinuumCertificate.uniformVertex_intervalMass",
+        "Chronos.ContinuumCertificate.finite_poset_iid_interval_coupling"
+      ],
+      "receipt_sha256": "05ed08be68ae4e40247201dc34796ffef5a93b0969d5b8dd0357a36a71735dc1"
+    },
+    {
+      "module": "NormalizedPosetInterval",
+      "source_sha256": "1c0124c6c6fbd94af5c2f22ade5d72050c4bbeac15e01a7c36be2cd072711cff",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.endpointPair_card",
+        "Chronos.ContinuumCertificate.openIntervalCount_le_card_sub_two",
+        "Chronos.ContinuumCertificate.openInterval_normalization_le",
+        "Chronos.ContinuumCertificate.finite_poset_normalized_interval_coupling"
+      ],
+      "receipt_sha256": "ae6ab847753afcc384a7e0e4d169008ba2e1d9caeed0e712d03fcf380dfa9155"
+    },
+    {
+      "module": "PatternConditioning",
+      "source_sha256": "04833b61488b044dbdf6935af8e25b6bcef74d67a446777f191f6659ba44accc",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.finite_pattern_conditioning_tv",
+        "Chronos.ContinuumCertificate.order_pattern_distinct_conditioning_tv"
+      ],
+      "receipt_sha256": "4173ba7a701970dd302e429dc1197ed222f2eda93e1d426223561d7afd9616f8"
+    },
+    {
+      "module": "UniformDistinctSampling",
+      "source_sha256": "1733ea8d095d2b19cb2fba712308d92402bbc62889bc0dbc9f45217fdec9f956",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.uniformVertex_sampleLaw",
+        "Chronos.ContinuumCertificate.distinctSamples_card",
+        "Chronos.ContinuumCertificate.uniform_distinct_mass",
+        "Chronos.ContinuumCertificate.normalized_uniform_distinct"
+      ],
+      "receipt_sha256": "64359468a14870f9057f15697f6914101864bee7425b50df7a1ab6bc70e21b9d"
+    },
+    {
+      "module": "DistinctPatternInterval",
+      "source_sha256": "55a300bd17a83c94d8718d795dea3dd0ba335975a15e3926745f055b3ac8785f",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.massTV_triangle",
+        "Chronos.ContinuumCertificate.finite_poset_distinct_pattern_interval_bound"
+      ],
+      "receipt_sha256": "bd8fbc6cd0912bedf5ca06ec949b995f87775e1d487c22c3b31905de67aa1123"
+    },
+    {
+      "module": "TwoScaleLimit",
+      "source_sha256": "19ef3a0a1d8e80fc87551c5642becdf07d95e1a02d5abddb4cbfbeb705b92910",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.two_scale_bias_limit"
+      ],
+      "receipt_sha256": "971891fd20a88038ba0179624f51fcb379a48ea1cf55ff9f366d8f11c5db95a4"
+    },
+    {
+      "module": "EndpointTestLimit",
+      "source_sha256": "e0e37f6a48f6cdf494c5dd5b85ecdc5d335f38c8dcb9438432a06adb223b6639",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.iid_collision_tends_to_zero",
+        "Chronos.ContinuumCertificate.coupling_real_test_difference"
+      ],
+      "receipt_sha256": "9fa0ed00533f31c478e4afc2d53799d890131d56015b9dc10f311b786f4b6b28"
+    },
+    {
+      "module": "EndpointObservation",
+      "source_sha256": "227f15013439c453cdf05fff8883208e6071f2a55bc3d3465a5303d153897ed9",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.endpointPattern_of_full_match",
+        "Chronos.ContinuumCertificate.measurable_continuum_endpoint_observation",
+        "Chronos.ContinuumCertificate.finite_poset_endpoint_test_bound"
+      ],
+      "receipt_sha256": "deaadfceaa4e18463d82c9c1dacf3036a29ad516da46dc28316ace46ffdf4562"
+    },
+    {
+      "module": "ConditionedEndpointTest",
+      "source_sha256": "b9348ba45a2bbeed8063d428d8bc112c51dbd0e542f3fde389f93b6647f66b1c",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.conditioned_real_test_difference",
+        "Chronos.ContinuumCertificate.distinct_endpoint_test_bias"
+      ],
+      "receipt_sha256": "6248e33eee8719203dc57769b9bffb6829181f1d9a073682838566a0b874dcd0"
+    },
+    {
+      "module": "JointIntervalLimit",
+      "source_sha256": "a45f407c8c9bfc12ef5565cbdb43b3ff83d151ced003e839c64074685da54a67",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.joint_interval_volume_test_convergence"
+      ],
+      "receipt_sha256": "3226ac016553b9526b62a96d4cc2d4b96723b8822d21134c7e0619d309bc2c59"
+    },
+    {
+      "module": "AnchorReconstructionLight",
+      "source_sha256": "1e4653b14cc3bb85f402992c6321ef3df642d45f2f589aa78bcb8fed9adea053",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.lorentz_polarization",
+        "Chronos.ContinuumCertificate.feature_eq_anchor_readback",
+        "Chronos.ContinuumCertificate.observed_gram_eq_pairing",
+        "Chronos.ContinuumCertificate.anchor_recover_displacement",
+        "Chronos.ContinuumCertificate.gram_coordinate_recovery",
+        "Chronos.ContinuumCertificate.gram_coordinate_unique",
+        "Chronos.ContinuumCertificate.anchor_feature_of_combination",
+        "Chronos.ContinuumCertificate.anchor_basis_recovery",
+        "Chronos.ContinuumCertificate.anchor_signed_interval_formula"
+      ],
+      "receipt_sha256": "6a055963a3f6e55fd102712b94981a244db4155705f367364e42ea100b0cd820"
+    },
+    {
+      "module": "MinkowskiAnchorGeometry",
+      "source_sha256": "fa35402cc9f61ca45be72c4487fb16347e8ebb92647b7b83bf47f5028b7b8df7",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.isOpen_timelikeBefore",
+        "Chronos.ContinuumCertificate.isOpen_flatDiamond",
+        "Chronos.ContinuumCertificate.frameMatrix_continuous",
+        "Chronos.ContinuumCertificate.isOpen_usableFrame",
+        "Chronos.ContinuumCertificate.timelikeBefore_smul",
+        "Chronos.ContinuumCertificate.usableFrame_nonempty"
+      ],
+      "receipt_sha256": "f1a66579fdadbc45c6b8c0a05576847875f39553a34ac492c2a96e14960b72cf"
+    },
+    {
+      "module": "MinkowskiAnchorSampling",
+      "source_sha256": "f244b2b162b77e9104416cce3b2775b2da2789feafc7cf074e7c71af0ee5f304",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.flatDiamond_volume_pos",
+        "Chronos.ContinuumCertificate.flatDiamond_volume_lt_top",
+        "Chronos.ContinuumCertificate.diamondProbability_isProbabilityMeasure",
+        "Chronos.ContinuumCertificate.diamondProbability_apply_of_subset",
+        "Chronos.ContinuumCertificate.diamondProbability_diamond",
+        "Chronos.ContinuumCertificate.diamondFrameLaw_isProbabilityMeasure",
+        "Chronos.ContinuumCertificate.diamondFrameLaw_usableFrame_pos",
+        "Chronos.ContinuumCertificate.noUsableTrial_mass",
+        "Chronos.ContinuumCertificate.noUsableTrial_tendsto_zero"
+      ],
+      "receipt_sha256": "041d704245d4dd44745be58f5431487047a6954641a2fe537e530f8a2e3b7a0d"
+    },
+    {
+      "module": "MinkowskiRestVolume",
+      "source_sha256": "20510471dbef7fdabd84c9834f1fc8e2b85be599d736a042dcb77ecacf5aec5e",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.restDiamond_isOpen",
+        "Chronos.ContinuumCertificate.restDiamond_volume"
+      ],
+      "receipt_sha256": "36de0c1d3d4be7bb1659c1c667c62bd96ad450b3401dc1c48bad5e869d318140"
+    },
+    {
+      "module": "MinkowskiRestIsometry",
+      "source_sha256": "92a214b65125e46c8e9efcd3ad1d7e4a82adf263d3da93a32bc2da6f12130fcf",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.lorentzPair_pos_of_future",
+        "Chronos.ContinuumCertificate.timelikeBefore_trans",
+        "Chronos.ContinuumCertificate.flatInterval_subset_flatDiamond",
+        "Chronos.ContinuumCertificate.timelikeReflection_pair",
+        "Chronos.ContinuumCertificate.timelikeReflection_square",
+        "Chronos.ContinuumCertificate.timelikeReflection_involutive",
+        "Chronos.ContinuumCertificate.timelikeReflection_preserves_chronology",
+        "Chronos.ContinuumCertificate.timelikeReflection_measurePreserving",
+        "Chronos.ContinuumCertificate.exists_minkowski_rest_isometry"
+      ],
+      "receipt_sha256": "230a1aa0cbfef5c10d545a764985da27f17b63819f44bcacd2f543e9dce91515"
+    },
+    {
+      "module": "MinkowskiIntervalCalibration",
+      "source_sha256": "044ed7c1f659da8959d376667e4a04bd2fd280fb008cdbba27854a3537611821",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.restCoordinateEquiv_measurePreserving",
+        "Chronos.ContinuumCertificate.flatInterval_isOpen",
+        "Chronos.ContinuumCertificate.restCoordinateEquiv_preimage_restDiamond",
+        "Chronos.ContinuumCertificate.flatInterval_restAxis_volume",
+        "Chronos.ContinuumCertificate.flatInterval_volume",
+        "Chronos.ContinuumCertificate.flatDiamond_volume_exact",
+        "Chronos.ContinuumCertificate.diamondProbability_interval_sqrt"
+      ],
+      "receipt_sha256": "59cc0c4d1abca32473dbe310b22dec2b229cc6177a84d2899a62e6766e89234a"
+    },
+    {
+      "module": "MinkowskiAnchorDecoder",
+      "source_sha256": "568e59339d352d59cdd44983d305937a58bcaf16814c56827f2070e6aa74b228",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.frameGram_factorization",
+        "Chronos.ContinuumCertificate.frameGram_det",
+        "Chronos.ContinuumCertificate.frameGram_det_ne_zero_iff",
+        "Chronos.ContinuumCertificate.signedInterval_translate",
+        "Chronos.ContinuumCertificate.decodeSignedPair_correct",
+        "Chronos.ContinuumCertificate.decodeSignedPair_continuousAt"
+      ],
+      "receipt_sha256": "c6f816d910b31d3f6fd48a7c67df265d5b3ea38b6a28747fea6b83d80891316d"
+    },
+    {
+      "module": "MinkowskiObservableDecoder",
+      "source_sha256": "b602d294d26e7ea02e116b377ad14c7bfec48202f52068a8e6acc9a6adcff8ae",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.anchorRead_eq_signedInterval",
+        "Chronos.ContinuumCertificate.targetRead_eq_signedInterval",
+        "Chronos.ContinuumCertificate.volumeGram_geometric",
+        "Chronos.ContinuumCertificate.volumeFeatures_geometric",
+        "Chronos.ContinuumCertificate.observedSignedMatrix_correct",
+        "Chronos.ContinuumCertificate.volumeGram_continuous",
+        "Chronos.ContinuumCertificate.volumeFeatures_continuous",
+        "Chronos.ContinuumCertificate.observedSignedMatrix_continuousAt",
+        "Chronos.ContinuumCertificate.sqrt_intervalMass_of_timelike"
+      ],
+      "receipt_sha256": "6fa3ed45a5cd278464a1fe43cb9ae786c7311fe6f9739172767a74a1832c5efa"
+    },
+    {
+      "module": "MinkowskiAnchorRegularity",
+      "source_sha256": "9a29fcfef9065b8aa4e4e2ece107de19982cfab9352b88716f4501e620c82f40",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.iid_displacementMinor_ae",
+        "Chronos.ContinuumCertificate.diamondProbability_absolutelyContinuous",
+        "Chronos.ContinuumCertificate.diamondFrameLaw_ae_frameMatrix_det_ne_zero"
+      ],
+      "receipt_sha256": "86a1f336f078615125c5bf7f008d9d3bbbd0113a0adb8b662fa898e1a1a725e3"
+    },
+    {
+      "module": "MinkowskiAnchorTrials",
+      "source_sha256": "07a16c868ca0d8172944a163622183f6a713d0692c2f6b5c7d9ac4aed45a752f",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.isOpen_jointUsableFrame",
+        "Chronos.ContinuumCertificate.isOpen_trialPasses",
+        "Chronos.ContinuumCertificate.measurableSet_noUsableTrialJoint",
+        "Chronos.ContinuumCertificate.diamondTargetLaw_isProbabilityMeasure",
+        "Chronos.ContinuumCertificate.diamondTargetLaw_ae_interior",
+        "Chronos.ContinuumCertificate.noUsableTrialJoint_mass",
+        "Chronos.ContinuumCertificate.noUsableTrialJoint_tendsto_zero",
+        "Chronos.ContinuumCertificate.firstPassingTrial_measurable",
+        "Chronos.ContinuumCertificate.firstPassingTrial_spec"
+      ],
+      "receipt_sha256": "3edd58ecef0290ece124dbdc8c4658c26aeeed8fa0eac09d56c3bbdc45e9e564"
+    },
+    {
+      "module": "MinkowskiBatchDecoder",
+      "source_sha256": "19de1994e3fa4174eef706220c7a49441f6347abdd84490a716153646810ebc2",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.decodeAnchorBatch_continuousAt",
+        "Chronos.ContinuumCertificate.diamondFrameLaw_ae_interior",
+        "Chronos.ContinuumCertificate.diamondExperiment_ae_regular",
+        "Chronos.ContinuumCertificate.diamondExperiment_ae_continuous_batchDecoder",
+        "Chronos.ContinuumCertificate.diamondExperiment_ae_decode_batch"
+      ],
+      "receipt_sha256": "6419f8c799596db3d9ab679e9fd30356927ea3daa4a0029bb344f127bba535e4"
+    },
+    {
+      "module": "MinkowskiObservationBridge",
+      "source_sha256": "b287412d54f00a6c6c3e91634f96e2ced17b21d4c0266d82ee3c2d460eb31330",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.readEndpointVolume_continuous",
+        "Chronos.ContinuumCertificate.extractAnchorBatch_continuous",
+        "Chronos.ContinuumCertificate.readEndpointVolume_diamond",
+        "Chronos.ContinuumCertificate.extractAnchorBatch_diamond"
+      ],
+      "receipt_sha256": "85e11223bdb64c3ba751927a6b5b28af5f81a1009a2a851ee9ae232478988665"
+    },
+    {
+      "module": "MinkowskiExperimentLaw",
+      "source_sha256": "9edbc88c3b85b9d090dd1bb78c81e4b64e05bcfd3e72ef8f4dca408273fe0268",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.split_join_anchor_endpoints",
+        "Chronos.ContinuumCertificate.joinAnchorEndpoints_measurable",
+        "Chronos.ContinuumCertificate.splitAnchorEndpoints_measurable",
+        "Chronos.ContinuumCertificate.joinAnchorEndpoints_measurePreserving",
+        "Chronos.ContinuumCertificate.splitAnchorEndpoints_measurePreserving"
+      ],
+      "receipt_sha256": "e95a4504fd156283253e10043d74033bf40f5185f6ed3bcfe0a9cc1a119dcc46"
+    },
+    {
+      "module": "EndpointWeakLaw",
+      "source_sha256": "b8c272f18e00be7d7aac633be83cbca9b5268b9f7cb8ca94100a3e79c6c492ec",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.finiteEndpointProbability_integral",
+        "Chronos.ContinuumCertificate.continuumEndpointProbability_integral",
+        "Chronos.ContinuumCertificate.endpoint_regular_tests_imply_weak_convergence",
+        "Chronos.ContinuumCertificate.joint_interval_volume_weak_convergence"
+      ],
+      "receipt_sha256": "149ee39ab1a9e2af08ffee02024fcd3e5f525a17b77c16c29834b215f2ef7836"
+    },
+    {
+      "module": "AlmostEverywhereMapping",
+      "source_sha256": "51587ec17edbdc506e99b167aa0610421a12ba20c38077dc0cfdcd5bf50f7f15",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.closure_preimage_mem_of_continuousAt",
+        "Chronos.ContinuumCertificate.ae_continuous_closed_preimage_mass",
+        "Chronos.ContinuumCertificate.ae_continuous_probability_map_tendsto"
+      ],
+      "receipt_sha256": "d62c853ee1f4b791a9ffd4bc401dfce041eee422505056c1b9da20946a2cd029"
+    },
+    {
+      "module": "MinkowskiFixedTrialInterfaces",
+      "source_sha256": "3b17ce9332f1aea10a858f7e33684be7ee14a79898f68b4afe4e892f710e8007",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.extractAnchorBatch_measurable",
+        "Chronos.ContinuumCertificate.signedDecoderOutput_opensMeasurable"
+      ],
+      "receipt_sha256": "1760491d162b0d95b7ca26e99a5f33d3012e6115c91ac1de105f07e06ec4fa54"
+    },
+    {
+      "module": "MinkowskiFixedTrialLimit",
+      "source_sha256": "757b4012eed1e7e688c4705d3033fc65d6aabc7d4feb644e9854711278cc50f3",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.nonsingularSignedMatrix_measurable",
+        "Chronos.ContinuumCertificate.decodeAnchorBatch_measurable",
+        "Chronos.ContinuumCertificate.measurableSet_batchRegular",
+        "Chronos.ContinuumCertificate.endpointSignedDecoder_measurable",
+        "Chronos.ContinuumCertificate.endpointSignedDecoder_ae_continuous",
+        "Chronos.ContinuumCertificate.minkowski_fixed_trial_signed_law",
+        "Chronos.ContinuumCertificate.continuumDecoded_measure_eq_experiment"
+      ],
+      "receipt_sha256": "f8a68779e8d0a80c47fe3120b6d4aab21d74332d0d86a9db2dc3ba289233d478"
+    },
+    {
+      "module": "MinkowskiContinuumLimit",
+      "source_sha256": "e3e9ac92bfc24d415c2fe09be30a27684271341a1792bc42d6999a5d7f2cf3e9",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.trueSignedTarget_measurable",
+        "Chronos.ContinuumCertificate.geometricBatchDecoder_measurable",
+        "Chronos.ContinuumCertificate.trueSignedExperiment_map",
+        "Chronos.ContinuumCertificate.continuumSignedTrial_mass_le",
+        "Chronos.ContinuumCertificate.continuumSignedTrial_tendsto_true"
+      ],
+      "receipt_sha256": "fb12625c90c49b687a5650bf5733073a86d6ec20a1be316ab13d8c434f1428fd"
+    },
+    {
+      "module": "MinkowskiDiagonalLimit",
+      "source_sha256": "a07ee696c080e6e1b1d4f711f36495e6ad41aee830654887070313e64126a1aa",
+      "audited_declarations": [
+        "Chronos.ContinuumCertificate.diagonal_limit_with_capacity",
+        "Chronos.ContinuumCertificate.encodeSignedOutput_continuous",
+        "Chronos.ContinuumCertificate.retractSignedOutput_continuous",
+        "Chronos.ContinuumCertificate.retractSignedOutput_measurable",
+        "Chronos.ContinuumCertificate.retract_encodeSignedProbability",
+        "Chronos.ContinuumCertificate.minkowski_signed_metric_reconstruction_limit"
+      ],
+      "receipt_sha256": "9e73747fee10524b5bf1d46261edececc482440764dc80f9694a353967509022"
+    }
+  ],
+  "fresh_package_replay": "PASS",
+  "native_chronos_integration": "NOT_RUN",
+  "conditional_reconstruction": "LEAN_VERIFIED",
+  "intrinsic_event_selection": "OPEN",
+  "emergent_spacetime": "OPEN",
+  "fresh_source_modules": 37,
+  "fresh_audited_declaration_entries": 156,
+  "fresh_distinct_audited_declarations": 156,
+  "unauthorized_axioms": 0
+}

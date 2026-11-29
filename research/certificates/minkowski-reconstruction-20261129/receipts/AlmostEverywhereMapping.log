@@ -1,0 +1,9 @@
+'Chronos.ContinuumCertificate.closure_preimage_mem_of_continuousAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.ae_continuous_closed_preimage_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.ae_continuous_probability_map_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

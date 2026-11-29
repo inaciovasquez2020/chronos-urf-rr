@@ -128,3 +128,27 @@ Three scoped mathematical connections: 52 distinct audited Lean theorem declarat
 - [Cosmology–Chronos, #1392 pinned PR revision](https://github.com/inaciovasquez2020/chronos-urf-rr/blob/2ed7df1497824343fce34924501d42a220c3006f/research/certificates/cosmology_causal_projection/receipt/CausalProjection.lean): Mac 11/11 and dedicated Linux Lean CI PASS; wider integration CI pending at this dated checkpoint. Identical projected coordinates can conceal different causal comparability; strip-area algebra and optimal pointwise decision loss are verified. `Chronos.CosmologyBridge.no_perfect_visible_decoder`, `Chronos.CosmologyBridge.strip_optimal_decoder`.
 
 Only permitted standard Lean axioms were audited. These are mathematical comparisons, not physical equivalence or software dependencies. Full semigroup derivative, covariant action/Fourier derivation, continuum measure formalization, empirical validation, physical 5D detection and independent novelty remain OPEN. No repository-wide status promotion.
+
+
+<!-- minkowski-reconstruction-20261129 -->
+
+## Conditional Minkowski signed-metric reconstruction
+
+**Status: LEAN_VERIFIED under stated hypotheses (2026-11-29).**
+
+Increasing finite population size and convergence of all fixed
+causal-pattern discrepancies to a reference Minkowski diamond
+imply weak convergence of decoded signed-metric laws along an
+existential anchor schedule satisfying finite population capacity.
+
+- Fresh source replay: 37 modules.
+- Declaration audit entries: 156.
+- Historical cumulative checkpoint: 182.
+- Unauthorized axioms in audited declarations: zero.
+- Toolchain: Lean 4.27.0.
+
+[Source certificate and reproducibility receipts](research/certificates/minkowski-reconstruction-20261129/README.md).
+
+Intrinsic event selection and unconditional spacetime emergence
+remain OPEN. Native Chronos integration is NOT_RUN.
+Independent scientific novelty is not established.

@@ -1,0 +1,91 @@
+{
+  "status": "LEAN_VERIFIED",
+  "lean_version": "Lean (version 4.27.0, arm64-apple-darwin24.6.0, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)",
+  "dependency_pins": {
+    "mathlib": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+    "plausible": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+    "LeanSearchClient": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+    "importGraph": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+    "proofwidgets": "c04225ee7c0585effbd933662b3151f01b600e40",
+    "aesop": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+    "Qq": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+    "batteries": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+    "Cli": "55c37290ff6186e2e965d68cf853a57c0702db82"
+  },
+  "records": [
+    {
+      "file": "FiniteCoupling",
+      "count": 2,
+      "source_sha256": "3d731a56a56f2a3d92485b3422d6aad1aa6eb0b577039307520e6ff0739c074a",
+      "log_sha256": "d4724af76d397315359153da92daea50ce1a20b1410aac98a74db3b17cd5f931",
+      "sampled_peak_rss_kib": 1603072
+    },
+    {
+      "file": "MeasureProbeTail",
+      "count": 2,
+      "source_sha256": "214c50edd51bc934347ef88695ffb265b30f447b9343da01fbc471c50d378c20",
+      "log_sha256": "319c31e662b79b6e868d77fdefbbae260a068d740f5635f820e6e7abc53cf290",
+      "sampled_peak_rss_kib": 2049504
+    },
+    {
+      "file": "PatternWeights",
+      "count": 1,
+      "source_sha256": "370000d8847e1feffa2fd1b83c1f91bac73b7011e3797a7d0cf8e94c0724c5f9",
+      "log_sha256": "0a2d36085ab1073450e32707bb74be925342e544168fe7e7129c96b07c2d290f",
+      "sampled_peak_rss_kib": 1655888
+    },
+    {
+      "file": "MeasureLifting",
+      "count": 6,
+      "source_sha256": "1f4b4af8dc8ae0928ed974681ad2e2832247717986a6aa603e478ffcee014447",
+      "log_sha256": "6b8653ee4a444dc1cf4fcfd62d37f2993eb4d286288ac7751baec56acd142107",
+      "sampled_peak_rss_kib": 2061664
+    },
+    {
+      "file": "IIDProbeMoments",
+      "count": 2,
+      "source_sha256": "0cb8c9d2fd1835324ece8d4670458b6e50f85a15d144d5036e87edb1f30a2342",
+      "log_sha256": "ec91139162c83e72b2e72ff36584df58036999b69ac8f235e823545904fa2dca",
+      "sampled_peak_rss_kib": 2726224
+    },
+    {
+      "file": "IntegratedBound",
+      "count": 1,
+      "source_sha256": "3336defce5f6babcf2d67dde8836eed943a21d17cb81c91a302d691718219bf8",
+      "log_sha256": "e0a6226c40e3d12108c8dbb9ee471caa7a12331a9b3de4f2ea40f751ad44785d",
+      "sampled_peak_rss_kib": 2034720
+    },
+    {
+      "file": "IIDIntegrated",
+      "count": 1,
+      "source_sha256": "54ae5266d3a84c07a91fbe838458d7809000d9d7d031e60cb7bff79191d6c362",
+      "log_sha256": "cde9c3bcb01ace0bfdbaf0ab22876c673b14fb118b44d9b17a600d6704ec5c69",
+      "sampled_peak_rss_kib": 2684944
+    },
+    {
+      "file": "LawTestBound",
+      "count": 1,
+      "source_sha256": "049c0b1b675ba41ccca8de04c89d23840a7b19ff15d649d1ef042a517b373855",
+      "log_sha256": "309bf2922021356db278425f6fc259f2832831aedfbe7e98c685ca9449346f08",
+      "sampled_peak_rss_kib": 2031680
+    },
+    {
+      "file": "TwoScaleLimit",
+      "count": 1,
+      "source_sha256": "19ef3a0a1d8e80fc87551c5642becdf07d95e1a02d5abddb4cbfbeb705b92910",
+      "log_sha256": "971891fd20a88038ba0179624f51fcb379a48ea1cf55ff9f366d8f11c5db95a4",
+      "sampled_peak_rss_kib": 1901712
+    }
+  ],
+  "prior_checkpoint": "4a5028aeaf7b4b935c81dcefa7aa968ab28c7381",
+  "prior_declarations": 38,
+  "new_declarations": 13,
+  "prior_replayed": 4,
+  "cumulative_declarations": 51,
+  "integrated_iid_pattern_bound": "LEAN_VERIFIED_UNDER_STATED_HYPOTHESES",
+  "poset_collision_specialization": "PAPER_PROVED_NOT_FORMALIZED",
+  "signed_metric_weak_convergence": "PAPER_PROVED_CONDITIONAL_NOT_FORMALIZED",
+  "intrinsic_selection": "OPEN",
+  "chronos_native_429": "NOT_RUN",
+  "repository_mutations": "NONE"
+}

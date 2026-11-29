@@ -1,0 +1,8 @@
+'Chronos.ContinuumCertificate.orderPattern_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.intervalProbe_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.intervalMass_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.iid_order_interval_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.intervalProbe_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.squared_interval_probe_error_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

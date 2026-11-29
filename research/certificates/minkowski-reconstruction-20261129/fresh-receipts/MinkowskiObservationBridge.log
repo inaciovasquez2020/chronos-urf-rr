@@ -1,0 +1,4 @@
+'Chronos.ContinuumCertificate.readEndpointVolume_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.extractAnchorBatch_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.readEndpointVolume_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.extractAnchorBatch_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]

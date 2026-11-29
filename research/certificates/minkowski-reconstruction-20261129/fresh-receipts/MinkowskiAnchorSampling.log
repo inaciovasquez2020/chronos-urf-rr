@@ -1,0 +1,17 @@
+'Chronos.ContinuumCertificate.flatDiamond_volume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.flatDiamond_volume_lt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.diamondProbability_isProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.diamondProbability_apply_of_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.diamondProbability_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.diamondFrameLaw_isProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.diamondFrameLaw_usableFrame_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.noUsableTrial_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.noUsableTrial_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

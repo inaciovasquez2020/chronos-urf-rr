@@ -1,0 +1,6 @@
+'Chronos.ContinuumCertificate.isOpen_timelikeBefore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.isOpen_flatDiamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.frameMatrix_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.isOpen_usableFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.timelikeBefore_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.usableFrame_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]

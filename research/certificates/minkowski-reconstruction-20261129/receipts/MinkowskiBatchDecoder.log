@@ -1,0 +1,9 @@
+'Chronos.ContinuumCertificate.decodeAnchorBatch_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.diamondFrameLaw_ae_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.diamondExperiment_ae_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.diamondExperiment_ae_continuous_batchDecoder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.diamondExperiment_ae_decode_batch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

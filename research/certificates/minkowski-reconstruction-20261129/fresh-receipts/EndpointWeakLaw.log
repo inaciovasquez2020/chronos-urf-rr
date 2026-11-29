@@ -1,0 +1,15 @@
+/Users/inaciof.vasquez/Downloads/chronos-consolidated-replay.ZaELVF/EndpointWeakLaw.lean:203:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Chronos.ContinuumCertificate.finiteEndpointProbability_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.continuumEndpointProbability_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.endpoint_regular_tests_imply_weak_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.joint_interval_volume_weak_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

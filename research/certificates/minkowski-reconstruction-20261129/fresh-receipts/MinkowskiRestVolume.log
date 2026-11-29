@@ -1,0 +1,2 @@
+'Chronos.ContinuumCertificate.restDiamond_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.restDiamond_volume' depends on axioms: [propext, Classical.choice, Quot.sound]

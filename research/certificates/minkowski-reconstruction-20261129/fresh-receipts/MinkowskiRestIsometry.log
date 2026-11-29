@@ -1,0 +1,15 @@
+'Chronos.ContinuumCertificate.lorentzPair_pos_of_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.timelikeBefore_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.flatInterval_subset_flatDiamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.timelikeReflection_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.timelikeReflection_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.timelikeReflection_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.timelikeReflection_preserves_chronology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.timelikeReflection_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.exists_minkowski_rest_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
