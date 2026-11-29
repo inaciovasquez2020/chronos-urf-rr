@@ -40,6 +40,10 @@ python3 tools/holonomy/verify_s3_relative_conjugation.py
 - COMPUTATION_PASS: [exact arithmetic and finite-poset objective identity](https://github.com/inaciovasquez2020/chronos-urf-rr/blob/e6945b6946f500f917c8b427df411a0e796851b7/research/certificates/p42_physical_checkpoint_20261127/verified/tmp.qlXqdaOReV/COMPUTATION.log); 729 candidates, 219 labeled partial orders, 16 isomorphism classes.
 - OPEN: full analytic evaluation in Lean, complete probability theorem and independent review/novelty. Fresh rebuild NOT_RUN. Research checkpoint is a pinned draft PR at the dated record, not a merge or global physical-closure claim.
 
+## Historical event-first research recovery — 2026-11-29 UTC
+
+[PR #1410](https://github.com/inaciovasquez2020/chronos-urf-rr/pull/1410), pinned candidate `97e3c3a10b7c23bb245611b06b0459cfc5bd7fc5`, recovers 81 historical research paths absent from the audited main tree, with original Git blob identities checked. These records include background-dependent event-sampling laws, finite-order transition and exchangeability obstructions, and conditional reconstruction results. This is an archival source-recovery checkpoint, unmerged at this dated record; fresh certificate replay and original file-mode audit are not established here. It does not add verified emergent-spacetime closure or promote historical conditional results. The separately merged continuum causal-recovery theorem above retains its stated scope. Physical sampling identification, global reconstruction and empirical validation remain OPEN.
+
 ## GfE research snapshot
 
 As of 2026-10-18, recent GfE work has advanced from the corrected axial projector/GQQ certificate to several more specific, finite-scope results:
