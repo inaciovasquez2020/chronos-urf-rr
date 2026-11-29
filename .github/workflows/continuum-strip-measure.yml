@@ -97,6 +97,30 @@ jobs:
           cat "$quantitative" >> "$out/Quantitative.lean"
           lake env lean "$out/Quantitative.lean" 2>&1 | tee "$out/QUANTITATIVE.log"
           python3 "$out/audit.py" "$out/Quantitative.lean" "$out/QUANTITATIVE.log" 34 | tee "$out/VERIFICATION.txt"
+          geometry=../continuum_strip_measure_20261128/NonwindingCausalOrder.lean
+          sha256sum "$geometry" > "$out/NONWINDING_SHA256.txt"
+          lake env lean "$geometry" 2>&1 | tee "$out/NONWINDING.log"
+          python3 - "$geometry" "$out/NONWINDING.log" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          source, log = (Path(p).read_text() for p in sys.argv[1:])
+          prefix = "Chronos.CosmologyBridge."
+          expected = {prefix + name for name in (
+              "diamond_deck_coordinate_injective",
+              "diamond_deck_offset_eq_zero",
+              "diamond_translated_causal_iff",
+          )}
+          assert not re.search(r"\b(?:axiom|opaque|sorry|admit|native_decide)\b", source)
+          assert not re.search(r"sorryAx|(?:error|warning):", log)
+          rows = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", log)
+          assert len(rows) == len(expected)
+          assert {name for name, _ in rows} == expected
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          assert all({a.strip() for a in ax.split(",") if a.strip()} <= allowed for _, ax in rows)
+          print("NONWINDING_AXIOM_AUDIT := PASS_3_OF_3")
+          PY
           git diff --exit-code -- lake-manifest.json
       - uses: actions/upload-artifact@v4
         if: always()

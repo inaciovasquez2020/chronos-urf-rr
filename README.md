@@ -32,6 +32,8 @@ python3 tools/holonomy/verify_s3_relative_conjugation.py
 
 **Scope:** This is a measure-theoretic impossibility result in the defined model, not empirical evidence of a fifth dimension, a universal physical law, or an established novelty claim. Formal reduction from the original metric, identification with physical independent event sampling, the connection of the strip formula to the full integrated expression, independent review and empirical validation remain OPEN. The November 27 records below are historical checkpoints; their continuum-measure status is superseded for this specific law. No portfolio-wide theorem-status promotion.
 
+The [nonwinding coordinate lemmas](research/certificates/continuum_strip_measure_20261128/NonwindingCausalOrder.lean) formalize a local step in the geometric reduction. For circle period L and diamond half-width δ with 2δ < L, the interval representatives are unique and the directed causal inequality over deck translates agrees with the inequality at zero translate. This certificate starts from the real coordinate inequalities for the covering chart. The metric and measure identifications remain outside its Lean scope.
+
 ## Four-event Minkowski probability — 2026-11-27 UTC
 
 [Mac-verified checkpoint (draft PR #1398, pinned revision)](https://github.com/inaciovasquez2020/chronos-urf-rr/blob/e6945b6946f500f917c8b427df411a0e796851b7/research/certificates/p42_physical_checkpoint_20261127/README.md): four IID uniform events in a unit Alexandrov interval in 3+1-dimensional Minkowski spacetime. The candidate probability that the first two elements of a uniformly selected linear extension are comparable is `p42 = 32*pi^2/7 - 13239637/294000`.
