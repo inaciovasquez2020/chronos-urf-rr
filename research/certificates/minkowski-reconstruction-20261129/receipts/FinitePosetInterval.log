@@ -1,0 +1,6 @@
+'Chronos.ContinuumCertificate.intervalMass_eq_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.uniformVertex_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.uniformVertex_intervalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.finite_poset_iid_interval_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

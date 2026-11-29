@@ -1,0 +1,4 @@
+'Chronos.ContinuumCertificate.extractAnchorBatch_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.signedDecoderOutput_opensMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

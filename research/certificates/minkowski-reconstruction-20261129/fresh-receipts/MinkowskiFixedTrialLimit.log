@@ -1,0 +1,20 @@
+/Users/inaciof.vasquez/Downloads/chronos-consolidated-replay.ZaELVF/MinkowskiFixedTrialLimit.lean:197:4: warning: 'change batchRegular (extractAnchorBatch e (O x))' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Chronos.ContinuumCertificate.nonsingularSignedMatrix_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.decodeAnchorBatch_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.measurableSet_batchRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.endpointSignedDecoder_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.endpointSignedDecoder_ae_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.minkowski_fixed_trial_signed_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.continuumDecoded_measure_eq_experiment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

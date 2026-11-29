@@ -1,0 +1,6 @@
+'Chronos.ContinuumCertificate.normalized_cell_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.normalized_cell_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.normalized_cell_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.partition_mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.partition_normalized_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.finite_partition_measure_lift' depends on axioms: [propext, Classical.choice, Quot.sound]

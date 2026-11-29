@@ -1,0 +1,13 @@
+/Users/inaciof.vasquez/Downloads/chronos-final-repair.BHT89f/MinkowskiDiagonalLimit.lean:145:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Chronos.ContinuumCertificate.diagonal_limit_with_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.encodeSignedOutput_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.retractSignedOutput_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.retractSignedOutput_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.retract_encodeSignedProbability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.minkowski_signed_metric_reconstruction_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

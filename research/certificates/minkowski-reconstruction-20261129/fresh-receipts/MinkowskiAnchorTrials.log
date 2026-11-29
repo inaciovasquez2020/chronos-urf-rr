@@ -1,0 +1,15 @@
+'Chronos.ContinuumCertificate.isOpen_jointUsableFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.isOpen_trialPasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.measurableSet_noUsableTrialJoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.diamondTargetLaw_isProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.diamondTargetLaw_ae_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.noUsableTrialJoint_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.noUsableTrialJoint_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.firstPassingTrial_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.firstPassingTrial_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

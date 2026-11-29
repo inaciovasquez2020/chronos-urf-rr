@@ -1,0 +1,7 @@
+'Chronos.ContinuumCertificate.iid_displacementMinor_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.diamondProbability_absolutelyContinuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.diamondFrameLaw_ae_frameMatrix_det_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

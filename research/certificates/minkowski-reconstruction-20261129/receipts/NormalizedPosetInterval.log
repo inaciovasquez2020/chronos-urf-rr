@@ -1,0 +1,11 @@
+/Users/inaciof.vasquez/Downloads/chronos-assembly.ywnm70/lean/NormalizedPosetInterval.lean:58:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Chronos.ContinuumCertificate.endpointPair_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.openIntervalCount_le_card_sub_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.openInterval_normalization_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.finite_poset_normalized_interval_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

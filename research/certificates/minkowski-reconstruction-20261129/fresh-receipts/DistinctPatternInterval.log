@@ -1,0 +1,4 @@
+'Chronos.ContinuumCertificate.massTV_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.finite_poset_distinct_pattern_interval_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

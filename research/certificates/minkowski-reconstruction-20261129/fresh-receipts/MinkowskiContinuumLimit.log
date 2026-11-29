@@ -1,0 +1,9 @@
+'Chronos.ContinuumCertificate.trueSignedTarget_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.geometricBatchDecoder_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.trueSignedExperiment_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.continuumSignedTrial_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.continuumSignedTrial_tendsto_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

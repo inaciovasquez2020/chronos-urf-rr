@@ -1,0 +1,13 @@
+'Chronos.ContinuumCertificate.restCoordinateEquiv_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.flatInterval_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.restCoordinateEquiv_preimage_restDiamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.ContinuumCertificate.flatInterval_restAxis_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.flatInterval_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.flatDiamond_volume_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ContinuumCertificate.diamondProbability_interval_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
