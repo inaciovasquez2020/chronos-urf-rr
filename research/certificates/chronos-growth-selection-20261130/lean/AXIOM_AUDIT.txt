@@ -1,0 +1,4 @@
+AXIOM_PASS: Chronos.EventGrowthAudit.equal_marginal_eventual_zero ['Classical.choice', 'Quot.sound', 'propext']
+AXIOM_PASS: Chronos.EventGrowthAudit.interval_population_bound ['Classical.choice', 'Quot.sound', 'propext']
+AXIOM_PASS: Chronos.EventGrowthAudit.normalized_interval_population_bound ['Classical.choice', 'Quot.sound', 'propext']
+AXIOM_AUDIT := 3/3_PASS
