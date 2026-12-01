@@ -1,0 +1,42 @@
+'Chronos.GrowthRigidity.diamondConstraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.GrowthRigidity.fullSupportImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.GrowthRigidity.centeredMoment_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.GrowthRigidity.finiteAntichainBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.GrowthRigidity.antichainPairLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.GrowthRigidity.covarianceDefectLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.GrowthRigidity.rootDichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.momentsOfMarginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.singletonMarginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.pairMarginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.kernelMomentLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.kernelCovarianceDefectLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.localDiamondDefectExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.kernelDiamondConstraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.kernelRootDichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.kernelMinimalMarginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+/var/folders/g7/t7cdygm521zfn6t572ncddgw0000gn/T/chronos-consolidation.17lJOvLS/package/lean/FinalObstruction.lean:1555:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Chronos.KernelBridge.rootIncluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.rootEmbedding' does not depend on any axioms
+'Chronos.KernelBridge.reducedTransition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.reducedKernelCovariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.constantKernelCovariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.constantKernelRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+/var/folders/g7/t7cdygm521zfn6t572ncddgw0000gn/T/chronos-consolidation.17lJOvLS/package/lean/FinalObstruction.lean:1707:0: warning: Definition `_private._stdin.0.Chronos.KernelBridge.birthDomainFinite` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+'Chronos.KernelBridge.positiveTransitionMinimalBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.zeroRateAntichain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.rootedBirthStrip' depends on axioms: [propext, Quot.sound]
+'Chronos.KernelBridge.historyStrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.cutoffIndex_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.cutoffIndexPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.reachableCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.fixedCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.reachableFixedCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+/var/folders/g7/t7cdygm521zfn6t572ncddgw0000gn/T/chronos-consolidation.17lJOvLS/package/lean/FinalObstruction.lean:2146:27: warning: unused variable `x`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Chronos.KernelBridge.generalHistoryRelabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.cutoffLowerComparable' does not depend on any axioms
+'Chronos.KernelBridge.canonicalHistoryNoIsolatedEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.KernelBridge.generalHistoryNoIsolatedEdge' depends on axioms: [propext, Classical.choice, Quot.sound]

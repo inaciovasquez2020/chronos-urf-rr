@@ -1,0 +1,4 @@
+'Chronos.ReverseSelection.tomography_selects_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ReverseSelection.tomography_selects_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ReverseSelection.hermitian_lorentz_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ReverseSelection.lorentz_cone_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]

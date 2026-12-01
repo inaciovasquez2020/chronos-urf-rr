@@ -1,0 +1,2 @@
+'Chronos.ReverseSelection.pivotalIdealEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ReverseSelection.pivotalIdealCard' depends on axioms: [propext, Classical.choice, Quot.sound]

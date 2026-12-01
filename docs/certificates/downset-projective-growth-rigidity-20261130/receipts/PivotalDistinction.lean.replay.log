@@ -1,0 +1,7 @@
+'Chronos.ReverseSelection.transverse_partition_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ReverseSelection.pivotal_extension_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ReverseSelection.pivotal_transverse_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ReverseSelection.transverse_count_bounds' depends on axioms: [propext, Quot.sound]
+'Chronos.ReverseSelection.pivotal_growth_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ReverseSelection.pivotal_doubling_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ReverseSelection.transverse_population_identity' depends on axioms: [propext, Classical.choice, Quot.sound]

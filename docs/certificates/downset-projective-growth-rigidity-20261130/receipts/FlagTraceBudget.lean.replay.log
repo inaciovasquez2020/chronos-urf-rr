@@ -1,0 +1,3 @@
+'Chronos.ReverseSelection.exclusive_record_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ReverseSelection.qubit_standard_example_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.ReverseSelection.common_future_support_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
