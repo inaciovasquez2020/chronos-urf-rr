@@ -1,0 +1,6 @@
+Python 3.13.5 SymPy 1.14.0 deterministic; no random seed
+domain boundary cases 43560
+common-scale cancellation, 16 monomials, L, C, endpoint limits, Basel-tail arithmetic, comparable integral: PASS
+219 labeled; 16 classes; moment rank 15 ; physical motif inputs used as premises
+J = 80*pi_squared/21 - 3316139/88200 ; comparable = 1/17640 ; p42 = 32*pi_squared/7 - 13239637/294000
+15 high-precision common-scale boundary diagnostics; precision 70; relative tolerance 1e-42

@@ -1,0 +1,20 @@
+--- /tmp/tmp.fO8Nb4auTs/dossier/failed/TruncatedRadial.lean	2026-12-10 11:11:10.000000000 +0000
++++ /mnt/data/chronos_p42_closure_20261210/TruncatedRadial.lean	2026-12-10 11:21:38.615503927 +0000
+@@ -13,6 +13,8 @@
+       ENNReal.ofReal (1/2) * ∫⁻ q : Plane,
+         if |q.2| < eta ∧ eta < q.1 ∧ q.1 < s-|q.2-d| then
+           ENNReal.ofReal ((Real.cosh q.1-Real.cosh q.2)/2) else 0 := by
++  have habs : Measurable (fun p : Plane => |p.1 - p.2|) :=
++    (continuous_abs.comp (continuous_fst.sub continuous_snd)).measurable
+   rw [sumDiff_lintegral (radialSlice s d eta) (by
+     unfold radialSlice
+     apply Measurable.ite
+@@ -20,7 +22,7 @@
+         ((measurableSet_lt measurable_fst (g := fun _ : Plane => (s+d)/2) measurable_const).inter
+         ((measurableSet_lt (f := fun _ : Plane => (0:ℝ)) measurable_const measurable_snd).inter
+         ((measurableSet_lt measurable_snd (g := fun _ : Plane => (s-d)/2) measurable_const).inter
+-        ((measurableSet_lt (measurable_fst.sub measurable_snd).abs (g := fun _ : Plane => eta) measurable_const).inter
++        ((measurableSet_lt habs (g := fun _ : Plane => eta) measurable_const).inter
+         (measurableSet_lt (f := fun _ : Plane => eta) measurable_const (measurable_fst.add measurable_snd))))))
+     · fun_prop
+     · exact measurable_const)]
