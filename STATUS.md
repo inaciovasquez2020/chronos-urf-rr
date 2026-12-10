@@ -11,12 +11,11 @@ It exists to provide an executable, audit-ready reference for verification, repr
 - Supports reproducible execution under declared constraints.
 
 ## Non-scope (explicit non-claims)
-- No new axioms or theorems are introduced here.
-  - Status: conditional
+- No unrestricted theorem closure is asserted by this status document. Scoped theorems and their assumptions are recorded in the linked artifacts.
 - No claim that verification implies mathematical truth beyond stated invariants.
 - No resolution of open complexity or foundational problems.
 
-## Internally internally frozen components
+## Internally frozen components
 The following are internally frozen and treated as immutable once released:
 - Mathematical scope and claims.
 - Public interfaces and artifact formats.
