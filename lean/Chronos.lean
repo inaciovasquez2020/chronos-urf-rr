@@ -508,3 +508,5 @@ import Chronos.Frontier.ReggeWheelerGaugeInvariantMemoryChannel
 import Chronos.Frontier.ReggeWheelerOddParityMasterExtraction
 
 import Chronos.Frontier.ReggeWheelerFiniteExchangeMatrixEvolution
+
+import Chronos.Analytic.BaselClosure
