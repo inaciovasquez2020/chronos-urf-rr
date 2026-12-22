@@ -510,3 +510,4 @@ import Chronos.Frontier.ReggeWheelerOddParityMasterExtraction
 import Chronos.Frontier.ReggeWheelerFiniteExchangeMatrixEvolution
 
 import Chronos.Analytic.BaselClosure
+import Chronos.Analytic.SharpObstruction
