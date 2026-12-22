@@ -1,0 +1,27 @@
+import ExplicitSpacelikeIntegral
+import Chronos.Analytic.PhysicalKernelIdentity
+import Chronos.Analytic.PhysicalMeasureSubstitution
+import Chronos.Analytic.PhysicalWeightedTransformation
+import Chronos.Analytic.ProbabilityAssemblyAlgebra
+
+set_option pp.universes false
+
+#check Chronos.FourEvent.spacelikeMoment
+#check Chronos.FourEvent.spacelikeMoment_explicit_integral
+#print Chronos.FourEvent.spacelikeMoment_explicit_integral
+#print Chronos.FourEvent.explicitRelativeIntegral
+#print Chronos.FourEvent.rapidityWeight
+#print Chronos.FourEvent.rapidityMassFormula
+#print axioms Chronos.FourEvent.spacelikeMoment_explicit_integral
+#check ChronosAnalytic.physicalCandidateKernel_integral_exact
+#print axioms ChronosAnalytic.physicalCandidateKernel_integral_exact
+#check ChronosAnalytic.physical_triangular_lintegral_substitution
+#print axioms ChronosAnalytic.physical_triangular_lintegral_substitution
+#check ChronosAnalytic.physical_positive_scale_lintegral
+#print axioms ChronosAnalytic.physical_positive_scale_lintegral
+#check ChronosAnalytic.physical_weighted_transformation
+#print axioms ChronosAnalytic.physical_weighted_transformation
+#check ChronosAnalytic.physical_scale_and_polynomial_assembly
+#print axioms ChronosAnalytic.physical_scale_and_polynomial_assembly
+#check ChronosAnalytic.evaluatedFourEventExpression_exact
+#print axioms ChronosAnalytic.evaluatedFourEventExpression_exact

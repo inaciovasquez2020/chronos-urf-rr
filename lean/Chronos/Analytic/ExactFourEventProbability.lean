@@ -1,0 +1,3 @@
+import PhysicalFinalProbability
+
+#print axioms ChronosFinite.physical_four_event_probability_exact
