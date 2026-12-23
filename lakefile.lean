@@ -9,6 +9,7 @@ require urf_core from git
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4" @ "69cbc416b3f58ba11e331db067644d0508e78341"
 
+@[default_target]
 lean_lib Chronos where
   srcDir := "lean"
   roots := #[`Chronos,
@@ -93,6 +94,7 @@ lean_lib Chronos where
     `SpacelikeMomentReduction,
     `UnifiedClosure]
 
+@[default_target]
 lean_lib ChronosUrf where
   srcDir := "lean"
   roots := #[`Chronos.XorReduce, `Chronos.EP2Bundle, `Oblivion]
