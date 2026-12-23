@@ -1,4 +1,4 @@
-import FourEventEncoding
+import FiniteFourEventEncoding
 
 namespace ChronosFinite
 
