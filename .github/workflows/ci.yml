@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  ci:
+  chronos:
     runs-on: ubuntu-latest
 
     steps:
@@ -66,11 +66,11 @@ jobs:
           lake lean lean/Chronos/Frontier/FO4SemanticCompletenessToColapRankControl.lean
           lake lean lean/Chronos/Frontier/ClauseDualDistanceDepthReduction.lean
 
-      - name: Build Lean project
+      - name: Build Chronos library
         if: steps.route.outputs.mode == 'full'
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
-          lake build
+          lake build Chronos
 
       - name: Audit gravity theorem axioms
         if: steps.route.outputs.mode == 'full'
@@ -311,3 +311,58 @@ jobs:
           python3 tools/verifier/verify_gravity_boundary.py
           python3 tools/verifier/verify_secular_vanishing_polynomial_input_surface.py
           python3 scripts/verify_external_status_lock.py
+
+  chronos-urf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Classify certificate-only changes
+        id: route
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/route_ecpm_ci.py route
+
+      - name: Install Lean (repository toolchain)
+        if: steps.route.outputs.mode == 'full'
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+
+      - name: Fetch mathlib cache
+        if: steps.route.outputs.mode == 'full'
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get || true
+
+      - name: Build ChronosUrf library
+        if: steps.route.outputs.mode == 'full'
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build ChronosUrf
+
+      - name: Report focused certificate-only scope
+        if: steps.route.outputs.mode == 'focused'
+        run: echo 'CHRONOS_URF_BUILD := NOT_RUN (focused certificate-only route)'
+
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: ${{ always() }}
+    needs: [chronos, chronos-urf]
+    steps:
+      - name: Require both verification jobs to succeed
+        env:
+          CHRONOS_RESULT: ${{ needs.chronos.result }}
+          CHRONOS_URF_RESULT: ${{ needs['chronos-urf'].result }}
+        run: |
+          printf 'CHRONOS_JOB := %s\nCHRONOS_URF_JOB := %s\n' "$CHRONOS_RESULT" "$CHRONOS_URF_RESULT"
+          test "$CHRONOS_RESULT" = success
+          test "$CHRONOS_URF_RESULT" = success
