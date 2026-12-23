@@ -1,0 +1,67 @@
+name: Exact physical closure verification
+on:
+  push:
+    branches: ['verify/exact-physical-closure-20261223']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: d663a674836ceb4a1b5d07dfa7ce058442170a58
+          persist-credentials: false
+      - name: Exact source and toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = d663a674836ceb4a1b5d07dfa7ce058442170a58
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.29.0
+          sha256sum lakefile.lean lake-manifest.json lean/FinalExactClosure.lean
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lake exe cache get
+          python3 - <<'PY'
+          import json, subprocess
+          for p in json.load(open('lake-manifest.json'))['packages']:
+              actual = subprocess.check_output(['git','-C','.lake/packages/'+p['name'],'rev-parse','HEAD'],text=True).strip()
+              assert actual == p['rev'], (p['name'],actual,p['rev'])
+              print(p['name'],actual,'PASS')
+          PY
+          git diff --exit-code
+          test ! -e .lake/build/lib/lean/FinalExactClosure.olean
+          lake build Chronos ChronosUrf 2>&1 | tee "$RUNNER_TEMP/build.log"
+          test -s .lake/build/lib/lean/FinalExactClosure.olean
+          cat > "$RUNNER_TEMP/Audit.lean" <<'LEAN'
+          import FinalExactClosure
+          import UnifiedExactPhysical
+          #print axioms Chronos.PhysicalIdentification.unified_physical_expectation_exact
+          #print axioms Chronos.PhysicalIdentification.unified_physical_front_exact
+          #print axioms Chronos.PhysicalIdentification.unified_physical_finite_law_exact
+          #print axioms Chronos.PhysicalIdentification.unified_exact_physical_probability
+          #print axioms ChronosFinite.physical_four_event_probability_exact
+          LEAN
+          lake env lean "$RUNNER_TEMP/Audit.lean" 2>&1 | tee "$RUNNER_TEMP/axioms.log"
+          python3 - <<'PY'
+          import os,re,pathlib
+          s=pathlib.Path(os.environ['RUNNER_TEMP'],'axioms.log').read_text()
+          matches=re.findall(r"'([^']+)' (does not depend on any axioms|depends on axioms: *\[([^\]]*)\])",s)
+          assert len(matches)==5 and len({m[0] for m in matches})==5, matches
+          for name,_,a in matches:
+              assert set(x.strip() for x in a.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, (name,a)
+          print('FINAL_AXIOM_AUDIT := 5/5 PASS')
+          PY
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-closure-receipts
+          path: |
+            ${{ runner.temp }}/build.log
+            ${{ runner.temp }}/axioms.log
