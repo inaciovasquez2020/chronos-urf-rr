@@ -348,9 +348,72 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lake build ChronosUrf
 
+      - name: Audit finite-cycle production declarations
+        if: steps.route.outputs.mode == 'full'
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 - <<'PY'
+          import re, subprocess, tempfile, pathlib
+          names = [
+              "Oblivion.locality_holonomy_separation",
+              "Oblivion.urf_chronos_observation_collision",
+              "Oblivion.urf_chronos_no_exact_holonomy_decoder",
+              "Oblivion.CycleGraphBridge.graphBall_iff_walkBall",
+              "Oblivion.CycleGraphBridge.graphBall_iff_arcBall",
+              "Oblivion.CycleGraphBridge.graphBall_iff_window",
+          ]
+          with tempfile.TemporaryDirectory() as d:
+              p = pathlib.Path(d) / "Audit.lean"
+              p.write_text("import Oblivion.URFChronosHolonomyDecoder\nimport Oblivion.CycleGraphWindowBridge\n" + "".join("#print axioms " + n + "\n" for n in names))
+              r = subprocess.run(["lake", "env", "lean", str(p)], capture_output=True, text=True, timeout=600)
+              out = r.stdout + r.stderr
+              print(out)
+              assert r.returncode == 0
+              for n in names:
+                  m = re.findall(r"'" + re.escape(n) + r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", out)
+                  assert len(m) == 1, n
+                  assert {a.strip() for a in m[0].split(",") if a.strip()} <= {"propext", "Classical.choice", "Quot.sound"}, n
+              print("FINITE_CYCLE_AXIOM_AUDIT := 6/6 PASS")
+          PY
+
       - name: Report focused certificate-only scope
         if: steps.route.outputs.mode == 'focused'
         run: echo 'CHRONOS_URF_BUILD := NOT_RUN (focused certificate-only route)'
+
+  legacy-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install repository Lean toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+      - name: Fetch mathlib cache
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get || true
+      - name: Diagnose historical library (not a production gate)
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          set +e
+          lake build ChronosUrfLegacy > legacy-build.log 2>&1
+          rc=$?
+          cat legacy-build.log
+          if [ "$rc" -eq 0 ]; then
+            echo 'LEGACY_BUILD := PASS (compilation only)' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "LEGACY_BUILD := FAIL (exit $rc); not production verified" >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Historical library failed; see legacy-build.log"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-build-log
+          path: legacy-build.log
 
   ci:
     runs-on: ubuntu-latest

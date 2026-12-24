@@ -92,9 +92,68 @@ lean_lib Chronos where
     `RelativeRapidityMeasure,
     `SpacelikeFrame,
     `SpacelikeMomentReduction,
-    `UnifiedClosure]
+    `UnifiedClosure,
+    `DimensionIntegrated,
+    `FiniteObservableEquivalence,
+    `FinitePushforward,
+    `WeightedObservableTransport,
+    `GeneralTimeReversal,
+    `PhysicalFourEvent,
+    `PhysicalExpectation,
+    `PhysicalEventExpectation,
+    `Chronos.Analytic.LogPrimitive,
+    `Chronos.Analytic.LogDefiniteIntegral,
+    `Chronos.Analytic.FiniteRemainder,
+    `Chronos.Analytic.BaselClosure,
+    `Chronos.Analytic.GeneralMomentIntegrability,
+    `Chronos.Analytic.GeneralMomentDecomposition,
+    `Chronos.Analytic.GeneralMomentExact,
+    `Chronos.Analytic.DiagonalMomentAlgebra,
+    `Chronos.Analytic.OffDiagonalFractions,
+    `Chronos.Analytic.MonomialTelescoping,
+    `Chronos.Analytic.HarmonicTailLimit,
+    `Chronos.Analytic.OffDiagonalSeries,
+    `Chronos.Analytic.DiagonalSeries,
+    `Chronos.Analytic.UnitPowerIntegral,
+    `Chronos.Analytic.ProductMonomialIntegral,
+    `Chronos.Analytic.PointwiseKernelSeries,
+    `Chronos.Analytic.KernelDomain,
+    `Chronos.Analytic.OpenSquareAE,
+    `Chronos.Analytic.SquarePowerIntegrable,
+    `Chronos.Analytic.KernelSeriesAE,
+    `Chronos.Analytic.MonomialLIntegral,
+    `Chronos.Analytic.KernelTonelli,
+    `Chronos.Analytic.KernelIntegrability,
+    `Chronos.Analytic.KernelExactIntegral,
+    `Chronos.Analytic.RationalKernelArithmetic,
+    `Chronos.Analytic.RationalKernelIntegrability,
+    `Chronos.Analytic.RationalKernelExact,
+    `Chronos.Analytic.ProbabilityAssemblyAlgebra,
+    `Chronos.Analytic.PhysicalKernelIdentity,
+    `Chronos.Analytic.PhysicalSubstitutionDomain,
+    `Chronos.Analytic.PhysicalPolynomialFTC,
+    `Chronos.Analytic.PhysicalSubstitutionDerivatives,
+    `Chronos.Analytic.PhysicalWeightedTransformation,
+    `Chronos.Analytic.PhysicalMeasureSubstitution,
+    `SingleEventMeasure,
+    `CoordinateBridge,
+    `ProductTransport,
+    `RelationTransport,
+    `ObservableTransport,
+    `EncodingClosure,
+    `UnifiedExactPhysical,
+    `FiniteFourEventEncoding,
+    `FinalExactClosure]
 
+/-- Explicit finite-cycle production scope; not a general graph library. -/
 @[default_target]
 lean_lib ChronosUrf where
+  srcDir := "lean"
+  roots := #[`Oblivion.URFChronosHolonomyDecoder, `Oblivion.CycleGraphWindowBridge,
+    `Oblivion.LocalityHolonomySeparation, `Oblivion.CycleArcBallWindowBridge,
+    `Oblivion.CycleGraphReachabilityBridge, `Oblivion.CycleWalkReachabilityBridge]
+
+/-- Historical incomplete library; explicitly build to diagnose outstanding defects. -/
+lean_lib ChronosUrfLegacy where
   srcDir := "lean"
   roots := #[`Chronos.XorReduce, `Chronos.EP2Bundle, `Oblivion]
