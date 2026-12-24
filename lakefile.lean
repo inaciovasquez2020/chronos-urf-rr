@@ -147,3 +147,36 @@ lean_lib Chronos where
 lean_lib ChronosUrf where
   srcDir := "lean"
   roots := #[`Chronos.XorReduce, `Chronos.EP2Bundle, `Oblivion]
+
+
+-- Verified continuum prefix-statistic separation.
+@[default_target]
+lean_lib ChronosPrefixSeparation where
+  srcDir := "lean"
+  roots := #[
+    `PrefixSeparation,
+    `PrefixPolynomial,
+    `PrefixIntegrated,
+    `PrefixBounded,
+    `PrefixPhysical,
+    `PrefixDensity,
+    `PrefixAffine,
+    `PrefixPhysicalDensity,
+    `PrefixResponse,
+    `PrefixNoncancellation,
+    `PrefixReversal,
+    `PrefixOddNormalization,
+    `PrefixInfluenceSquare,
+    `PrefixMarginal,
+    `PrefixResponseBridge,
+    `PrefixStrictPositivity,
+    `PrefixAnchorCertificate,
+    `PrefixAnchorRealization,
+    `PrefixGeometricRegions,
+    `PrefixSpacelikeRegions,
+    `PrefixMeasureExhaustion,
+    `PrefixDirectAnchor,
+    `PrefixGeometricClosure,
+    `PrefixUnconditionalSeparation,
+    `PrefixFinalComparability
+  ]
