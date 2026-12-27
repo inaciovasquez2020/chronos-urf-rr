@@ -9,6 +9,7 @@ require urf_core from git
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4" @ "69cbc416b3f58ba11e331db067644d0508e78341"
 
+@[default_target]
 lean_lib Chronos where
   srcDir := "lean"
   roots := #[`Chronos,
@@ -144,10 +145,18 @@ lean_lib Chronos where
     `FiniteFourEventEncoding,
     `FinalExactClosure]
 
+/-- Explicit finite-cycle production scope; not a general graph library. -/
+@[default_target]
 lean_lib ChronosUrf where
   srcDir := "lean"
-  roots := #[`Chronos.XorReduce, `Chronos.EP2Bundle, `Oblivion]
+  roots := #[`Oblivion.URFChronosHolonomyDecoder, `Oblivion.CycleGraphWindowBridge,
+    `Oblivion.LocalityHolonomySeparation, `Oblivion.CycleArcBallWindowBridge,
+    `Oblivion.CycleGraphReachabilityBridge, `Oblivion.CycleWalkReachabilityBridge]
 
+/-- Historical incomplete library; explicitly build to diagnose outstanding defects. -/
+lean_lib ChronosUrfLegacy where
+  srcDir := "lean"
+  roots := #[`Chronos.XorReduce, `Chronos.EP2Bundle, `Oblivion]
 
 -- Verified continuum prefix-statistic separation.
 @[default_target]

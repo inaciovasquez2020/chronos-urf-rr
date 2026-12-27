@@ -1,0 +1,11 @@
+# Constant-scale nonidentifiability in normalized causal sampling
+
+Status: mathematical argument; finite exact replay pending CI; Lean verification NOT_RUN; independent novelty NOT_ESTABLISHED.
+
+The existing `research/certificates/minkowski-reconstruction-20261129/README.md` describes conditional signed-metric-law convergence relative to a reference diamond, explicitly leaving intrinsic event selection and unconditional emergence open. The existing ECPM product-order obstruction in `research/certificates/ecpm_event_volume_obstruction_20261127/README.md` is a distinct result; neither certificate is modified.
+
+Let D be a fixed time-oriented, finite-positive-volume Lorentzian region of dimension d with smooth metric g. For any constant c>0 put g_c=c^2 g, with the same time orientation. The causal relation is unchanged (the signs of all squared tangent norms are unchanged). The metric volume density is multiplied by c^d. Therefore the normalized probability measure mu_c=vol_{g_c}/vol_{g_c}(D) equals mu_1. For every n, independent sampling from that measure has the same product law and the same deterministic causal-order map for g and g_c. Hence the entire labeled/unlabeled finite-poset law is identical for all n, even with arbitrary order-derived statistics. But total volume differs by c^d and proper time along a fixed timelike curve differs by c. Absolute scale is not identifiable from normalized order observations alone. A fixed anchored domain with its absolute volume supplied, an externally calibrated density or proper-time unit, or suitable additional observables can break this ambiguity; uniqueness beyond scale must be proved separately.
+
+The finite replay uses exact rational coordinate pairs in a flat 3+1 box and rational scale factors, including null, timelike, and spacelike pairs. It checks interval signs, normalized discrete volume masses and differing dimensional quantities. This is not a continuum integration proof in Lean; the general argument above is algebraic/measure-theoretic. It does not challenge dimensionless or scale-fixed probability theorems, infer a physical extra dimension, or disprove conditional reconstruction with calibrated data. Relevant context: Surya, Living Reviews in Relativity 22, 5 (2019), doi:10.1007/s41114-019-0023-1.
+
+Audited main revision: `3c8d5a120801efff9fd8dbac15523e393780235e`.
