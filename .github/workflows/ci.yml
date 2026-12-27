@@ -72,6 +72,186 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lake build Chronos
 
+      - name: Build Chronos prefix separation and audit all declarations
+        if: steps.route.outputs.mode == 'full'
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build ChronosPrefixSeparation
+          git diff --exit-code -- lean-toolchain lake-manifest.json
+          python3 - <<'PY'
+          import pathlib, re, subprocess, tempfile
+          modules = ["PrefixAffine","PrefixAnchorCertificate","PrefixAnchorRealization","PrefixBounded","PrefixDensity","PrefixDirectAnchor","PrefixFinalComparability","PrefixGeometricClosure","PrefixGeometricRegions","PrefixInfluenceSquare","PrefixIntegrated","PrefixMarginal","PrefixMeasureExhaustion","PrefixNoncancellation","PrefixOddNormalization","PrefixPhysical","PrefixPhysicalDensity","PrefixPolynomial","PrefixResponse","PrefixResponseBridge","PrefixReversal","PrefixSeparation","PrefixSpacelikeRegions","PrefixStrictPositivity","PrefixUnconditionalSeparation"]
+          names = [
+              "ChronosFinite.Perturbation.affine_density_positive",
+              "ChronosFinite.Perturbation.affine_density_measurable",
+              "ChronosFinite.Perturbation.affine_density_finite",
+              "ChronosFinite.Perturbation.affine_real_integrable",
+              "ChronosFinite.Perturbation.affine_real_normalized",
+              "ChronosFinite.Perturbation.affine_density_normalized",
+              "ChronosFinite.Perturbation.affine_sampling_probability",
+              "ChronosFinite.Perturbation.affine_four_sampling_probability",
+              "ChronosFinite.Perturbation.anchor_minimum_certificate",
+              "ChronosFinite.Perturbation.anchor_maximum_star_certificate",
+              "ChronosFinite.Perturbation.anchor_minimum_probability",
+              "ChronosFinite.Perturbation.anchor_maximum_star_probability",
+              "ChronosFinite.Perturbation.physical_precedes_iff",
+              "ChronosFinite.Perturbation.physical_anchor_minimum_certificate",
+              "ChronosFinite.Perturbation.physical_anchor_maximum_star_certificate",
+              "ChronosFinite.Perturbation.physical_anchor_minimum_observable",
+              "ChronosFinite.Perturbation.physical_anchor_maximum_star_observable",
+              "ChronosFinite.Perturbation.bounded_observable_integrable",
+              "ChronosFinite.Perturbation.bounded_coefficients_integrable",
+              "ChronosFinite.Perturbation.bounded_integrated_odd_response",
+              "ChronosFinite.Perturbation.density4_measurable",
+              "ChronosFinite.Perturbation.normalized_density_probability",
+              "ChronosFinite.Perturbation.sampleMeasure4_probability",
+              "ChronosFinite.Perturbation.sampleMeasure4_withDensity",
+              "ChronosFinite.Perturbation.density4_probability",
+              "ChronosFinite.Perturbation.density4_integral_conversion",
+              "ChronosFinite.Perturbation.averaged_past_anchor_one",
+              "ChronosFinite.Perturbation.averaged_future_anchor_deficit",
+              "ChronosFinite.Perturbation.canonical_comparability_even",
+              "ChronosFinite.Perturbation.canonical_equal_comparability_separation",
+              "ChronosFinite.Perturbation.canonical_physical_response_strictly_positive",
+              "ChronosFinite.Perturbation.prefix_inner_diamond_open",
+              "ChronosFinite.Perturbation.prefix_past_cap_open",
+              "ChronosFinite.Perturbation.prefix_inner_diamond_subset",
+              "ChronosFinite.Perturbation.prefix_inner_diamond_antitone",
+              "ChronosFinite.Perturbation.prefix_past_cap_subset",
+              "ChronosFinite.Perturbation.prefix_past_cap_nonempty",
+              "ChronosFinite.Perturbation.prefix_past_cap_volume_positive",
+              "ChronosFinite.Perturbation.prefix_past_cap_uniform_positive",
+              "ChronosFinite.Perturbation.prefix_cap_precedes_inner",
+              "ChronosFinite.Perturbation.prefix_inner_reverse_mem",
+              "ChronosFinite.Perturbation.prefix_inner_precedes_reverse_cap",
+              "ChronosFinite.Perturbation.odd_part_cross_integrable",
+              "ChronosFinite.Perturbation.odd_part_reverse_cross_integrable",
+              "ChronosFinite.Perturbation.odd_part_reverse_cross_identity",
+              "ChronosFinite.Perturbation.canonical_odd_square_identity",
+              "ChronosFinite.Perturbation.canonical_odd_cross_nonnegative",
+              "ChronosFinite.Perturbation.weighted_coefficients",
+              "ChronosFinite.Perturbation.weightedObservable_integrable",
+              "ChronosFinite.Perturbation.integrated_expansion",
+              "ChronosFinite.Perturbation.integrated_at_zero",
+              "ChronosFinite.Perturbation.integrated_odd_response",
+              "ChronosFinite.Perturbation.integrated_first_order_remainder",
+              "ChronosFinite.Perturbation.prefix_move_two_preserving",
+              "ChronosFinite.Perturbation.prefix_move_three_preserving",
+              "ChronosFinite.Perturbation.prefix_move_four_preserving",
+              "ChronosFinite.Perturbation.averaged_prefix_measurable",
+              "ChronosFinite.Perturbation.averaged_prefix_bounds",
+              "ChronosFinite.Perturbation.physical_averaged_influence_measurable",
+              "ChronosFinite.Perturbation.averaged_prefix_section_integrable",
+              "ChronosFinite.Perturbation.physical_averaged_influence_bounds",
+              "ChronosFinite.Perturbation.physical_marginal_weighted_fubini",
+              "ChronosFinite.Perturbation.prefix_exhaustion_radius_positive",
+              "ChronosFinite.Perturbation.prefix_exhaustion_radius_le",
+              "ChronosFinite.Perturbation.prefix_exhaustion_monotone",
+              "ChronosFinite.Perturbation.prefix_exhaustion_union",
+              "ChronosFinite.Perturbation.prefix_uniform_diamond_full",
+              "ChronosFinite.Perturbation.prefix_exhaustion_measure_sup",
+              "ChronosFinite.Perturbation.linear_cubic_noncancellation",
+              "ChronosFinite.Perturbation.physical_response_separation",
+              "ChronosFinite.Perturbation.normalized_physical_separation",
+              "ChronosFinite.Perturbation.physical_reverse_integral",
+              "ChronosFinite.Perturbation.physical_odd_mean_zero",
+              "ChronosFinite.Perturbation.physical_odd_part_measurable",
+              "ChronosFinite.Perturbation.physical_odd_part_reversal",
+              "ChronosFinite.Perturbation.physical_odd_part_bounds",
+              "ChronosFinite.Perturbation.physical_odd_part_mean_zero",
+              "ChronosFinite.Perturbation.prefix_count_le_extensions",
+              "ChronosFinite.Perturbation.finite_prefix_probability_bounds",
+              "ChronosFinite.Perturbation.physical_prefix_bounds",
+              "ChronosFinite.Perturbation.physical_prefix_measurable",
+              "ChronosFinite.Perturbation.physical_sampling_probability",
+              "ChronosFinite.Perturbation.physical_prefix_integrable",
+              "ChronosFinite.Perturbation.physical_prefix_expectation",
+              "ChronosFinite.Perturbation.physical_prefix_odd_response",
+              "ChronosFinite.Perturbation.physical_sampleMeasure4_eq",
+              "ChronosFinite.Perturbation.perturbed_physical_probability_measure",
+              "ChronosFinite.Perturbation.affine_density4_toReal",
+              "ChronosFinite.Perturbation.perturbed_physical_expectation_eq_weighted",
+              "ChronosFinite.Perturbation.perturbed_physical_at_zero",
+              "ChronosFinite.Perturbation.weight_expansion",
+              "ChronosFinite.Perturbation.weight_at_zero",
+              "ChronosFinite.Perturbation.weight_first_order_remainder",
+              "ChronosFinite.Perturbation.weight_odd_response",
+              "ChronosFinite.Perturbation.weight_even_response",
+              "ChronosFinite.Perturbation.observable_weight_expansion",
+              "ChronosFinite.Perturbation.observable_odd_response",
+              "ChronosFinite.Perturbation.observable_first_order_remainder",
+              "ChronosFinite.Perturbation.physical_coordinate_measurability",
+              "ChronosFinite.Perturbation.physical_coordinate_bounds",
+              "ChronosFinite.Perturbation.perturbed_physical_odd_response",
+              "ChronosFinite.Perturbation.normalized_physical_response",
+              "ChronosFinite.Perturbation.physical_sample_integral_preserving",
+              "ChronosFinite.Perturbation.prefix_move_two_coordinate",
+              "ChronosFinite.Perturbation.prefix_move_three_coordinate",
+              "ChronosFinite.Perturbation.prefix_move_four_coordinate",
+              "ChronosFinite.Perturbation.prefix_weighted_integrable",
+              "ChronosFinite.Perturbation.physical_response_marginal_bridge",
+              "ChronosFinite.Perturbation.canonical_physical_measurable",
+              "ChronosFinite.Perturbation.canonical_physical_bounded",
+              "ChronosFinite.Perturbation.canonical_physical_mean_zero",
+              "ChronosFinite.Perturbation.canonical_physical_response_square",
+              "ChronosFinite.Perturbation.canonical_physical_response_nonnegative",
+              "ChronosFinite.Perturbation.physical_reverse_involution",
+              "ChronosFinite.Perturbation.physical_reverse_chronology",
+              "ChronosFinite.Perturbation.physical_reverse_diamond",
+              "ChronosFinite.Perturbation.physical_reverse_volume_preserving",
+              "ChronosFinite.Perturbation.physical_reverse_uniform_preserving",
+              "ChronosFinite.Perturbation.physical_reverse_sample_preserving",
+              "ChronosFinite.separation_past_valid",
+              "ChronosFinite.separation_future_valid",
+              "ChronosFinite.separation_past_comparable",
+              "ChronosFinite.separation_future_comparable",
+              "ChronosFinite.separation_past_extensions",
+              "ChronosFinite.separation_future_extensions",
+              "ChronosFinite.separation_past_prefix",
+              "ChronosFinite.separation_future_prefix",
+              "ChronosFinite.separation_equal_comparability",
+              "ChronosFinite.separation_distinct_prefix_rates",
+              "ChronosFinite.prefix_not_determined_by_comparability",
+              "ChronosFinite.Perturbation.prefix_spacelike_box_open",
+              "ChronosFinite.Perturbation.prefix_spacelike_box_nonempty",
+              "ChronosFinite.Perturbation.prefix_spacelike_box_inner",
+              "ChronosFinite.Perturbation.prefix_spacelike_box_diamond",
+              "ChronosFinite.Perturbation.prefix_spacelike_box_volume_positive",
+              "ChronosFinite.Perturbation.prefix_spacelike_box_uniform_positive",
+              "ChronosFinite.Perturbation.prefix_spacelike_box_separation",
+              "ChronosFinite.Perturbation.prefix_space_unit_vector",
+              "ChronosFinite.Perturbation.prefix_three_spacelike_centers",
+              "ChronosFinite.Perturbation.prefix_three_spacelike_regions",
+              "ChronosFinite.Perturbation.canonical_physical_integrable",
+              "ChronosFinite.Perturbation.canonical_physical_square_integrable",
+              "ChronosFinite.Perturbation.canonical_physical_square_zero_iff",
+              "ChronosFinite.Perturbation.canonical_physical_response_zero_iff",
+              "ChronosFinite.Perturbation.canonical_physical_response_positive_iff",
+              "ChronosFinite.Perturbation.canonical_physical_normalized_measure",
+              "ChronosFinite.Perturbation.canonical_physical_unconditional_separation",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          if len(names) != 147 or len(set(names)) != 147:
+              raise SystemExit("PREFIX_AXIOM_MANIFEST := FAIL")
+          with tempfile.TemporaryDirectory() as d:
+              p = pathlib.Path(d) / "Audit.lean"
+              p.write_text("".join("import " + m + "\n" for m in modules) + "".join("#print axioms " + n + "\n" for n in names), encoding="utf-8")
+              result = subprocess.run(["lake", "env", "lean", str(p)], capture_output=True, text=True, timeout=600)
+              output = result.stdout + "\n" + result.stderr
+              print(output)
+              if result.returncode != 0:
+                  raise SystemExit("PREFIX_AXIOM_COMPILATION := FAIL")
+              for n in names:
+                  matches = re.findall(r"'" + re.escape(n) + r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", output)
+                  if len(matches) != 1:
+                      raise SystemExit("PREFIX_AXIOM_MISSING_OR_DUPLICATE := " + n)
+                  axioms = {a.strip() for a in matches[0].split(",") if a.strip()}
+                  if not axioms <= allowed:
+                      raise SystemExit("PREFIX_AXIOM_DISALLOWED := " + n + " " + repr(axioms))
+              print("PREFIX_AXIOM_AUDIT := 147/147 PASS")
+          PY
+
       - name: Audit gravity theorem axioms
         if: steps.route.outputs.mode == 'full'
         run: |
