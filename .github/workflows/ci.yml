@@ -72,6 +72,15 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lake build Chronos
 
+      - name: Build Chronos dimension identification and audit all declarations
+        if: steps.route.outputs.mode == 'full'
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build ChronosDimensionIdentification
+          python3 scripts/audit_chronos_dimension_identification.py
+          git diff --exit-code HEAD -- lean-toolchain lake-manifest.json
+
       - name: Build Chronos prefix separation and audit all declarations
         if: steps.route.outputs.mode == 'full'
         run: |

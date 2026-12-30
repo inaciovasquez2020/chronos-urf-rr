@@ -189,3 +189,26 @@ lean_lib ChronosPrefixSeparation where
     `PrefixUnconditionalSeparation,
     `PrefixFinalComparability
   ]
+
+-- Verified global physical dimension identification.
+@[default_target]
+lean_lib ChronosDimensionIdentification where
+  srcDir := "lean"
+  roots := #[
+    `DimensionAggregateMoments,
+    `DimensionContraction,
+    `DimensionIdentification,
+    `DimensionMarginals,
+    `DimensionMotifExpectations,
+    `DimensionPhysicalOne,
+    `DimensionPhysicalReversal,
+    `DimensionPhysicalTail,
+    `DimensionStarAggregate,
+    `DimensionStarBound,
+    `DimensionStarExpectations,
+    `DimensionStarIntegrals,
+    `DimensionStability,
+    `DimensionAbsoluteRecovery,
+    `DimensionScoreBounds,
+    `DimensionRareEvent
+  ]
