@@ -210,5 +210,10 @@ lean_lib ChronosDimensionIdentification where
     `DimensionStability,
     `DimensionAbsoluteRecovery,
     `DimensionScoreBounds,
-    `DimensionRareEvent
+    `DimensionRareEvent,
+    `DimensionTenMotifs,
+    `DimensionSampleComplexity,
+    `DimensionExponential,
+    `DimensionDecoder,
+    `DimensionSampleLowerBound
   ]
