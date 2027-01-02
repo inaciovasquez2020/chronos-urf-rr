@@ -1,0 +1,13 @@
+ENNReal.ofReal_div_of_pos {x y : ℝ} (hy : 0 < y) : ENNReal.ofReal (x / y) = ENNReal.ofReal x / ENNReal.ofReal y
+Real.sqrt_pos.mpr : 0 < ?m.1 → 0 < √?m.1
+Chronos.DimensionMetricDensity.exact_density_ratio (d : ℕ) (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) :
+  (√((1 + a) ^ d) / √((1 - a) ^ d)) ^ 2 = 1 / ((1 - a) / (1 + a)) ^ d
+Chronos.DimensionMetricDensity.metric_density_band {d : ℕ} {A : MetricMatrix d} (hA : Matrix.IsHermitian A) (a : ℝ)
+  (ha : 0 ≤ a) (ha1 : a < 1) (hpert : ∀ (v : Vec d), ‖matrixAction A v - referenceReflection v‖ ≤ a * ‖v‖) :
+  √((1 - a) ^ d) ≤ metricDensity A ∧ metricDensity A ≤ √((1 + a) ^ d)
+Chronos.DimensionVolumeRatio.comparison_constant (d : ℕ) (ρ : ℝ) (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1) :
+  ∃ k, 1 ≤ k ∧ k ^ 2 = 1 / ρ ^ (3 * d - 2)
+Chronos.DimensionVolumeRatio.dimension_density_ratio_budget (d : ℕ) (hd : 2 ≤ d) (ρ k a b : ℝ) (hρ : 0 < ρ) (hk : 1 ≤ k)
+  (ha : 0 ≤ a) (hb : 0 ≤ b) (hk2 : k ^ 2 = 1 / ρ ^ (3 * d - 2)) (ha2 : a ^ 2 ≤ 1 / ρ ^ d) (hbnd : b ≤ 1 / ρ ^ (d - 1))
+  (lo hi α β : ENNReal) (hlo0 : lo ≠ 0) (hloT : lo ≠ ⊤) (hD : hi / lo ≤ ENNReal.ofReal a)
+  (hV : β / α ≤ ENNReal.ofReal b) : hi * β / (lo * α) ≤ ENNReal.ofReal k

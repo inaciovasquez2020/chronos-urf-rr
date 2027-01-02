@@ -1,0 +1,110 @@
+def Chronos.DimensionCausalEndpoint.speedBefore.{u_1} : {E : Type u_1} →
+  [NormedAddCommGroup E] → ℝ → ℝ × E → ℝ × E → Prop :=
+fun {E} [NormedAddCommGroup E] c p q => p.1 < q.1 ∧ ‖q.2 - p.2‖ < c * (q.1 - p.1)
+def Chronos.DimensionCausalEndpoint.speedDiamond.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → ℝ → Set (ℝ × E) :=
+fun {E} [NormedAddCommGroup E] c =>
+  {z | Chronos.DimensionCausalEndpoint.speedBefore c (0, 0) z ∧ Chronos.DimensionCausalEndpoint.speedBefore c z (1, 0)}
+def Chronos.DimensionCausalEndpoint.chartBefore.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → Set (ℝ × E) → (ℝ × E → ℝ → E → Prop) → ℝ × E → ℝ × E → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] U T p q =>
+  p.1 < q.1 ∧
+    ∃ f v,
+      f 0 = p.2 ∧
+        f 1 = q.2 ∧
+          ContinuousOn v (Icc 0 1) ∧
+            (∀ t ∈ Icc 0 1, HasDerivWithinAt f (v t) (Icc 0 1) t) ∧
+              ∀ t ∈ Icc 0 1,
+                Chronos.DimensionCausalEndpoint.graphPoint p q f t ∈ U ∧
+                  T (Chronos.DimensionCausalEndpoint.graphPoint p q f t) (q.1 - p.1) (v t)
+def Chronos.MinkowskiDiamond.precedes.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → ℝ × E → ℝ × E → Prop :=
+fun {E} [NormedAddCommGroup E] p q => ‖q.2 - p.2‖ < q.1 - p.1
+def Chronos.MinkowskiDiamond.diamond.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → ℝ × E → ℝ × E → Set (ℝ × E) :=
+fun {E} [NormedAddCommGroup E] a b =>
+  {p | Chronos.MinkowskiDiamond.precedes a p ∧ Chronos.MinkowskiDiamond.precedes p b}
+def Chronos.DimensionPhysicalShell.D.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → Set (ℝ × E) :=
+fun {E} [NormedAddCommGroup E] => Chronos.MinkowskiDiamond.diamond 0 Chronos.GeneralPhysicalVolume.unitTip
+def Chronos.DimensionPhysicalShell.base.{u_1} : {E : Type u_1} →
+  [inst : MeasurableSpace E] → Measure E → Measure (ℝ × E) :=
+fun {E} [MeasurableSpace E] μ => volume.prod μ
+@Chronos.DimensionPhysicalShell.eventLaw_normalized : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  [Nontrivial E] (μ : Measure E) [μ.IsAddHaarMeasure],
+  Chronos.GeneralDirectedMotifs.eventLaw μ =
+    Chronos.DimensionPhysicalShell.normalization μ •
+      (Chronos.DimensionPhysicalShell.base μ).restrict Chronos.DimensionPhysicalShell.D
+@Chronos.DimensionTwoSidedShell.physical_shell_R : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  [Nontrivial E] (μ : Measure E) [μ.IsAddHaarMeasure] (n : ℕ),
+  Module.finrank ℝ E = n + 1 →
+    ∀ (ρ : ℝ),
+      0 ≤ ρ →
+        ρ ≤ 1 →
+          (((Chronos.GeneralDirectedMotifs.eventLaw μ).prod (Chronos.GeneralDirectedMotifs.eventLaw μ))
+                (Chronos.DimensionPhysicalShell.pairTest 1 \ Chronos.DimensionPhysicalShell.pairTest ρ)).toReal ≤
+            (1 - ρ ^ (n + 1)) * Chronos.DimensionMoments.R ↑(n + 2)
+@Chronos.DimensionTwoSidedShell.expanded_shell : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  [Nontrivial E] (μ : Measure E) [μ.IsAddHaarMeasure] (ρ : ℝ),
+  0 < ρ →
+    ρ ≤ 1 →
+      (((Chronos.GeneralDirectedMotifs.eventLaw μ).prod (Chronos.GeneralDirectedMotifs.eventLaw μ))
+            (Chronos.DimensionPhysicalShell.pairTest ρ⁻¹ \ Chronos.DimensionPhysicalShell.pairTest 1)).toReal ≤
+        (1 - ρ ^ Module.finrank ℝ E) / ρ ^ Module.finrank ℝ E *
+          (((Chronos.GeneralDirectedMotifs.eventLaw μ).prod (Chronos.GeneralDirectedMotifs.eventLaw μ))
+              (Chronos.DimensionPhysicalShell.pairTest 1)).toReal
+@Chronos.DimensionTwoSidedShell.comparability_mass : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  [Nontrivial E] (μ : Measure E) [μ.IsAddHaarMeasure] (n : ℕ),
+  Module.finrank ℝ E = n + 1 →
+    ((Chronos.GeneralDirectedMotifs.eventLaw μ).prod (Chronos.GeneralDirectedMotifs.eventLaw μ))
+        (Chronos.DimensionPhysicalShell.pairTest 1) =
+      ENNReal.ofReal (Chronos.DimensionMoments.R ↑(n + 2))
+@Chronos.DimensionMetricDiamond.metric_endpoint_sandwich : ∀ {n : ℕ}
+  (U : Set (ℝ × Chronos.DimensionMetricDensity.Vec n))
+  (G : ℝ × Chronos.DimensionMetricDensity.Vec n → Chronos.DimensionMetricDensity.MetricMatrix (n + 1)) (a : ℝ),
+  0 ≤ a →
+    a < 1 →
+      Convex ℝ U →
+        (∀ z ∈ U, Matrix.IsHermitian (G z)) →
+          (∀ z ∈ U,
+              ∀ (w : Chronos.DimensionMetricDensity.Vec (n + 1)),
+                ‖Chronos.DimensionMetricDensity.matrixAction (G z) w -
+                      Chronos.DimensionMetricDensity.referenceReflection w‖ ≤
+                  a * ‖w‖) →
+            ∀ (p q : ℝ × Chronos.DimensionMetricDensity.Vec n),
+              p ∈ U →
+                q ∈ U →
+                  (Chronos.DimensionCausalEndpoint.speedBefore (Chronos.DimensionMetricCone.innerSpeed a) p q →
+                      Chronos.DimensionCausalEndpoint.chartBefore U (Chronos.DimensionMetricDiamond.metricTimelike G) p
+                        q) ∧
+                    (Chronos.DimensionCausalEndpoint.chartBefore U (Chronos.DimensionMetricDiamond.metricTimelike G) p
+                        q →
+                      Chronos.DimensionCausalEndpoint.speedBefore (Chronos.DimensionMetricCone.outerSpeed a) p q)
+@Chronos.DimensionScoreTransfer.score_stability : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (ν : Measure (ℝ × E)) [IsProbabilityMeasure ν] (S : Set ((ℝ × E) × ℝ × E)),
+  MeasurableSet S →
+    ∀ (r : Chronos.PhysicalFourEvent.Sample E → Chronos.DimensionFinite.Rel),
+      (Measurable fun x => Chronos.DimensionEncoding.encode (r x)) →
+        (∀ (x : Chronos.PhysicalFourEvent.Sample E) (i j : Fin 4),
+            i < j →
+              (x i, x j) ∉ S →
+                Chronos.DimensionEncoding.directedDigit (r x) ↑i ↑j =
+                  Chronos.DimensionEncoding.directedDigit (Chronos.PhysicalFourEvent.physicalRel x) ↑i ↑j) →
+          |(∫ (x : Chronos.PhysicalFourEvent.Sample E),
+                  Chronos.DimensionBridge.front (Chronos.DimensionEncoding.encode (r x)) ∂Measure.pi fun x => ν) -
+                ∫ (x : Chronos.PhysicalFourEvent.Sample E),
+                  Chronos.DimensionBridge.front (Chronos.PhysicalFourEvent.physicalCode x) ∂Measure.pi fun x => ν| ≤
+            6 * ((ν.prod ν) S).toReal
+@Chronos.DimensionScoreTransfer.pointwise_score_transfer : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [inst_4 : MeasurableSpace E] [BorelSpace E]
+  (S : Set ((ℝ × E) × ℝ × E)) (r : Chronos.PhysicalFourEvent.Sample E → Chronos.DimensionFinite.Rel),
+  (∀ (x : Chronos.PhysicalFourEvent.Sample E) (i j : Fin 4),
+      i < j →
+        (x i, x j) ∉ S →
+          Chronos.DimensionEncoding.directedDigit (r x) ↑i ↑j =
+            Chronos.DimensionEncoding.directedDigit (Chronos.PhysicalFourEvent.physicalRel x) ↑i ↑j) →
+    ∀ (x : Chronos.PhysicalFourEvent.Sample E),
+      |Chronos.DimensionBridge.front (Chronos.DimensionEncoding.encode (r x)) -
+            Chronos.DimensionBridge.front (Chronos.PhysicalFourEvent.physicalCode x)| ≤
+        (Chronos.DimensionScoreTransfer.badSet S).indicator (fun x => 1) x

@@ -1,0 +1,34 @@
+Chronos.DimensionDecoder.recoverDimension_correct (D d : ℕ) (y : ℝ) (hd : DimensionCandidate D y d) :
+  recoverDimension D y = some d
+Chronos.DimensionDecoder.recoverDimension_sound (D d : ℕ) (y : ℝ) (h : recoverDimension D y = some d) :
+  DimensionCandidate D y d
+Finset.measurable_sum.{u_2, u_3, u_4} {M : Type u_2} {ι : Type u_3} {α : Type u_4} [AddCommMonoid M] [MeasurableSpace M]
+  [MeasurableAdd₂ M] {m : MeasurableSpace α} {f : ι → α → M} (s : Finset ι) (hf : ∀ i ∈ s, Measurable (f i)) :
+  Measurable fun a => ∑ i ∈ s, f i a
+Chronos.DimensionPhysicalConfidence.curved_dimension4_failure_bound (D : ℕ) (hD : 4 ≤ D) (U : Set (ℝ × Vec 3))
+  (G : ℝ × Vec 3 → MetricMatrix 4) (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) (hU : IsOpen U) (hconvex : Convex ℝ U)
+  (hG : ContinuousOn G U) (hp : (0, 0) ∈ U) (hq : (1, 0) ∈ U) (hcontain : speedDiamond (innerSpeed a) ⊆ U)
+  (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+  (hpert : ∀ z ∈ U, ∀ (w : Vec 4), ‖matrixAction (G z) w - referenceReflection w‖ ≤ a * ‖w‖)
+  (hsmall : a ≤ 5 * p 4 / 3924) (n : ℕ) (hn : 0 < n) :
+  (Measure.pi fun x => FourLaw (physicalProbability (base ℙ) U G)).real
+      {x | recoverDimension D (blockMean n (curvedBlockScore U G) x) ≠ some 4} ≤
+    2 * Real.exp (-2 * ↑n * (p 4 / 18) ^ 2)
+/Volumes/ResearchSSD/Research/chronos-d53b.FBZnfOAU/DimensionLocalConfidence.lean:388:35: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Volumes/ResearchSSD/Research/chronos-d53b.FBZnfOAU/DimensionLocalConfidence.lean:388:35: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Chronos.DimensionLocalConfidence.decoder4_failure_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionLocalConfidence.shrinking_chart_failure_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionLocalConfidence.canonical_shrinking_failure_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionLocalConfidence.canonical_shrinking_confidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

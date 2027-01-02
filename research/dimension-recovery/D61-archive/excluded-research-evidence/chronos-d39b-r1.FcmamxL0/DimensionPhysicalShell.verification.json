@@ -1,0 +1,48 @@
+{
+  "module": "DimensionPhysicalShell",
+  "build": "PASS",
+  "axiom_audits": {
+    "Chronos.DimensionPhysicalShell.pairTest_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPhysicalShell.shuffle_preimage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPhysicalShell.shuffle_preserving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPhysicalShell.eventLaw_normalized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPhysicalShell.event_pair_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPhysicalShell.physical_pair_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPhysicalShell.pairTest_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPhysicalShell.physical_shell_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "theorem_count": 8,
+  "timeout_seconds": 300
+}

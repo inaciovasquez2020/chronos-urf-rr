@@ -1,0 +1,9 @@
+{
+  "D39A": "LEAN_VERIFIED",
+  "D39B_R1": "LEAN_VERIFIED",
+  "physical_pair_contraction": "LEAN_VERIFIED",
+  "physical_shell_probability": "LEAN_VERIFIED",
+  "D39_axiom_audits": 17,
+  "D37_through_D39_axiom_audits": 43,
+  "curved_measure_score_transfer": "OPEN"
+}

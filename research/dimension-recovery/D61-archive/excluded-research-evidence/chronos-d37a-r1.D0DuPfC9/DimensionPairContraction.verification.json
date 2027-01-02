@@ -1,0 +1,53 @@
+{
+  "module": "DimensionPairContraction",
+  "build": "PASS",
+  "axiom_audits": {
+    "Chronos.DimensionPairContraction.pairs_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPairContraction.homothety_coordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPairContraction.homothety_difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPairContraction.fiber_image_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPairContraction.fiber_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPairContraction.pair_contraction_ordered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPairContraction.pair_swap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPairContraction.pair_swap_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionPairContraction.pair_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "theorem_count": 9,
+  "timeout_seconds": 300
+}

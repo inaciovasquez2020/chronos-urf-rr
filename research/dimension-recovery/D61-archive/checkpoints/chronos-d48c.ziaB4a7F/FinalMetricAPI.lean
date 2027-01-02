@@ -1,0 +1,11 @@
+import DimensionNormalizedPhysicalMeasure
+import DimensionMetricIntegrated
+
+open Set MeasureTheory
+
+#check @Chronos.DimensionMetricDiamond.metric_diamond_sandwich
+#check @Chronos.DimensionMetricIntegrated.metric_speeds_positive
+#check @Chronos.DimensionMetricIntegrated.integrated_envelope_distortion
+#check @Chronos.DimensionPhysicalMeasure.metric_physical_measure_bounds
+#check @Chronos.DimensionNormalizedPhysicalMeasure.physical_probability_from_sandwich
+

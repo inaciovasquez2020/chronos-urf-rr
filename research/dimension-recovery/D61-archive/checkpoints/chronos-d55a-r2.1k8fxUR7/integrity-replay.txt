@@ -1,0 +1,14 @@
+./CoreProbe.lean: OK
+./DependencyProbe.lean: OK
+./DimensionMetricScaleInvariant.lean: OK
+./DimensionMetricScaleInvariant.olean: OK
+./build.log: OK
+./core-probe.log: OK
+./dependency-probe.log: OK
+./head-after.txt: OK
+./head-before.txt: OK
+./lean-path.txt: OK
+./lean-version.txt: OK
+./removed-core-paths.txt: OK
+./status-after.bin: OK
+./status-before.bin: OK

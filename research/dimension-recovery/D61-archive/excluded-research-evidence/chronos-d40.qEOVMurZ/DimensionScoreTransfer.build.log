@@ -1,0 +1,89 @@
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionScoreTransfer.lean:54:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |front (c x)|
+in the target expression
+  |(front ∘ c) x| ≤ 1
+
+case h
+Ω : Type u_1
+inst✝¹ : MeasurableSpace Ω
+m : Measure Ω
+inst✝ : IsFiniteMeasure m
+c : Ω → Code
+hc : Measurable c
+x : Ω
+⊢ |(front ∘ c) x| ≤ 1
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionScoreTransfer.lean:89:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionScoreTransfer.liftPair_measurable`:
+  [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedAddCommGroup
+  E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionScoreTransfer.lean:104:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionScoreTransfer.liftPair_mass`:
+  [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedAddCommGroup
+  E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionScoreTransfer.lean:187:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  directedDigit (r x) ↑0 ↑1
+in the target expression
+  pack (directedDigit (r x) 0 1) (directedDigit (r x) 0 2) (directedDigit (r x) 0 3) (directedDigit (r x) 1 2)
+      (directedDigit (r x) 1 3) (directedDigit (r x) 2 3) =
+    pack (directedDigit (physicalRel x) 0 1) (directedDigit (physicalRel x) 0 2) (directedDigit (physicalRel x) 0 3)
+      (directedDigit (physicalRel x) 1 2) (directedDigit (physicalRel x) 1 3) (directedDigit (physicalRel x) 2 3)
+
+case h
+E : Type u_1
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : ProperSpace E
+inst✝¹ : MeasurableSpace E
+inst✝ : BorelSpace E
+S : Set ((ℝ × E) × ℝ × E)
+r : Sample E → DimensionFinite.Rel
+hgap :
+  ∀ (x : Sample E) (i j : Fin 4),
+    i < j → (x i, x j) ∉ S → directedDigit (r x) ↑i ↑j = directedDigit (physicalRel x) ↑i ↑j
+x : Sample E
+hb : x ∉ badSet S
+h01 : directedDigit (r x) ↑0 ↑1 = directedDigit (physicalRel x) ↑0 ↑1
+h02 : directedDigit (r x) ↑0 ↑2 = directedDigit (physicalRel x) ↑0 ↑2
+h03 : directedDigit (r x) ↑0 ↑3 = directedDigit (physicalRel x) ↑0 ↑3
+h12 : directedDigit (r x) ↑1 ↑2 = directedDigit (physicalRel x) ↑1 ↑2
+h13 : directedDigit (r x) ↑1 ↑3 = directedDigit (physicalRel x) ↑1 ↑3
+h23 : directedDigit (r x) ↑2 ↑3 = directedDigit (physicalRel x) ↑2 ↑3
+⊢ pack (directedDigit (r x) 0 1) (directedDigit (r x) 0 2) (directedDigit (r x) 0 3) (directedDigit (r x) 1 2)
+      (directedDigit (r x) 1 3) (directedDigit (r x) 2 3) =
+    pack (directedDigit (physicalRel x) 0 1) (directedDigit (physicalRel x) 0 2) (directedDigit (physicalRel x) 0 3)
+      (directedDigit (physicalRel x) 1 2) (directedDigit (physicalRel x) 1 3) (directedDigit (physicalRel x) 2 3)
+'Chronos.DimensionScoreTransfer.prefix_le_extension' depends on axioms: [propext, Quot.sound]
+'Chronos.DimensionScoreTransfer.front_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.finite_score_integrable' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionScoreTransfer.real_union_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.liftPair_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.badSet_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.liftPair_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.badSet_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.pointwise_score_transfer' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionScoreTransfer.score_stability' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.physical_score_stability' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

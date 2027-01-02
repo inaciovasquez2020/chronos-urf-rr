@@ -1,0 +1,148 @@
+=== AUTHENTICATE D54F ===
+audit.log: OK
+=== AUTHENTICATE D53B SOURCE ===
+DimensionLocalConfidence.lean D54F_IDENTITY := PASS
+DimensionLocalConfidence.olean D54F_IDENTITY := PASS
+=== EXACT INTRINSIC BRIDGE SOURCE ===
+
+--- FourLaw: /Volumes/ResearchSSD/Research/chronos-d41.TMU6jLL1/DimensionMeasureDominance.lean:14 ---
+DECLARATION_SHA256 := 7cde36931daa3a53fd2ec902aa0f8acfb8e17ef319c2b87e486bf100818110e6
+abbrev FourLaw (ν : Measure X) :
+    Measure (Fin 4 → X) :=
+  Measure.pi (fun _ : Fin 4 => ν)
+
+
+--- metricDensity: /Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricDensity.lean:151 ---
+DECLARATION_SHA256 := d3c2ed5aa7a7867200d089b5426d3087d809e8db4c1e0690dda68e705a1b1ba9
+def metricDensity {d : ℕ}
+    (A : MetricMatrix d) : ℝ :=
+  Real.sqrt |A.det|
+
+
+--- metricMeasure: /Volumes/ResearchSSD/Research/chronos-d48a-r2.r6dASIwH/DimensionPhysicalMeasure.lean:25 ---
+DECLARATION_SHA256 := e26dcea660a2cc1b1cf10448b33f2f27ad5f6b74bc99fd1f447bb1fa22bf204f
+def metricMeasure
+    (μ : Measure (ℝ × Vec n))
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1)) :
+    Measure (ℝ × Vec n) :=
+  weightedMeasure μ
+    (chartDiamond U (metricTimelike G))
+    (fun z => ENNReal.ofReal (metricDensity (G z)))
+
+
+--- normalizeMeasure: /Volumes/ResearchSSD/Research/chronos-d48b-r1.IMru1HCw/DimensionPhysicalNormalizationCore.lean:39 ---
+DECLARATION_SHA256 := c389d06fea76a3421c079ece2b84783e6745fe12722171c785a6643e4deb4a23
+def normalizeMeasure (ν : Measure X) : Measure X :=
+  (ν univ)⁻¹ • ν
+
+
+--- physicalProbability: /Volumes/ResearchSSD/Research/chronos-d48b-r2.ZERwbXKo/DimensionNormalizedPhysicalMeasure.lean:25 ---
+DECLARATION_SHA256 := 53fe9cdd496f4fdbede7ebe0176bb7ba3a6fc0c0f572735627a2291cc1873885
+def physicalProbability
+    (μ : Measure (ℝ × Vec n))
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1)) :
+    Measure (ℝ × Vec n) :=
+  normalizeMeasure (metricMeasure μ U G)
+
+
+--- physical_probability_from_metric: /Volumes/ResearchSSD/Research/chronos-d48c.ziaB4a7F/DimensionPhysicalMetricRealization.lean:24 ---
+DECLARATION_SHA256 := 29258ea37d35220075fb50bed0ad6aa00565eb38de342f330eda0d30c8b0ade9
+theorem physical_probability_from_metric
+    (μ : Measure (ℝ × Vec n))
+    [μ.IsAddHaarMeasure]
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a)
+    (ha1 : a < 1)
+    (hU : IsOpen U)
+    (hconvex : Convex ℝ U)
+    (hG : ContinuousOn G U)
+    (hp : (0,0) ∈ U)
+    (hq : (1,0) ∈ U)
+    (hcontain :
+      speedDiamond (innerSpeed a) ⊆ U)
+    (hSymm :
+      ∀ z ∈ U, (G z).IsHermitian)
+    (hpert :
+      ∀ z ∈ U, ∀ w : Vec (n+1),
+        ‖matrixAction (G z) w -
+          referenceReflection w‖ ≤ a * ‖w‖) :
+    IsProbabilityMeasure
+      (physicalProbability μ U G) ∧
+    physicalProbability μ U G
+      (chartDiamond U (metricTimelike G)) = 1 := by
+
+  have hs :=
+    metric_diamond_sandwich
+      U G a ha ha1 hconvex
+      hp hq hcontain hSymm hpert
+
+  have hv :=
+    metric_speeds_positive a ha ha1
+
+  exact physical_probability_from_sandwich
+    μ U G a
+    (innerSpeed a) (outerSpeed a)
+    ha ha1 hv.1 hv.2
+    hU hG hSymm hpert
+    hs.1 hs.2
+
+
+--- base_is_haar: /Volumes/ResearchSSD/Research/chronos-d49d-r1.a65hvRXm/DimensionReferenceShellBridge.lean:63 ---
+DECLARATION_SHA256 := 85b0b79f763db0a95045ab42463e8fca9e06264f030b85d2c070bb1ced491ec7
+theorem base_is_haar :
+    (base μ).IsAddHaarMeasure := by
+
+  change
+    ((volume : Measure ℝ).prod μ).IsAddHaarMeasure
+
+  infer_instance
+
+
+--- originalChartRel: /Volumes/ResearchSSD/Research/chronos-d51b-r1.Ie7GYTay/DimensionOriginalMetricRecovery.lean:65 ---
+DECLARATION_SHA256 := 30a6a8fc9eda9d902572eb70c531f46c4a81dc83291eed93ee9ecc6fe4ae69b9
+def originalChartRel
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (x : Sample (Vec n)) : Rel := by
+  classical
+  exact fun i j =>
+    decide (chartBefore U (metricTimelike G)
+      (x (slot i)) (x (slot j)))
+
+
+--- curvedBlockScore: /Volumes/ResearchSSD/Research/chronos-d53a.xZ4uVlhy/DimensionPhysicalConfidence.lean:250 ---
+DECLARATION_SHA256 := 3df333cd9c483ee21f126d22fe9accb736c1ae2ba267c54133e648c83bc1d97f
+def curvedBlockScore
+    (U : Set (ℝ × Vec 3))
+    (G : ℝ × Vec 3 → MetricMatrix 4)
+    (x : Sample (Vec 3)) : ℝ :=
+  front (encode (originalChartRel U G x))
+
+
+=== SOURCE COVERAGE ===
+metricMeasure := 1 DISTINCT_VARIANTS
+normalizeMeasure := 1 DISTINCT_VARIANTS
+originalChartRel := 1 DISTINCT_VARIANTS
+physicalProbability := 1 DISTINCT_VARIANTS
+metricDensity := 1 DISTINCT_VARIANTS
+FourLaw := 1 DISTINCT_VARIANTS
+base := 0 DISTINCT_VARIANTS
+base_is_haar := 1 DISTINCT_VARIANTS
+physical_probability_from_metric := 1 DISTINCT_VARIANTS
+curvedBlockScore := 1 DISTINCT_VARIANTS
+FILES_INSPECTED := 131
+REQUIRED_SOURCE_DISCOVERY := PASS
+DEPENDENCY_IDENTITY := PENDING
+=== REPOSITORY PRESERVATION ===
+PRIMARY_REPOSITORY_PRESERVED := PASS
+D54G_SOURCE_DISCOVERY := PASS
+INTRINSIC_INTEGRATION := OPEN
+LEAN_BUILD := NOT_RUN
+REPOSITORY_WRITES := 0
+PUSH := NOT_RUN
+MERGE := NOT_RUN

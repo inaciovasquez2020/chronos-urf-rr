@@ -1,0 +1,10 @@
+Chronos.DimensionReferenceShellBridge.base_is_haar.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] : (Chronos.DimensionPhysicalShell.base μ).IsAddHaarMeasure
+Chronos.DimensionReferenceShellBridge.reference_event_law.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] :
+  Chronos.DimensionReferenceProbabilityTransport.referenceProbability (Chronos.DimensionPhysicalShell.base μ) 1 =
+    Chronos.GeneralDirectedMotifs.eventLaw μ
+'Chronos.DimensionReferenceShellBridge.base_is_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceShellBridge.reference_event_law' depends on axioms: [propext, Classical.choice, Quot.sound]

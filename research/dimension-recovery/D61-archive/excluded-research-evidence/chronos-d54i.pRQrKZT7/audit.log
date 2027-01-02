@@ -1,0 +1,158 @@
+=== AUTHENTICATE D54G ===
+audit.log: OK
+head-before.txt: OK
+head-after.txt: OK
+status-before.bin: OK
+status-after.bin: OK
+=== CAUSAL AND WEIGHTED MEASURE SEMANTICS ===
+
+--- matrixAction: /Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricDensity.lean:19 ---
+DECLARATION_SHA256 := d4c705e9f84bb1fc0799aaa83e981b4b161c8de872fd070f9ebcf2ef45cb6b9f
+def matrixAction {d : ℕ}
+    (A : MetricMatrix d) (v : Vec d) : Vec d :=
+  WithLp.toLp 2 (Matrix.mulVec A (WithLp.ofLp v))
+
+SOURCE_IMPORTS:
+import DimensionVolumeRatio
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Tactic
+
+--- referenceReflection: /Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricDensity.lean:23 ---
+DECLARATION_SHA256 := 9a150cd670ae17a1e3d297ca9b506248a89830fdeb67600cd2815038c0414f89
+def referenceReflection {d : ℕ}
+    (v : Vec d) : Vec d :=
+  WithLp.toLp 2
+    (fun i => if i.val = 0 then -v i else v i)
+
+SOURCE_IMPORTS:
+import DimensionVolumeRatio
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Tactic
+
+--- chartBefore: /Volumes/ResearchSSD/Research/chronos-d44.zLLhGRc2/DimensionCausalEndpoint.lean:24 ---
+DECLARATION_SHA256 := 4afd1d775046ba9bafb88ac6ceffa9bf087e3c19b58a831d956358374d8b6fc7
+def chartBefore
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (p q : ℝ × E) : Prop :=
+  p.1 < q.1 ∧
+    ∃ f v : ℝ → E,
+      f 0 = p.2 ∧
+      f 1 = q.2 ∧
+      ContinuousOn v (Icc 0 1) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1,
+        HasDerivWithinAt f (v t) (Icc 0 1) t) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1,
+        graphPoint p q f t ∈ U ∧
+        T (graphPoint p q f t)
+          (q.1-p.1) (v t))
+
+SOURCE_IMPORTS:
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib
+
+--- chartDiamond: /Volumes/ResearchSSD/Research/chronos-d44.zLLhGRc2/DimensionCausalEndpoint.lean:161 ---
+DECLARATION_SHA256 := 2ced7fc54882a3a1b50b71dffd5cc5a55f15f40151ed7d0ba8503c458ae2189b
+def chartDiamond
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop) :
+    Set (ℝ × E) :=
+  {z |
+    chartBefore U T (0,0) z ∧
+    chartBefore U T z (1,0)}
+
+SOURCE_IMPORTS:
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib
+
+--- metricTimelike: /Volumes/ResearchSSD/Research/chronos-d44.zLLhGRc2/DimensionMetricDiamond.lean:34 ---
+DECLARATION_SHA256 := 082dfb9352e6baeffbf2ea17dd5730e304d33e134df83fae07645785ad9d7d8e
+def metricTimelike
+    {n : ℕ}
+    (G : (ℝ × Vec n) → MetricMatrix (n+1))
+    (z : ℝ × Vec n) (t : ℝ) (v : Vec n) : Prop :=
+  quadraticForm (G z) (velocity t v) < 0
+
+SOURCE_IMPORTS:
+import DimensionCausalEndpoint
+import DimensionMetricDensity
+import DimensionMetricCone
+
+--- metric_diamond_sandwich: /Volumes/ResearchSSD/Research/chronos-d44.zLLhGRc2/DimensionMetricDiamond.lean:97 ---
+DECLARATION_SHA256 := 481848eeee403d7f9353b9398c253c9cce1a245c0d71a08bd889b7b940c5f1a3
+theorem metric_diamond_sandwich
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : (ℝ × Vec n) → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hp : (0,0) ∈ U)
+    (hq : (1,0) ∈ U)
+    (hcontain : speedDiamond (innerSpeed a) ⊆ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w - referenceReflection w‖ ≤
+        a * ‖w‖) :
+    speedDiamond (innerSpeed a) ⊆
+      chartDiamond U (metricTimelike G) ∧
+    chartDiamond U (metricTimelike G) ⊆
+      speedDiamond (outerSpeed a) := by
+  apply diamond_sandwich U (metricTimelike G)
+    (innerSpeed a) (outerSpeed a)
+    hU hp hq hcontain
+  · intro z hz t v ht hv
+    exact
+      (matrix_velocity_sandwich (G z) a ha ha1
+        (hSymm z hz) (hpert z hz) t v ht).1 hv
+  · intro z hz t v ht hv
+    exact
+      (matrix_velocity_sandwich (G z) a ha ha1
+        (hSymm z hz) (hpert z hz) t v ht).2 hv
+
+#print axioms velocity_time
+#print axioms velocity_radius
+#print axioms matrix_velocity_sandwich
+#print axioms metric_endpoint_sandwich
+#print axioms metric_diamond_sandwich
+
+SOURCE_IMPORTS:
+import DimensionCausalEndpoint
+import DimensionMetricDensity
+import DimensionMetricCone
+
+--- weightedMeasure: /Volumes/ResearchSSD/Research/chronos-d48a-r1.stJgdxDr/DimensionPhysicalMeasureCore.lean:12 ---
+DECLARATION_SHA256 := 0a562b5152241d3b38b84e8b41ab10d390d5e9f6ce1d5bd6b892e0b81a155641
+def weightedMeasure
+    (μ : Measure X)
+    (C : Set X)
+    (ρ : X → ℝ≥0∞) : Measure X :=
+  μ.withDensity (C.indicator ρ)
+
+SOURCE_IMPORTS:
+import Mathlib.MeasureTheory.Measure.WithDensity
+
+=== D53B IMPORTS ===
+import DimensionPhysicalConfidence
+import Mathlib.Tactic
+
+=== COVERAGE ===
+base := 0 DISTINCT_VARIANTS
+chartBefore := 1 DISTINCT_VARIANTS
+chartDiamond := 1 DISTINCT_VARIANTS
+matrixAction := 1 DISTINCT_VARIANTS
+metricTimelike := 1 DISTINCT_VARIANTS
+metric_diamond_sandwich := 1 DISTINCT_VARIANTS
+referenceReflection := 1 DISTINCT_VARIANTS
+weightedMeasure := 1 DISTINCT_VARIANTS
+FILES_INSPECTED := 142
+CAUSAL_MEASURE_SOURCE_DISCOVERY := PASS
+DEPENDENCY_IDENTITY := PENDING
+=== REPOSITORY PRESERVATION ===
+PRIMARY_REPOSITORY_PRESERVED := PASS
+D54I_SOURCE_DISCOVERY := PASS
+INTRINSIC_INTEGRATION := OPEN
+LEAN_BUILD := NOT_RUN
+REPOSITORY_WRITES := 0
+PUSH := NOT_RUN
+MERGE := NOT_RUN

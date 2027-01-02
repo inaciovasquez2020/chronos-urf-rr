@@ -1,0 +1,26 @@
+/Volumes/ResearchSSD/Research/chronos-d47a-r1.KJvCSrT8/DimensionEndpointStability.lean:46:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Volumes/ResearchSSD/Research/chronos-d47a-r1.KJvCSrT8/DimensionEndpointStability.lean:48:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Volumes/ResearchSSD/Research/chronos-d47a-r1.KJvCSrT8/DimensionEndpointStability.lean:74:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionEndpointStability.velocity_shift_continuous`:
+  [NormedSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Chronos.DimensionEndpointStability.admissible_path_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionEndpointStability.endpoint_shift_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionEndpointStability.endpoint_shift_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionEndpointStability.velocity_shift_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionEndpointStability.shifted_chart_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionEndpointStability.chart_diamond_subset_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

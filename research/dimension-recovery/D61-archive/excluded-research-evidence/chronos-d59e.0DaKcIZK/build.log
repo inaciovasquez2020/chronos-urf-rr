@@ -1,0 +1,17 @@
+DimensionIntervalHomeomorph.lean:59:4: error: Invalid field notation: Function `Function.compactSpace` does not have a usable parameter of type `Function` for which to substitute `isCompact_Icc`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+DimensionIntervalHomeomorph.lean:64:6: error(lean.invalidField): Invalid field `toHomeomorphOfContinuous`: The environment does not contain `Equiv.toHomeomorphOfContinuous`, so it is not possible to project the field `toHomeomorphOfContinuous` from an expression
+  Equiv.ofBijective (intervalMap T hm h0 h1) ⋯
+of type `↑UnitInterval ≃ ↑UnitInterval`
+'Chronos.DimensionIntervalHomeomorph.intervalMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionIntervalHomeomorph.interval_map_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionIntervalHomeomorph.interval_map_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionIntervalHomeomorph.intervalTimeHomeomorph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionIntervalHomeomorph.interval_inverse_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

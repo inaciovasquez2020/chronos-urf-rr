@@ -1,0 +1,7 @@
+def Chronos.DimensionDecoder.DimensionCandidate : ℕ → ℝ → ℕ → Prop :=
+fun D y d => 1 ≤ d ∧ d ≤ D ∧ |y - Chronos.DimensionPhysicalTail.p d| ≤ Chronos.DimensionPhysicalTail.p d / 9
+Chronos.DimensionDecoder.recoverDimension (D : ℕ) (y : ℝ) : Option ℕ
+Chronos.DimensionDecoder.recoverDimension_correct (D d : ℕ) (y : ℝ)
+  (hd : Chronos.DimensionDecoder.DimensionCandidate D y d) :
+  Chronos.DimensionDecoder.recoverDimension D y = Option.some d
+'Chronos.DimensionDecoder.recoverDimension_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

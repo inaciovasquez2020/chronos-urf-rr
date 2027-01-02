@@ -1,0 +1,19 @@
+Try this:
+  [apply] exact measurePreserving_pi (fun x => P) (fun x => Q) fun i => hF
+DimensionIntrinsicTransport.lean:123:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+DimensionIntrinsicTransport.lean:201:4: error: 'change' tactic failed, pattern
+  recoverDimension D (blockMean n (intrinsicBlockScore R) (Φ x)) ≠ some 4 ↔
+    recoverDimension D (blockMean n (curvedBlockScore U G) x) ≠ some 4
+is not definitionally equal to target
+  (Φ ⁻¹' E) x = E0 x
+'Chronos.DimensionIntrinsicTransport.intrinsic_block_score_agrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionIntrinsicTransport.independent_block_transport' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionIntrinsicTransport.intrinsic_failure_transport' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

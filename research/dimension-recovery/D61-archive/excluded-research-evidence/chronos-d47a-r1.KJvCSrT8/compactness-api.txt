@@ -1,0 +1,155 @@
+.lake/packages/mathlib/Mathlib/Topology/Maps/Proper/Basic.lean:332:theorem isClosedMap_fst_of_compactSpace [CompactSpace Y] :
+.lake/packages/mathlib/Mathlib/Topology/Maps/Proper/Basic.lean:337:theorem isClosedMap_snd_of_compactSpace [CompactSpace X] :
+.lake/packages/mathlib/Mathlib/Topology/Maps/Basic.lean:445:  rw [isOpenMap_iff_image_interior, compl_surjective.forall]
+.lake/packages/mathlib/Mathlib/Topology/CompactOpen.lean:185:  obtain ⟨V, W, hV, hW, hrV, hKW, hVW⟩ := generalized_tube_lemma (isCompact_singleton (x := r))
+.lake/packages/mathlib/Mathlib/Topology/Order/WithTop.lean:83:      rw [@isOpen_iff_forall_mem_open]
+.lake/packages/mathlib/Mathlib/Topology/Order/WithTop.lean:141:      rw [@isOpen_iff_forall_mem_open]
+.lake/packages/mathlib/Mathlib/Topology/Order/SuccPred.lean:58:  refine isOpen_iff_mem_nhds.trans <| forall₂_congr fun o ho ↦ ?_
+.lake/packages/mathlib/Mathlib/Topology/Order/SuccPred.lean:88:  refine isOpen_iff_mem_nhds.trans <| forall₂_congr fun o ho ↦ ?_
+.lake/packages/mathlib/Mathlib/Topology/Order/Compact.lean:498:      generalized_tube_lemma isCompact_singleton hK (isOpen_Iio.preimage hf) h
+.lake/packages/mathlib/Mathlib/Topology/Specialization.lean:72:    IsOpen (toEquiv ⁻¹' s) ↔ IsUpperSet s := isOpen_iff_forall_specializes.trans forall_comm
+.lake/packages/mathlib/Mathlib/Topology/Bases.lean:454:  (h.subtype _ _).countable_of_isOpen_disjoint (Subtype.forall.2 ho) (Subtype.forall.2 hne)
+.lake/packages/mathlib/Mathlib/Topology/LocallyConstant/Basic.lean:55:    refine isOpen_iff_forall_mem_open.2 fun x hx ↦ ?_
+.lake/packages/mathlib/Mathlib/Topology/LocallyConstant/Basic.lean:291:    refine IsLocallyConstant.iff_isOpen_fiber.2 <| Fin.forall_fin_two.2 ⟨?_, ?_⟩
+.lake/packages/mathlib/Mathlib/Topology/Clopen.lean:68:  ⟨isClosed_iUnion_of_finite (forall_and.1 h).1, isOpen_iUnion (forall_and.1 h).2⟩
+.lake/packages/mathlib/Mathlib/Topology/Clopen.lean:80:  ⟨isClosed_iInter (forall_and.1 h).1, isOpen_iInter_of_finite (forall_and.1 h).2⟩
+.lake/packages/mathlib/Mathlib/Topology/Connected/Clopen.lean:669:    isQuotientMap_coe.isOpen_preimage, surjective_coe.forall]
+.lake/packages/mathlib/Mathlib/Topology/Connected/LocPathConnected.lean:171:  refine ⟨forall_imp (fun x h ↦ ⟨fun s ↦ ?_⟩) isOpen_isPathConnected_basis⟩
+.lake/packages/mathlib/Mathlib/Topology/ContinuousMap/Ideals.lean:124:  simp only [setOfIdeal, Set.setOf_forall, isOpen_compl_iff]
+.lake/packages/mathlib/Mathlib/Topology/JacobsonSpace.lean:158:  rw [discreteTopology_iff_forall_isOpen]
+.lake/packages/mathlib/Mathlib/Topology/Homotopy/Lifting.lean:85:  obtain ⟨u, v, -, v_open, hu, hav, huv⟩ := generalized_tube_lemma isClosed_Icc.isCompact
+.lake/packages/mathlib/Mathlib/Topology/Inseparable.lean:455:theorem inseparable_iff_forall_isOpen : (x ~ᵢ y) ↔ ∀ s : Set X, IsOpen s → (x ∈ s ↔ y ∈ s) := by
+.lake/packages/mathlib/Mathlib/Topology/Inseparable.lean:461:  simp [inseparable_iff_forall_isOpen, ← xor_iff_not_iff]
+.lake/packages/mathlib/Mathlib/Topology/Inseparable.lean:517:  inseparable_iff_forall_isOpen.1 h s hs
+.lake/packages/mathlib/Mathlib/Topology/Constructions/SumProd.lean:303:  simp only [isOpen_iff_mem_nhds, Prod.forall, mem_setOf_eq]
+.lake/packages/mathlib/Mathlib/Topology/Constructions/SumProd.lean:428:  isOpen_iff_mem_nhds.trans <| by simp_rw [Prod.forall, mem_nhds_prod_iff', and_left_comm]
+.lake/packages/mathlib/Mathlib/Topology/Constructions/SumProd.lean:796:  simp only [isOpenMap_iff_nhds_le, Sum.forall, nhds_inl, nhds_inr, Filter.map_map, comp_def]
+.lake/packages/mathlib/Mathlib/Topology/Closure.lean:56:theorem forall_isOpen_iff {p : Set X → Prop} :
+.lake/packages/mathlib/Mathlib/Topology/Closure.lean:157:theorem isOpen_iff_forall_mem_open : IsOpen s ↔ ∀ x ∈ s, ∃ t, t ⊆ s ∧ IsOpen t ∧ x ∈ t := by
+.lake/packages/mathlib/Mathlib/Topology/Order.lean:354:theorem discreteTopology_iff_forall_isOpen [TopologicalSpace α] :
+.lake/packages/mathlib/Mathlib/Topology/Order.lean:358:@[deprecated discreteTopology_iff_forall_isOpen (since := "2025-10-10")]
+.lake/packages/mathlib/Mathlib/Topology/Order.lean:361:  discreteTopology_iff_forall_isOpen.symm
+.lake/packages/mathlib/Mathlib/Topology/Order.lean:365:  discreteTopology_iff_forall_isOpen.trans <| compl_surjective.forall.trans <| forall_congr' fun _ ↦
+.lake/packages/mathlib/Mathlib/Topology/Order.lean:385:    isOpen_iff_mem_nhds, mem_singleton_iff, forall_eq]
+.lake/packages/mathlib/Mathlib/Topology/Order.lean:406:  discreteTopology_iff_forall_isOpen.2 fun s ↦
+.lake/packages/mathlib/Mathlib/Topology/Coherent.lean:59:  isOpen_of_forall_induced u hu := by
+.lake/packages/mathlib/Mathlib/Topology/Neighborhoods.lean:256:  isOpen_iff_nhds.trans <| forall_congr' fun _ => imp_congr_right fun _ => le_principal_iff
+.lake/packages/mathlib/Mathlib/Topology/Basic.lean:74:  isOpen_sUnion (forall_mem_range.2 h)
+.lake/packages/mathlib/Mathlib/Topology/Basic.lean:81:  rw [union_eq_iUnion]; exact isOpen_iUnion (Bool.forall_bool.2 ⟨h₂, h₁⟩)
+.lake/packages/mathlib/Mathlib/Topology/Basic.lean:103:  sInter_image f s ▸ (hs.image _).isOpen_sInter (forall_mem_image.2 h)
+.lake/packages/mathlib/Mathlib/Topology/Basic.lean:107:  (finite_range _).isOpen_sInter (forall_mem_range.2 h)
+.lake/packages/mathlib/Mathlib/Topology/AlexandrovDiscrete.lean:51:      forall_mem_image, ← compl_sUnion, isOpen_compl_iff]
+.lake/packages/mathlib/Mathlib/Topology/AlexandrovDiscrete.lean:65:  isOpen_sInter <| forall_mem_range.2 hf
+.lake/packages/mathlib/Mathlib/Topology/AlexandrovDiscrete.lean:183:lemma isOpen_iff_forall_specializes : IsOpen s ↔ ∀ x y, x ⤳ y → y ∈ s → x ∈ s := by
+.lake/packages/mathlib/Mathlib/Topology/Gluing.lean:393:  rw [isOpen_iff_forall_mem_open]
+.lake/packages/mathlib/Mathlib/Topology/MetricSpace/Bounded.lean:271:theorem exists_isOpen_isBounded_image_inter_of_isCompact_of_forall_continuousWithinAt
+.lake/packages/mathlib/Mathlib/Topology/MetricSpace/Bounded.lean:286:theorem exists_isOpen_isBounded_image_of_isCompact_of_forall_continuousAt [TopologicalSpace β]
+.lake/packages/mathlib/Mathlib/Topology/MetricSpace/Bounded.lean:291:    exists_isOpen_isBounded_image_inter_of_isCompact_of_forall_continuousWithinAt hk hf
+.lake/packages/mathlib/Mathlib/Topology/MetricSpace/Bounded.lean:298:  exists_isOpen_isBounded_image_inter_of_isCompact_of_forall_continuousWithinAt hk fun x hx =>
+.lake/packages/mathlib/Mathlib/Topology/MetricSpace/Bounded.lean:306:  exists_isOpen_isBounded_image_of_isCompact_of_forall_continuousAt hk fun _x hx =>
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:30:lemma upperHemicontinuousWithinAt_iff_forall_isOpen :
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:38:alias ⟨UpperHemicontinuousWithinAt.forall_isOpen, UpperHemicontinuousWithinAt.of_forall_isOpen⟩ :=
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:39:  upperHemicontinuousWithinAt_iff_forall_isOpen
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:41:lemma upperHemicontinuousOn_iff_forall_isOpen :
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:43:  simp [upperHemicontinuousOn_iff, upperHemicontinuousWithinAt_iff_forall_isOpen]
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:45:alias ⟨UpperHemicontinuousOn.forall_isOpen, UpperHemicontinuousOn.of_forall_isOpen⟩ :=
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:46:  upperHemicontinuousOn_iff_forall_isOpen
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:48:lemma upperHemicontinuousAt_iff_forall_isOpen :
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:51:    upperHemicontinuousWithinAt_iff_forall_isOpen (s := Set.univ)
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:53:alias ⟨UpperHemicontinuousAt.forall_isOpen, UpperHemicontinuousAt.of_forall_isOpen⟩ :=
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:54:  upperHemicontinuousAt_iff_forall_isOpen
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:56:lemma upperHemicontinuous_iff_forall_isOpen :
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:58:  simp [upperHemicontinuous_iff, upperHemicontinuousAt_iff_forall_isOpen]
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:60:alias ⟨UpperHemicontinuous.forall_isOpen, UpperHemicontinuous.of_forall_isOpen⟩ :=
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:61:  upperHemicontinuous_iff_forall_isOpen
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:212:  rw [upperHemicontinuousWithinAt_iff_forall_isOpen] at hf ⊢
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:247:  refine .of_forall_isOpen fun u hu hifu ↦ ?_
+.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Hemicontinuity.lean:251:  exact hf.inter h_cl |>.forall_isOpen v hv hifu
+.lake/packages/mathlib/Mathlib/Topology/Constructions.lean:343:  rw [continuous_discrete_rng, Bool.forall_bool' b, IsClopen, ← isOpen_compl_iff, ← preimage_compl,
+.lake/packages/mathlib/Mathlib/Topology/Constructions.lean:1117:    refine isOpen_iff_forall_mem_open.2 fun f hf => ?_
+.lake/packages/mathlib/Mathlib/Topology/Constructions.lean:1260:  simp only [isOpenMap_iff_nhds_le, Sigma.forall, Sigma.nhds_eq, map_map, comp_def]
+.lake/packages/mathlib/Mathlib/Topology/Constructions.lean:1265:    forall_congr' fun i => (@IsOpenEmbedding.sigmaMk _ _ _ (f₁ i)).isOpenMap_iff.symm
+.lake/packages/mathlib/Mathlib/Topology/UniformSpace/Compact.lean:122:theorem IsCompact.nhdsSet_basis_uniformity {p : ι → Prop} {V : ι → Set (α × α)}
+.lake/packages/mathlib/Mathlib/Topology/UniformSpace/Closeds.lean:168:  · simp_rw [isOpen_iff_mem_nhds, Set.mem_singleton_iff, forall_eq, nhds_eq_uniformity]
+.lake/packages/mathlib/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean:78:  simp [← tendstoLocallyUniformlyOn_univ, isOpen_univ.tendstoLocallyUniformlyOn_iff_forall_tendsto]
+.lake/packages/mathlib/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean:102:  (isOpen_iUnion hS).tendstoLocallyUniformlyOn_iff_forall_tendsto.2 fun _x hx =>
+.lake/packages/mathlib/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean:274:    tendstoLocallyUniformlyOn_iff_forall_isCompact isOpen_univ, Set.subset_univ, forall_true_left]
+.lake/packages/mathlib/Mathlib/Topology/DiscreteQuotient.lean:122:  discreteTopology_iff_isOpen_singleton.2 <| S.proj_surjective.forall.2 fun x => by
+.lake/packages/mathlib/Mathlib/Topology/Sets/Opens.lean:421:      inseparable_iff_forall_isOpen.2 fun s hs =>
+.lake/packages/mathlib/Mathlib/Topology/ContinuousOn.lean:673:  simp_rw [isOpenMap_iff_nhds_le, Prod.forall, nhds_prod_eq, nhds_discrete, pure_prod, map_map]
+.lake/packages/mathlib/Mathlib/Topology/ContinuousOn.lean:678:  simp_rw [isOpenMap_iff_nhds_le, Prod.forall, forall_comm (α := α) (β := β), nhds_prod_eq,
+.lake/packages/mathlib/Mathlib/Topology/Separation/Regular.lean:200:theorem IsCompact.lift'_closure_nhdsSet {K : Set X} (hK : IsCompact K) :
+.lake/packages/mathlib/Mathlib/Topology/Separation/Regular.lean:322:theorem IsCompact.nhdsSet_basis_isCompact_isClosed
+.lake/packages/mathlib/Mathlib/Topology/Separation/Regular.lean:595:theorem completelyNormalSpace_iff_forall_isOpen_normalSpace :
+.lake/packages/mathlib/Mathlib/Topology/Separation/Regular.lean:628:    completelyNormalSpace_iff_forall_isOpen_normalSpace.2 fun s _ => h s⟩
+.lake/packages/mathlib/Mathlib/Topology/Separation/Regular.lean:630:alias ⟨_, CompletelyNormalSpace.of_forall_isOpen_normalSpace⟩ :=
+.lake/packages/mathlib/Mathlib/Topology/Separation/Regular.lean:631:  completelyNormalSpace_iff_forall_isOpen_normalSpace
+.lake/packages/mathlib/Mathlib/Topology/Separation/Regular.lean:667:theorem t5Space_iff_forall_isOpen_t4Space :
+.lake/packages/mathlib/Mathlib/Topology/Separation/Regular.lean:672:        completelyNormalSpace_iff_forall_isOpen_normalSpace.2 fun s hs => (h s hs).toNormalSpace
+.lake/packages/mathlib/Mathlib/Topology/Separation/Regular.lean:683:  ⟨fun _ _ => inferInstance, fun h => t5Space_iff_forall_isOpen_t4Space.2 fun s _ => h s⟩
+.lake/packages/mathlib/Mathlib/Topology/Separation/Regular.lean:685:alias ⟨_, T5Space.of_forall_isOpen_t4Space⟩ := t5Space_iff_forall_isOpen_t4Space
+.lake/packages/mathlib/Mathlib/Topology/Separation/Basic.lean:126:  ⟨fun h _ hs ↦ inseparable_iff_forall_isOpen.1 h _ (hb.isOpen hs),
+.lake/packages/mathlib/Mathlib/Topology/Separation/Basic.lean:138:    inseparable_iff_forall_isOpen, Pairwise]
+.lake/packages/mathlib/Mathlib/Topology/Separation/Hausdorff.lean:164:  simp only [t2Space_iff_disjoint_nhds, ← isOpen_compl_iff, isOpen_iff_mem_nhds, Prod.forall,
+.lake/packages/mathlib/Mathlib/Topology/Separation/Hausdorff.lean:200:theorem IsCompact.nhdsSet_inter_eq [T2Space X] {s t : Set X} (hs : IsCompact s) (ht : IsCompact t) :
+.lake/packages/mathlib/Mathlib/Topology/Separation/Hausdorff.lean:219:lemma IsCompact.disjoint_nhdsSet_nhds {X : Type u_1} [TopologicalSpace X] [T2Space X] {x : X}
+.lake/packages/mathlib/Mathlib/Topology/Separation/Hausdorff.lean:550:  exact generalized_tube_lemma hs ht isClosed_diagonal.isOpen_compl hst
+.lake/packages/mathlib/Mathlib/Topology/Irreducible.lean:491:  obtain ⟨U, hU, hUx⟩ := isDiscrete_iff_forall_exists_isOpen.mp hs x hxs
+.lake/packages/mathlib/Mathlib/Topology/Irreducible.lean:492:  obtain ⟨V, hV, hVy⟩ := isDiscrete_iff_forall_exists_isOpen.mp hs y hys
+.lake/packages/mathlib/Mathlib/Topology/LocalAtTarget.lean:165:  simp_rw [isOpenEmbedding_iff, forall_and]
+.lake/packages/mathlib/Mathlib/Topology/DiscreteSubset.lean:68:theorem isDiscrete_iff_forall_exists_isOpen {S : Set Y} :
+.lake/packages/mathlib/Mathlib/Topology/Covering/Basic.lean:326:    ⟨_, h.isOpen_compl.mem_nhds hx, Set.eq_empty_of_forall_notMem fun x h ↦ h ⟨x, rfl⟩⟩
+.lake/packages/mathlib/Mathlib/Topology/Covering/Basic.lean:500:  isDiscrete_iff_forall_exists_isOpen.mpr fun e he ↦ by
+.lake/packages/mathlib/Mathlib/Topology/IsClosedRestrict.lean:15:The idea of the proof is to use `isClosedMap_snd_of_compactSpace`, which is the fact that if
+.lake/packages/mathlib/Mathlib/Topology/IsClosedRestrict.lean:130:  refine isClosedMap_snd_of_compactSpace _ ?_
+.lake/packages/mathlib/Mathlib/Topology/IsClosedRestrict.lean:139:  exact isClosedMap_fst_of_compactSpace _ <| (Homeomorph.isClosed_image _).mpr hs
+.lake/packages/mathlib/Mathlib/Topology/Compactness/CompactlyGeneratedSpace.lean:364:  CompactlyCoherentSpace.of_isOpen_forall_compactSpace fun _ h ↦ CompactlyGeneratedSpace.isOpen'
+.lake/packages/mathlib/Mathlib/Topology/Compactness/CompactlyCoherentSpace.lean:67:  isCoherentWith := { isOpen_of_forall_induced := h }
+.lake/packages/mathlib/Mathlib/Topology/Compactness/CompactlyCoherentSpace.lean:85:lemma isOpen_iff_forall_compactSpace [CompactlyCoherentSpace X] (s : Set X) :
+.lake/packages/mathlib/Mathlib/Topology/Compactness/CompactlyCoherentSpace.lean:96:lemma of_isOpen_forall_compactSpace (h : ∀ (s : Set X), (∀ (K : Type u) [TopologicalSpace K],
+.lake/packages/mathlib/Mathlib/Topology/Compactness/DeltaGeneratedSpace.lean:53:  simp_rw +instances [deltaGenerated, isOpen_iSup_iff, isOpen_coinduced, Sigma.forall]
+.lake/packages/mathlib/Mathlib/Topology/Compactness/DeltaGeneratedSpace.lean:68:  ext u; simp_rw [isOpen_deltaGenerated_iff]; refine forall_congr' fun n ↦ ?_
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:187:lemma IsCompact.elim_nhds_subcover_nhdsSet' (hs : IsCompact s) (U : ∀ x ∈ s, Set X)
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:196:lemma IsCompact.elim_nhds_subcover_nhdsSet (hs : IsCompact s) {U : X → Set X}
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:229:theorem IsCompact.disjoint_nhdsSet_left {l : Filter X} (hs : IsCompact s) :
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:242:theorem IsCompact.disjoint_nhdsSet_right {l : Filter X} (hs : IsCompact s) :
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:384:theorem IsCompact.mem_nhdsSet_prod_of_forall {K : Set X} {Y} {l : Filter Y} {s : Set (X × Y)}
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:394:theorem IsCompact.nhdsSet_prod_eq_biSup {K : Set X} (hK : IsCompact K) {Y} (l : Filter Y) :
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:399:theorem IsCompact.prod_nhdsSet_eq_biSup {K : Set Y} (hK : IsCompact K) {X} (l : Filter X) :
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:406:theorem IsCompact.mem_prod_nhdsSet_of_forall {K : Set Y} {X} {l : Filter X} {s : Set (X × Y)}
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:412:theorem IsCompact.nhdsSet_inf_eq_biSup {K : Set X} (hK : IsCompact K) (l : Filter X) :
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:418:theorem IsCompact.inf_nhdsSet_eq_biSup {K : Set X} (hK : IsCompact K) (l : Filter X) :
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:425:theorem IsCompact.mem_nhdsSet_inf_of_forall {K : Set X} {l : Filter X} {s : Set X}
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:432:theorem IsCompact.mem_inf_nhdsSet_of_forall {K : Set X} {l : Filter X} {s : Set X}
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:441:see `IsCompact.mem_prod_nhdsSet_of_forall` for a stronger statement.
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:683:theorem IsCompact.nhdsSet_prod_eq {t : Set Y} (hs : IsCompact s) (ht : IsCompact t) :
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:723:See also `IsCompact.nhdsSet_prod_eq`. -/
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:724:theorem generalized_tube_lemma (hs : IsCompact s) {t : Set Y} (ht : IsCompact t)
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:732:/-- A relative version of `IsCompact.nhdsSet_prod_eq`: if `s` and `t` are compact sets,
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:737:lemma IsCompact.nhdsSetWithin_prod_eq {s s' : Set X} {t t' : Set Y} (hs : IsCompact s)
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:742:/-- A variant of `generalized_tube_lemma` in terms of `nhdsSetWithin`. -/
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:743:lemma generalized_tube_lemma' {s s' : Set X} (hs : IsCompact s) {t t' : Set Y} (ht : IsCompact t)
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:749:/-- A variant of `generalized_tube_lemma` that only replaces the set in one direction. -/
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:750:lemma generalized_tube_lemma_left {s s' : Set X} (hs : IsCompact s) {t : Set Y} (ht : IsCompact t)
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:756:/-- A variant of `generalized_tube_lemma` that only replaces the set in one direction. -/
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean:757:lemma generalized_tube_lemma_right {s : Set X} (hs : IsCompact s) {t t' : Set Y} (ht : IsCompact t)
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Paracompact.lean:106:  rcases precise_refinement (Option.elim' sᶜ u) (Option.forall.2 ⟨isOpen_compl_iff.2 hs, uo⟩)
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Lindelof.lean:731:theorem HereditarilyLindelofSpace.of_forall_isOpen (H : ∀ s : Set X, IsOpen s → IsLindelof s) :
+.lake/packages/mathlib/Mathlib/Topology/Compactness/Lindelof.lean:778:  HereditarilyLindelofSpace.of_forall_isOpen fun _ _ =>
+.lake/packages/mathlib/Mathlib/Topology/Compactness/LocallyCompact.lean:179:theorem IsCompact.nhdsSet_basis_isCompact [LocallyCompactSpace X] {K : Set X} (hK : IsCompact K) :
+.lake/packages/mathlib/Mathlib/Topology/Baire/Lemmas.lean:119:    exact dense_iInter_of_isOpen_nat (forall_mem_range.1 ho) (forall_mem_range.1 hd)
+.lake/packages/mathlib/Mathlib/Topology/Baire/Lemmas.lean:126:  refine dense_sInter_of_isOpen ?_ (hS.image _) ?_ <;> rwa [forall_mem_image]
+.lake/packages/mathlib/Mathlib/Topology/Baire/Lemmas.lean:132:  dense_sInter_of_isOpen (forall_mem_range.2 ho) (countable_range _) (forall_mem_range.2 hd)
+.lake/packages/mathlib/Mathlib/Topology/Algebra/RestrictedProduct/TopologicalSpace.lean:345:theorem isOpen_forall_imp_mem_of_principal {S : Set ι} (hS : cofinite ≤ 𝓟 S) {p : ι → Prop} :
+.lake/packages/mathlib/Mathlib/Topology/Algebra/RestrictedProduct/TopologicalSpace.lean:356:theorem isOpen_forall_mem_of_principal {S : Set ι} (hS : cofinite ≤ 𝓟 S) :
+.lake/packages/mathlib/Mathlib/Topology/Algebra/RestrictedProduct/TopologicalSpace.lean:358:  convert isOpen_forall_imp_mem_of_principal hAopen hS (p := fun _ ↦ True)
+.lake/packages/mathlib/Mathlib/Topology/Algebra/RestrictedProduct/TopologicalSpace.lean:362:theorem isOpen_forall_imp_mem {p : ι → Prop} :
+.lake/packages/mathlib/Mathlib/Topology/Algebra/RestrictedProduct/TopologicalSpace.lean:365:  exact fun S hS ↦ isOpen_forall_imp_mem_of_principal hAopen hS
+.lake/packages/mathlib/Mathlib/Topology/Algebra/RestrictedProduct/TopologicalSpace.lean:368:theorem isOpen_forall_mem :
+.lake/packages/mathlib/Mathlib/Topology/Algebra/RestrictedProduct/TopologicalSpace.lean:371:  exact fun S hS ↦ isOpen_forall_mem_of_principal hAopen hS
+.lake/packages/mathlib/Mathlib/Topology/Algebra/RestrictedProduct/TopologicalSpace.lean:379:    exact isOpen_forall_imp_mem hAopen
+.lake/packages/mathlib/Mathlib/Topology/Algebra/RestrictedProduct/TopologicalSpace.lean:388:    exact isOpen_forall_mem hAopen
+.lake/packages/mathlib/Mathlib/Topology/Algebra/WithZeroTopology.lean:125:  rw [isOpen_iff_mem_nhds, ← and_forall_ne (0 : Γ₀)]
+.lake/packages/mathlib/Mathlib/Topology/Defs/Filter.lean:216:- for any open set `s`, `x ∈ s ↔ y ∈ s`, see `inseparable_iff_forall_isOpen`;
+.lake/packages/mathlib/Mathlib/Topology/Defs/Induced.lean:69:    refine ⟨⋃₀ (g '' S), isOpen_sUnion <| forall_mem_image.2 hgo, ?_⟩
+.lake/packages/mathlib/Mathlib/Topology/Defs/Induced.lean:103:  isOpen_of_forall_induced (u : Set X) : (∀ s ∈ S, IsOpen ((↑) ⁻¹' u : Set s)) → IsOpen u

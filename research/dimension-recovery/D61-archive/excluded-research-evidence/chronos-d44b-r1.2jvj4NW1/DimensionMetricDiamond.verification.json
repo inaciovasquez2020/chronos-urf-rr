@@ -1,0 +1,33 @@
+{
+  "module": "DimensionMetricDiamond",
+  "build": "PASS",
+  "axiom_audits": {
+    "Chronos.DimensionMetricDiamond.velocity_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricDiamond.velocity_radius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricDiamond.matrix_velocity_sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricDiamond.metric_endpoint_sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricDiamond.metric_diamond_sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "theorem_count": 5,
+  "timeout_seconds": 300
+}

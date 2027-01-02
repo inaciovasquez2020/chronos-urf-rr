@@ -1,0 +1,3 @@
+'Chronos.DimensionScoreTransfer.prefix_le_extension' depends on axioms: [propext, Quot.sound]
+'Chronos.DimensionScoreTransfer.front_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.finite_score_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]

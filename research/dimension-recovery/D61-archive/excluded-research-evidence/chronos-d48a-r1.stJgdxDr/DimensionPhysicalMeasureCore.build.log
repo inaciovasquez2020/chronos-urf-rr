@@ -1,0 +1,3 @@
+'Chronos.DimensionPhysicalMeasureCore.weightedMeasure_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPhysicalMeasureCore.weightedMeasure_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPhysicalMeasureCore.weightedMeasure_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

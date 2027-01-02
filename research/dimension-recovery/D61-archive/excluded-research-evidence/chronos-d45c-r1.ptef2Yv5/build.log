@@ -1,0 +1,20 @@
+/Volumes/ResearchSSD/Research/chronos-d45c-r1.ptef2Yv5/DimensionReferenceVolume.lean:81:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionReferenceVolume.reference_volume_positive`:
+  [FiniteDimensional ℝ E]
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d45c-r1.ptef2Yv5/DimensionReferenceVolume.lean:89:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionReferenceVolume.reference_volume_finite`:
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Chronos.DimensionReferenceVolume.inverse_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceVolume.inverse_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceVolume.inverse_det_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceVolume.reference_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceVolume.exact_reference_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceVolume.reference_volume_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceVolume.reference_volume_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

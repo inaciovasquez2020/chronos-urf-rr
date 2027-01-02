@@ -1,0 +1,12 @@
+'Chronos.DimensionNormalizedPhysicalMeasure.metric_mass_positive_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionNormalizedPhysicalMeasure.metric_mass_supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionNormalizedPhysicalMeasure.metric_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionNormalizedPhysicalMeasure.physical_probability_from_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,69 @@
+/Volumes/ResearchSSD/Research/chronos-d47c.WYwWmoXF/DimensionMetricMeasurability.lean:29:4: error: Type mismatch
+  continuous_ofLp
+has type
+  ∀ (p : ENNReal) {ι : Type ?u.636.604} (β : ι → Type ?u.636.603) [inst : (i : ι) → TopologicalSpace (β i)],
+    Continuous ofLp
+but is expected to have type
+  Continuous fun v => v.ofLp
+/Volumes/ResearchSSD/Research/chronos-d47c.WYwWmoXF/DimensionMetricMeasurability.lean:35:4: error: Type mismatch
+  continuous_toLp
+has type
+  ∀ (p : ENNReal) {ι : Type ?u.636.2055} (β : ι → Type ?u.636.2054) [inst : (i : ι) → TopologicalSpace (β i)],
+    Continuous (toLp p)
+but is expected to have type
+  Continuous fun v => toLp 2 v
+/Volumes/ResearchSSD/Research/chronos-d47c.WYwWmoXF/DimensionMetricMeasurability.lean:59:4: error: Type mismatch
+  continuous_ofLp
+has type
+  ∀ (p : ENNReal) {ι : Type ?u.1254.604} (β : ι → Type ?u.1254.603) [inst : (i : ι) → TopologicalSpace (β i)],
+    Continuous ofLp
+but is expected to have type
+  Continuous fun v => v.ofLp
+/Volumes/ResearchSSD/Research/chronos-d47c.WYwWmoXF/DimensionMetricMeasurability.lean:71:4: error: Type mismatch
+  continuous_toLp
+has type
+  ∀ (p : ENNReal) {ι : Type ?u.1254.3431} (β : ι → Type ?u.1254.3430) [inst : (i : ι) → TopologicalSpace (β i)],
+    Continuous (toLp p)
+but is expected to have type
+  Continuous fun v => toLp 2 v
+/Volumes/ResearchSSD/Research/chronos-d47c.WYwWmoXF/DimensionMetricMeasurability.lean:77:12: error: failed to elaborate eliminator, expected type is not available
+/Volumes/ResearchSSD/Research/chronos-d47c.WYwWmoXF/DimensionMetricMeasurability.lean:54:29: error: unsolved goals
+n : ℕ
+hof : Continuous fun v => v.ofLp
+hv : Continuous fun w => w.2.ofLp
+hto : Continuous fun v => toLp 2 v
+⊢ Continuous fun w => velocity w.1 w.2
+/Volumes/ResearchSSD/Research/chronos-d47c.WYwWmoXF/DimensionMetricMeasurability.lean:98:6: warning: 'exact continuous_inner ℝ' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Volumes/ResearchSSD/Research/chronos-d47c.WYwWmoXF/DimensionMetricMeasurability.lean:98:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Volumes/ResearchSSD/Research/chronos-d47c.WYwWmoXF/DimensionMetricMeasurability.lean:164:37: error: Invalid field notation: Identifier or numeral expected
+'Chronos.DimensionMetricMeasurability.matrix_action_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.velocity_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.quadratic_form_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.metric_density_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.metric_admissibility_open' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.metric_diamond_isOpen' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.metric_diamond_measurable' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

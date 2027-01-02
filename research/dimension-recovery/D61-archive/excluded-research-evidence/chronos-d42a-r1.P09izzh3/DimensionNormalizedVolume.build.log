@@ -1,0 +1,9 @@
+'Chronos.DimensionNormalizedVolume.smul_measure_mono_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionNormalizedVolume.normalize_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionNormalizedVolume.restore_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionNormalizedVolume.normalized_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionNormalizedVolume.raw_density_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionNormalizedVolume.normalized_density_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionNormalizedVolume.chart_measure_domination' depends on axioms: [propext, Classical.choice, Quot.sound]

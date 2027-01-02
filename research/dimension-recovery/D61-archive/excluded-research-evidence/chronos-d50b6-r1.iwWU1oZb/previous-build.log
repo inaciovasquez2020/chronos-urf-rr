@@ -1,0 +1,16 @@
+/Volumes/ResearchSSD/Research/chronos-d50b6.JytFw9Mg/DimensionMetricScoreInstantiation.lean:157:30: error(lean.unknownIdentifier): Unknown identifier `base`
+
+Note: It is not possible to treat `base` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Volumes/ResearchSSD/Research/chronos-d50b6.JytFw9Mg/DimensionMetricScoreInstantiation.lean:171:10: error(lean.unknownIdentifier): Unknown identifier `base`
+/Volumes/ResearchSSD/Research/chronos-d50b6.JytFw9Mg/DimensionMetricScoreInstantiation.lean:178:28: error(lean.unknownIdentifier): Unknown identifier `base`
+/Volumes/ResearchSSD/Research/chronos-d50b6.JytFw9Mg/DimensionMetricScoreInstantiation.lean:182:7: error(lean.unknownIdentifier): Unknown identifier `base`
+'Chronos.DimensionMetricScoreInstantiation.spatial_dilation_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricScoreInstantiation.metric_chart_pullback_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricScoreInstantiation.actual_metric_score_budget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

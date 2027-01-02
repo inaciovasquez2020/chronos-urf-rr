@@ -1,0 +1,482 @@
+=== AUTHENTICATE D54I ===
+audit.log: OK
+head-before.txt: OK
+head-after.txt: OK
+status-before.bin: OK
+status-after.bin: OK
+=== D53B CHECKPOINT INVENTORY ===
+DimensionLocalConfidence.lean 11041
+DimensionLocalConfidence.olean 322640
+IntegratedCanonicalChart.txt 1881
+IntegratedGeometry.txt 3641
+SHA256SUMS 2237
+VerifiedCanonicalChart.txt 1881
+VerifiedGeometry.txt 3640
+branch-after.txt 56
+branch-before.txt 56
+build.log 2261
+canonical.diff 1219
+chronos-d52b.tU5OP6Mp.after.log 447
+chronos-d52b.tU5OP6Mp.log 447
+chronos-d52c.nT9L44vp.after.log 360
+chronos-d52c.nT9L44vp.log 360
+chronos-d53a.xZ4uVlhy.after.log 368
+chronos-d53a.xZ4uVlhy.log 368
+diff-after.txt 39921
+diff-before.txt 39921
+geometry.diff 1349
+head-after.txt 41
+head-before.txt 41
+lean-path.txt 11477
+lean-version.txt 106
+status-after.txt 17722
+status-before.txt 17722
+
+=== BUILD AND DEPENDENCY RECORDS ===
+
+--- SHA256SUMS ---
+6704af6ca35d51779055d845d7161478d5bbd979900dce961c5d35af6a520b51  ./VerifiedCanonicalChart.txt
+7bc07fc40251f7fe470411f7f6db4f5af3902b204b4ebecd3116b9c9847e0e31  ./diff-before.txt
+76b43107e5cf2e3e99e348d5216256be14a2a803f272e06c845b168b1bcd898a  ./branch-before.txt
+f472323b8fe1478c513933e3a335f44f8ff693d0db1054f10b32e38051dd2ad0  ./status-after.txt
+2238e7796d6b18420fb3c18e9aa699efbdeceb915bc38e6a05a18a48878ae575  ./chronos-d53a.xZ4uVlhy.log
+adc36bf96dea81c33d7c88d0ecb64bd9d5ad7eb7ad0d28593ac7aec90f4f8f48  ./lean-path.txt
+99c09957a135450f02084a9bb94c334ca4c8432537f3ae5f09db91c2616c9b89  ./head-before.txt
+99c09957a135450f02084a9bb94c334ca4c8432537f3ae5f09db91c2616c9b89  ./head-after.txt
+7aefb546db49c5b2275abdd25a1aa5585e26805f5838ed90683cd5d080109c2c  ./canonical.diff
+7a975661e57db5095bbbebad351c74c5ddf1190c9cc262c6878b144f4e207ca8  ./DimensionLocalConfidence.olean
+f472323b8fe1478c513933e3a335f44f8ff693d0db1054f10b32e38051dd2ad0  ./status-before.txt
+f35879c3401d877c1582fcebd8035f6541bae6ea9c579c3b3715e4ea045a15e1  ./lean-version.txt
+76b43107e5cf2e3e99e348d5216256be14a2a803f272e06c845b168b1bcd898a  ./branch-after.txt
+d0b16336aa43e374acd5eb209471b0f84d7563ed17e716d40e9b45d6666266cd  ./VerifiedGeometry.txt
+40e5863336ce911f826d3fb71f74018afc76bf0b33bf0c48c3a7acb83377ccaf  ./chronos-d52b.tU5OP6Mp.after.log
+2238e7796d6b18420fb3c18e9aa699efbdeceb915bc38e6a05a18a48878ae575  ./chronos-d53a.xZ4uVlhy.after.log
+40e5863336ce911f826d3fb71f74018afc76bf0b33bf0c48c3a7acb83377ccaf  ./chronos-d52b.tU5OP6Mp.log
+7bc07fc40251f7fe470411f7f6db4f5af3902b204b4ebecd3116b9c9847e0e31  ./diff-after.txt
+b94dc9cb0dc0d0769f91f0aab24d48e6c83d7e9aa1615e6ed344fca4d87e18cd  ./DimensionLocalConfidence.lean
+ee5669808fae82590913d5680b063401402b78bece95831e8e6a9a1b6efd5aff  ./chronos-d52c.nT9L44vp.log
+5ebc6945211c93af8caa095feb480657e41dc2f2df9c8f1e3563e337f6c919d3  ./geometry.diff
+b075269726ae65f050d949600a9b5e2c4e85071189896393bd1d978885429fdb  ./IntegratedGeometry.txt
+ee5669808fae82590913d5680b063401402b78bece95831e8e6a9a1b6efd5aff  ./chronos-d52c.nT9L44vp.after.log
+b4229a5df02862c39139de6dc24a2552e9abbc9b1e9497b876e2c66a02d7d501  ./IntegratedCanonicalChart.txt
+cc93f7d23878b1d7c32698a724e98d20f9e2c9b3a71b71290f5042c02dd3c33e  ./build.log
+
+
+--- lean-path.txt ---
+/Volumes/ResearchSSD/Research/chronos-d53a.xZ4uVlhy:/Volumes/ResearchSSD/Research/chronos-d52c.nT9L44vp:/Volumes/ResearchSSD/Research/chronos-d52b.tU5OP6Mp:/Volumes/ResearchSSD/Research/chronos-d52a.QpeqOHpp:/Volumes/ResearchSSD/Research/chronos-d51b-r1.Ie7GYTay:/Volumes/ResearchSSD/Research/chronos-d51a.9XhhauYZ:/Volumes/ResearchSSD/Research/chronos-d50c.PZBhumeb:/Volumes/ResearchSSD/Research/chronos-d50b6-r1.iwWU1oZb:/Volumes/ResearchSSD/Research/chronos-d50a-r7.zBQlTrbB:/Volumes/ResearchSSD/Research/chronos-d50b1-r1.2nJx6TU3:/Volumes/ResearchSSD/Research/chronos-d50b5-r1.PMywPvT4:/Volumes/ResearchSSD/Research/chronos-d49c-r2.3crbci9m:/Volumes/ResearchSSD/Research/chronos-d49b.BwMREKu6:/Volumes/ResearchSSD/Research/chronos-d47b-r2.2B1ceTBc:/Volumes/ResearchSSD/Research/chronos-d47c-r6.aA1OQ7vK:/Volumes/ResearchSSD/Research/chronos-d50b4.lIlEG1te:/Volumes/ResearchSSD/Research/chronos-d49d-r1.a65hvRXm:/Volumes/ResearchSSD/Research/chronos-d49c-r2.3crbci9m:/Volumes/ResearchSSD/Research/chronos-d49b.BwMREKu6:/Volumes/ResearchSSD/Research/chronos-d50b3.PWcanAIi:/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj:/Volumes/ResearchSSD/Research/chronos-d49d-r1.a65hvRXm:/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C:/Volumes/ResearchSSD/Research/chronos-d41a-r1.wExDNMqL:/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj:/Volumes/ResearchSSD/Research/chronos-d50a-r7.zBQlTrbB:/Volumes/ResearchSSD/Research/chronos-d50b1-r1.2nJx6TU3:/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj:/Volumes/ResearchSSD/Research/chronos-d49d-r1.a65hvRXm:/Volumes/ResearchSSD/Research/chronos-d49c-r2.3crbci9m:/Volumes/ResearchSSD/Research/chronos-d46c-b.rKNNj5Xk:/Volumes/ResearchSSD/Research/chronos-d45b-r2.98KZJZnd:/Volumes/ResearchSSD/Research/chronos-d44b-r1.2jvj4NW1:/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C:/Volumes/ResearchSSD/Research/chronos-d49d-r1.a65hvRXm:/Volumes/ResearchSSD/Research/chronos-d49c-r2.3crbci9m:/Volumes/ResearchSSD/Research/chronos-d49c-r2.3crbci9m:/Volumes/ResearchSSD/Research/chronos-d49b.BwMREKu6:/Volumes/ResearchSSD/Research/chronos-d49b.BwMREKu6:/Volumes/ResearchSSD/Research/chronos-d49a.76qHJjTM:/Volumes/ResearchSSD/Research/chronos-d49a.76qHJjTM:/Volumes/ResearchSSD/Research/chronos-d48c.ziaB4a7F:/Volumes/ResearchSSD/Research/chronos-d48c.ziaB4a7F:/Volumes/ResearchSSD/Research/chronos-d48b-r2.ZERwbXKo:/Volumes/ResearchSSD/Research/chronos-d48b-r2.ZERwbXKo:/Volumes/ResearchSSD/Research/chronos-d48b-r1.IMru1HCw:/Volumes/ResearchSSD/Research/chronos-d48a-r2.r6dASIwH:/Volumes/ResearchSSD/Research/chronos-d48a-r2.r6dASIwH:/Volumes/ResearchSSD/Research/chronos-d48a-r1.stJgdxDr:/Volumes/ResearchSSD/Research/chronos-d47c-r6.aA1OQ7vK:/Volumes/ResearchSSD/Research/chronos-d47c-r6.aA1OQ7vK:/Volumes/ResearchSSD/Research/chronos-d47b-r2.2B1ceTBc:/Volumes/ResearchSSD/Research/chronos-d47a-r1.KJvCSrT8:/Volumes/ResearchSSD/Research/chronos-d46c-b.rKNNj5Xk:/Volumes/ResearchSSD/Research/chronos-d46b.mHrisqOe:/Volumes/ResearchSSD/Research/chronos-d46a.wohpQI7N:/Volumes/ResearchSSD/Research/chronos-d45c-r1.ptef2Yv5:/Volumes/ResearchSSD/Research/chronos-d45b-r2.98KZJZnd:/Volumes/ResearchSSD/Research/chronos-d44b-r1.2jvj4NW1:/Volumes/ResearchSSD/Research/chronos-d44b-r1.2jvj4NW1:/Volumes/ResearchSSD/Research/chronos-d44.zLLhGRc2:/Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV:/Volumes/ResearchSSD/Research/chronos-d42b.4Hf7zdLv:/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3:/Volumes/ResearchSSD/Research/chronos-d41b.TOyBWw3J:/Volumes/ResearchSSD/Research/chronos-d41a-r1.wExDNMqL:/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C:/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ:/Volumes/ResearchSSD/Research/chronos-d39b-r1.FcmamxL0:/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa:/Volumes/ResearchSSD/Research/chronos-d37b-d38.FaMUPPf3:/Volumes/ResearchSSD/Research/chronos-d37a-r1.D0DuPfC9:/Volumes/ResearchSSD/Research/chronos-d28d-r2.OvbXqREH:/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/Cli/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/batteries/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/Qq/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/aesop/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/proofwidgets/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/importGraph/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/plausible/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/urf_core/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/.elan/toolchains/leanprover--lean4---v4.29.0/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/Cli/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/batteries/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/Qq/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/aesop/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/proofwidgets/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/importGraph/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/plausible/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/urf_core/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/mathlib/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/.elan/toolchains/leanprover--lean4---v4.29.0/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/Cli/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/batteries/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/Qq/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/aesop/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/proofwidgets/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/importGraph/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/plausible/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/urf_core/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/mathlib/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/.elan/toolchains/leanprover--lean4---v4.29.0/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/Cli/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/batteries/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/Qq/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/aesop/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/proofwidgets/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/importGraph/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/plausible/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/urf_core/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/mathlib/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/.elan/toolchains/leanprover--lean4---v4.29.0/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/Cli/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/batteries/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/Qq/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/aesop/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/proofwidgets/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/importGraph/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/plausible/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/urf_core/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/mathlib/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/.elan/toolchains/leanprover--lean4---v4.29.0/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/Cli/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/batteries/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/Qq/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/aesop/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/proofwidgets/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/importGraph/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/plausible/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/urf_core/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/mathlib/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/build/lib/lean:/Volumes/ResearchSSD/Research/.elan/toolchains/leanprover--lean4---v4.29.0/lib/lean
+
+
+--- lean-version.txt ---
+Lean (version 4.29.0, arm64-apple-darwin24.6.0, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)
+
+
+=== D53B COMPLETE SOURCE ===
+import DimensionPhysicalConfidence
+import Mathlib.Tactic
+
+open Set MeasureTheory
+open scoped ENNReal
+open Chronos.DimensionBridge
+open Chronos.DimensionFinite
+open Chronos.DimensionEncoding
+open Chronos.DimensionPhysicalTail
+open Chronos.DimensionDecoder
+open Chronos.DimensionPerturbedDecoder
+open Chronos.DimensionGeometricBudget
+open Chronos.DimensionMetricScoreInstantiation
+open Chronos.DimensionMetricDensity
+open Chronos.DimensionMetricCone
+open Chronos.DimensionMetricVolumeBudget
+open Chronos.DimensionMetricDiamond
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionReferenceDilation
+open Chronos.DimensionNormalizedPhysicalMeasure
+open Chronos.DimensionMeasureDominance
+open Chronos.DimensionChartScoreTransfer
+open Chronos.DimensionMoments
+open Chronos.PhysicalFourEvent
+open Chronos.GeneralDirectedMotifs
+open Chronos.MinkowskiProbability
+open Chronos.DimensionMetricIntegrated
+open Chronos.DimensionDiamondOpenness
+open Chronos.DimensionMetricMeasurability
+open Chronos.DimensionCausalShellTransfer
+open Chronos.DimensionReferenceProbabilityTransport
+open Chronos.DimensionReferenceShellBridge
+open Chronos.DimensionMetricChartDominance
+open Chronos.DimensionSpeedRatioBridge
+open Chronos.DimensionQuantitativeChartScore
+open Chronos.FinitePushforward
+open Chronos.DimensionPhysicalShell
+open Chronos.DimensionSharpTransfer
+open Set MeasureTheory Filter
+open Chronos.DimensionOriginalTransport
+open Chronos.DimensionMetricRecovery
+open Chronos.DimensionPhysicalMetricRealization
+open Chronos.DimensionEndpointStability
+open Chronos.DimensionOriginalMetricRecovery
+open scoped Topology
+open Chronos.DimensionShrinkingChart
+open Chronos.DimensionRobustShrinking
+open ProbabilityTheory
+open Chronos.DimensionScoreBounds
+open Chronos.DimensionCanonicalChart
+open scoped BigOperators NNReal ENNReal
+open Chronos.DimensionPhysicalConfidence
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+
+#check recoverDimension_correct
+#check recoverDimension_sound
+#check Finset.measurable_sum
+#check curved_dimension4_failure_bound
+
+namespace Chronos.DimensionLocalConfidence
+
+noncomputable section
+
+def failureProbability4
+    (D : ℕ)
+    (U : Set (ℝ × Vec 3))
+    (G : ℝ × Vec 3 → MetricMatrix 4)
+    (n : ℕ) : ℝ :=
+  (Measure.pi (fun _ : Fin n =>
+    FourLaw (physicalProbability
+      (Chronos.DimensionPhysicalShell.base
+        (volume : Measure (Vec 3))) U G))).real
+    {x | recoverDimension D
+      (blockMean n (curvedBlockScore U G) x) ≠ some 4}
+
+theorem decoder4_failure_measurable
+    {X : Type*}
+    [MeasurableSpace X]
+    (D n : ℕ)
+    (hD : 4 ≤ D)
+    (f : X → ℝ)
+    (hf : Measurable f) :
+    MeasurableSet
+      {x : Fin n → X |
+        recoverDimension D
+          (blockMean n f x) ≠ some 4} := by
+
+  have hm :
+      Measurable (blockMean n f : (Fin n → X) → ℝ) := by
+
+    unfold blockMean
+
+    exact
+      (Finset.measurable_sum Finset.univ
+        (fun i _ => hf.comp
+          (measurable_pi_apply i))).div_const _
+
+  have hiff (x : Fin n → X) :
+      recoverDimension D (blockMean n f x) = some 4 ↔
+        |blockMean n f x - p 4| ≤ p 4 / 9 := by
+
+    constructor
+
+    · intro h
+      exact
+        (recoverDimension_sound
+          D 4 (blockMean n f x) h).2.2
+
+    · intro h
+      exact recoverDimension_correct
+        D 4 (blockMean n f x)
+        ⟨by decide, hD, h⟩
+
+  have he :
+      {x : Fin n → X |
+        recoverDimension D (blockMean n f x) ≠ some 4} =
+      {x : Fin n → X |
+        p 4 / 9 < |blockMean n f x - p 4|} := by
+
+    ext x
+
+    change
+      (recoverDimension D (blockMean n f x) ≠ some 4) ↔
+        p 4 / 9 < |blockMean n f x - p 4|
+
+    rw [← not_le]
+
+    exact not_congr (hiff x)
+
+  rw [he]
+
+  exact measurableSet_lt
+    measurable_const
+    ((hm.sub_const (p 4)).abs)
+
+
+theorem shrinking_chart_failure_bound
+    (D : ℕ)
+    (hD : 4 ≤ D)
+    (U V : Set (ℝ × Vec 3))
+    (G : ℝ × Vec 3 → MetricMatrix 4)
+    (a M : ℝ)
+    (ha : 0 < a)
+    (ha1 : a < 1)
+    (hsmall : a ≤ 5 * p 4 / 3924)
+    (hU : IsOpen U)
+    (hconvex : Convex ℝ U)
+    (hp : (0,0) ∈ U)
+    (hq : (1,0) ∈ U)
+    (hcontain : speedDiamond (innerSpeed a) ⊆ U)
+    (hbounded : ∀ z ∈ U, ‖z‖ ≤ M)
+    (hV : IsOpen V)
+    (h0 : (0 : ℝ × Vec 3) ∈ V)
+    (hG : ContinuousOn G V)
+    (hSymm : ∀ z ∈ V, (G z).IsHermitian)
+    (hRef : ∀ w : Vec 4,
+      matrixAction (G 0) w = referenceReflection w) :
+    ∃ ε : ℝ, 0 < ε ∧
+      ∀ r : ℝ, 0 < r → r < ε →
+        ∀ n : ℕ, 0 < n →
+          failureProbability4 D U
+            (fun z => G (r • z)) n ≤
+            2 * Real.exp
+              (-2 * (n : ℝ) * (p 4 / 18)^2) := by
+
+  obtain ⟨δ, hδ, hδV⟩ :=
+    Metric.isOpen_iff.mp hV 0 h0
+
+  have hAGon :
+      ContinuousOn
+        (fun z : ℝ × Vec 3 => metricOperator (G z)) V :=
+    metric_operator_continuous.continuousOn.comp
+      hG (Set.mapsTo_univ _ _)
+
+  have hAG :
+      ContinuousAt
+        (fun z : ℝ × Vec 3 => metricOperator (G z)) 0 :=
+    hAGon.continuousAt (hV.mem_nhds h0)
+
+  obtain ⟨η, hη, hηbound⟩ :=
+    Metric.continuousAt_iff.mp hAG a ha
+
+  have hM : 0 ≤ M :=
+    (norm_nonneg (0 : ℝ × Vec 3)).trans
+      (hbounded 0 hp)
+
+  have hM1 : 0 < M + 1 := by
+    linarith
+
+  let ε := min δ η / (M + 1)
+
+  have hε : 0 < ε :=
+    div_pos (lt_min hδ hη) hM1
+
+  refine ⟨ε, hε, ?_⟩
+
+  intro r hr hrε
+
+  have hrbound :
+      r * (M + 1) < min δ η :=
+    (lt_div_iff₀ hM1).mp hrε
+
+  have hnorm :
+      ∀ z ∈ U, ‖r • z‖ < min δ η := by
+    intro z hz
+    calc
+      ‖r • z‖ = r * ‖z‖ := by
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr]
+      _ ≤ r * M :=
+        mul_le_mul_of_nonneg_left
+          (hbounded z hz) hr.le
+      _ < min δ η := by
+        linarith only [hrbound, hr]
+
+  have hmaps :
+      Set.MapsTo (fun z : ℝ × Vec 3 => r • z) U V := by
+    intro z hz
+    apply hδV
+    change dist (r • z) 0 < δ
+    rw [dist_zero_right]
+    exact (hnorm z hz).trans_le (min_le_left δ η)
+
+  have hscale :
+      Continuous (fun z : ℝ × Vec 3 => r • z) :=
+    continuous_const.smul continuous_id
+
+  have hscaledG :
+      ContinuousOn
+        (fun z : ℝ × Vec 3 => G (r • z)) U :=
+    hG.comp hscale.continuousOn hmaps
+
+  have hscaledSymm :
+      ∀ z ∈ U, (G (r • z)).IsHermitian :=
+    fun z hz => hSymm _ (hmaps hz)
+
+  have hscaledPert :
+      ∀ z ∈ U, ∀ w : Vec 4,
+      ‖matrixAction (G (r • z)) w -
+        referenceReflection w‖ ≤ a * ‖w‖ := by
+    intro z hz w
+    have hd : dist (r • z) 0 < η := by
+      rw [dist_zero_right]
+      exact (hnorm z hz).trans_le (min_le_right δ η)
+    have hop := hηbound hd
+    rw [dist_eq_norm] at hop
+    calc
+      ‖matrixAction (G (r • z)) w -
+          referenceReflection w‖ =
+          ‖(metricOperator (G (r • z)) -
+              metricOperator (G 0)) w‖ := by
+        simp only [
+          ContinuousLinearMap.sub_apply,
+          metric_operator_apply,
+          hRef
+        ]
+      _ ≤
+          ‖metricOperator (G (r • z)) -
+              metricOperator (G 0)‖ * ‖w‖ :=
+        ContinuousLinearMap.le_opNorm _ _
+      _ ≤ a * ‖w‖ :=
+        mul_le_mul_of_nonneg_right hop.le (norm_nonneg w)
+
+  intro n hn
+  exact curved_dimension4_failure_bound
+    D hD U (fun z => G (r • z))
+    a ha.le ha1 hU hconvex hscaledG
+    hp hq hcontain hscaledSymm hscaledPert hsmall n hn
+
+
+theorem canonical_shrinking_failure_bound
+    (D : ℕ)
+    (hD : 4 ≤ D)
+    (V : Set (ℝ × Vec 3))
+    (G : ℝ × Vec 3 → MetricMatrix 4)
+    (hV : IsOpen V)
+    (h0 : (0 : ℝ × Vec 3) ∈ V)
+    (hG : ContinuousOn G V)
+    (hSymm : ∀ z ∈ V, (G z).IsHermitian)
+    (hRef : ∀ w : Vec 4,
+      matrixAction (G 0) w = referenceReflection w) :
+    ∃ ε : ℝ, 0 < ε ∧
+      ∀ r : ℝ, 0 < r → r < ε →
+        ∀ n : ℕ, 0 < n →
+          failureProbability4 D canonicalChart4
+            (fun z => G (r • z)) n ≤
+            2 * Real.exp
+              (-2 * (n : ℝ) * (p 4 / 18)^2) := by
+
+  obtain ⟨ha, ha1, hsmall⟩ :=
+    sampling_budget_four_valid
+
+  let c := innerSpeed samplingBudget4
+
+  have hc : 0 < c :=
+    (metric_speeds_positive
+      samplingBudget4 ha.le ha1).1
+
+  have hU : IsOpen canonicalChart4 :=
+    Metric.isOpen_ball
+
+  have hconvex : Convex ℝ canonicalChart4 := by
+    unfold canonicalChart4
+    exact convex_ball _ _
+
+  have hp : ((0,0) : ℝ × Vec 3) ∈ canonicalChart4 := by
+    change dist (0 : ℝ × Vec 3) 0 < 2 + c
+    rw [dist_self]
+    linarith only [hc]
+
+  have hq : ((1,0) : ℝ × Vec 3) ∈ canonicalChart4 := by
+    change dist ((1 : ℝ), (0 : Vec 3)) 0 < 2 + c
+    rw [dist_zero_right]
+    have hn :
+        ‖((1 : ℝ), (0 : Vec 3))‖ = 1 := by
+      norm_num [Prod.norm_def]
+    rw [hn]
+    linarith only [hc]
+
+  have hcontain :
+      speedDiamond
+        (innerSpeed samplingBudget4) ⊆ canonicalChart4 :=
+    speed_diamond_in_explicit_ball c hc
+
+  have hbounded :
+      ∀ z ∈ canonicalChart4, ‖z‖ ≤ 2 + c := by
+    intro z hz
+    change dist z 0 < 2 + c at hz
+    rw [dist_zero_right] at hz
+    exact hz.le
+
+  exact shrinking_chart_failure_bound
+    D hD canonicalChart4 V G
+    samplingBudget4 (2 + c)
+    ha ha1 hsmall
+    hU hconvex hp hq hcontain hbounded
+    hV h0 hG hSymm hRef
+
+
+theorem canonical_shrinking_confidence
+    (D : ℕ)
+    (hD : 4 ≤ D)
+    (V : Set (ℝ × Vec 3))
+    (G : ℝ × Vec 3 → MetricMatrix 4)
+    (hV : IsOpen V)
+    (h0 : (0 : ℝ × Vec 3) ∈ V)
+    (hG : ContinuousOn G V)
+    (hSymm : ∀ z ∈ V, (G z).IsHermitian)
+    (hRef : ∀ w : Vec 4,
+      matrixAction (G 0) w = referenceReflection w) :
+    ∃ ε : ℝ, 0 < ε ∧
+      ∀ r : ℝ, 0 < r → r < ε →
+        ∀ n : ℕ, 0 < n →
+          ∀ δ : ℝ, 0 < δ →
+            162 * Real.log (2 / δ) ≤
+              (n : ℝ) * (p 4)^2 →
+            failureProbability4 D canonicalChart4
+              (fun z => G (r • z)) n ≤ δ := by
+
+  obtain ⟨ε, hε, hbound⟩ :=
+    canonical_shrinking_failure_bound
+      D hD V G hV h0 hG hSymm hRef
+
+  refine ⟨ε, hε, ?_⟩
+
+  intro r hr hrε n hn δ hδ hN
+
+  have hdiv : 0 < (2 : ℝ) / δ :=
+    div_pos (by norm_num) hδ
+
+  have he :
+      -2 * (n : ℝ) * (p 4 / 18)^2 ≤
+        -Real.log (2 / δ) := by
+    nlinarith only [hN]
+
+  calc
+    _ ≤ 2 * Real.exp
+          (-2 * (n : ℝ) * (p 4 / 18)^2) :=
+      hbound r hr hrε n hn
+
+    _ ≤ 2 * Real.exp (-Real.log (2 / δ)) :=
+      mul_le_mul_of_nonneg_left
+        (Real.exp_le_exp_of_le he)
+        (by norm_num)
+
+    _ = δ := by
+      rw [Real.exp_neg, Real.exp_log hdiv]
+      field_simp [ne_of_gt hδ] <;> ring
+
+end
+
+end Chronos.DimensionLocalConfidence
+
+#print axioms Chronos.DimensionLocalConfidence.decoder4_failure_measurable
+
+#print axioms Chronos.DimensionLocalConfidence.shrinking_chart_failure_bound
+
+#print axioms Chronos.DimensionLocalConfidence.canonical_shrinking_failure_bound
+
+#print axioms Chronos.DimensionLocalConfidence.canonical_shrinking_confidence
+
+BUILD_CONTEXT_DISCOVERY := COMPLETE
+=== LOCAL REPOSITORY HEAD ===
+a999b816df08bc393036cc7ebe8d0a6ed1939b6b
+DEPENDENCY_AUTHENTICATION := PENDING
+LEAN_BUILD := NOT_RUN
+REPOSITORY_WRITES := 0
+PUSH := NOT_RUN
+MERGE := NOT_RUN

@@ -1,0 +1,11 @@
+import DimensionReferenceShellBridge
+import DimensionMetricChartDominance
+
+set_option pp.fullNames true
+set_option autoImplicit false
+
+#check Chronos.DimensionReferenceShellBridge.base_is_haar
+#check Chronos.DimensionReferenceShellBridge.reference_event_law
+
+#print axioms Chronos.DimensionReferenceShellBridge.base_is_haar
+#print axioms Chronos.DimensionReferenceShellBridge.reference_event_law

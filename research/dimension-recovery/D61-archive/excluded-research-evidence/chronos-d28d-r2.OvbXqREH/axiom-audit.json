@@ -1,0 +1,42 @@
+{
+  "physical_uniform_comparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physical_uniform_reciprocal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physical_uniform_comparison_weaker": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physical_comparability_relative_transfer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rational_distortion_budget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "rational_curvature_budget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physical_one_tenth_identification": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "physical_scaled_error_identification": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

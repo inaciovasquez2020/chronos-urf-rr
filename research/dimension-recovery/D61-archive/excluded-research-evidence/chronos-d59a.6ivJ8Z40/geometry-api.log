@@ -1,0 +1,2232 @@
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricCone.lean
+import DimensionMetricDensity
+import Mathlib.Tactic
+
+open scoped BigOperators InnerProductSpace
+
+namespace Chronos.DimensionMetricCone
+
+open Chronos.DimensionMetricDensity
+
+noncomputable section
+
+def innerSpeed (a : ℝ) : ℝ :=
+  Real.sqrt ((1-a)/(1+a))
+
+def outerSpeed (a : ℝ) : ℝ :=
+  Real.sqrt ((1+a)/(1-a))
+
+theorem inner_cone
+    (a t r g : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (ht : 0 < t) (hr0 : 0 ≤ r)
+    (hclose : |g-(r^2-t^2)| ≤ a*(r^2+t^2))
+    (hr : r < innerSpeed a*t) :
+    g < 0 := by
+
+  have hp : 0 < 1+a := by linarith
+  have hm : 0 < 1-a := by linarith
+
+  have hspeed :
+      (innerSpeed a)^2 = (1-a)/(1+a) := by
+    unfold innerSpeed
+    exact Real.sq_sqrt (div_nonneg hm.le hp.le)
+
+  have hd := mul_pos
+    (sub_pos.mpr hr)
+    (by linarith only [hr, hr0] :
+      0 < innerSpeed a*t+r)
+
+  have hs : r^2 < (innerSpeed a*t)^2 := by
+    nlinarith only [hd]
+
+  have hh := mul_lt_mul_of_pos_left hs hp
+  rw [mul_pow, hspeed] at hh
+
+  have he :
+      (1+a)*((1-a)/(1+a)*t^2) = (1-a)*t^2 := by
+    field_simp [ne_of_gt hp] <;> ring
+
+  rw [he] at hh
+
+  have hu := (abs_le.mp hclose).2
+
+  nlinarith only [hu, hh]
+
+theorem outer_cone
+    (a t r g : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (ht : 0 < t) (hr0 : 0 ≤ r)
+    (hclose : |g-(r^2-t^2)| ≤ a*(r^2+t^2))
+    (hg : g < 0) :
+    r < outerSpeed a*t := by
+
+  have hp : 0 < 1+a := by linarith
+  have hm : 0 < 1-a := by linarith
+
+  have hspeed :
+      (outerSpeed a)^2 = (1+a)/(1-a) := by
+    unfold outerSpeed
+    exact Real.sq_sqrt (div_nonneg hp.le hm.le)
+
+  have hl := (abs_le.mp hclose).1
+
+  have hineq : (1-a)*r^2 < (1+a)*t^2 := by
+    nlinarith only [hl, hg]
+
+  have hs :
+      r^2 < ((1+a)*t^2)/(1-a) :=
+    (lt_div_iff₀ hm).2 (by nlinarith only [hineq])
+
+  have he :
+      ((1+a)*t^2)/(1-a) = (outerSpeed a*t)^2 := by
+    rw [mul_pow, hspeed]
+    ring
+
+  rw [he] at hs
+
+  have hrt : 0 ≤ outerSpeed a*t :=
+    mul_nonneg (Real.sqrt_nonneg _) ht.le
+
+  by_contra! hn
+
+  have hmul := mul_le_mul hn hn hrt hr0
+
+  nlinarith only [hmul, hs]
+
+theorem cone_speed_ratio
+    (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) :
+    innerSpeed a / outerSpeed a =
+      (1-a)/(1+a) := by
+
+  have hp : 0 < 1+a := by linarith
+  have hm : 0 < 1-a := by linarith
+
+  have hout : 0 < outerSpeed a := by
+    unfold outerSpeed
+    exact Real.sqrt_pos.2 (div_pos hp hm)
+
+  have hprod : innerSpeed a * outerSpeed a = 1 := by
+    unfold innerSpeed outerSpeed
+
+    rw [← Real.sqrt_mul (div_nonneg hm.le hp.le)]
+
+    have he :
+        (1-a)/(1+a) * ((1+a)/(1-a)) = 1 := by
+      field_simp [ne_of_gt hp, ne_of_gt hm]
+
+    rw [he, Real.sqrt_one]
+
+  have hq :
+      innerSpeed a / outerSpeed a =
+        (innerSpeed a)^2 := by
+
+    apply (div_eq_iff (ne_of_gt hout)).2
+
+    calc
+      innerSpeed a =
+          innerSpeed a * 1 := by ring
+      _ = innerSpeed a *
+          (innerSpeed a * outerSpeed a) := by
+        rw [hprod]
+      _ = _ := by ring
+
+  rw [hq, innerSpeed,
+    Real.sq_sqrt (div_nonneg hm.le hp.le)]
+
+def spatialRadius {n : ℕ}
+    (v : Vec (n+1)) : ℝ :=
+  Real.sqrt (∑ i : Fin n, (v i.succ)^2)
+
+theorem euclidean_norm_decomposition
+    {n : ℕ} (v : Vec (n+1)) :
+    ‖v‖^2 = (v 0)^2 + (spatialRadius v)^2 := by
+
+  have hs :
+      0 ≤ ∑ i : Fin n, (v i.succ)^2 :=
+    Finset.sum_nonneg fun i hi => sq_nonneg _
+
+  rw [EuclideanSpace.real_norm_sq_eq,
+    Fin.sum_univ_succ, spatialRadius,
+    Real.sq_sqrt hs]
+
+theorem reference_quadratic
+    {n : ℕ} (v : Vec (n+1)) :
+    ⟪v, referenceReflection v⟫_ℝ =
+      (spatialRadius v)^2 - (v 0)^2 := by
+
+  rw [PiLp.inner_apply, Fin.sum_univ_succ]
+
+  have hzero :
+      ⟪v 0, (referenceReflection v) 0⟫_ℝ =
+        -(v 0)^2 := by
+
+    change ⟪v 0, -v 0⟫_ℝ = -(v 0)^2
+
+    rw [inner_neg_right, real_inner_self_eq_norm_sq,
+      Real.norm_eq_abs, sq_abs]
+
+  have hsum :
+      (∑ i : Fin n,
+        ⟪v i.succ, (referenceReflection v) i.succ⟫_ℝ) =
+      ∑ i : Fin n, (v i.succ)^2 := by
+
+    apply Finset.sum_congr rfl
+    intro i hi
+
+    change
+      ⟪v i.succ,
+        if i.succ.val = 0 then -v i.succ
+        else v i.succ⟫_ℝ =
+      (v i.succ)^2
+
+    simp only [Fin.val_succ, Nat.succ_ne_zero,
+      if_false, real_inner_self_eq_norm_sq,
+      Real.norm_eq_abs, sq_abs]
+
+  have hs :
+      0 ≤ ∑ i : Fin n, (v i.succ)^2 :=
+    Finset.sum_nonneg fun i hi => sq_nonneg _
+
+  rw [hzero, hsum, spatialRadius, Real.sq_sqrt hs]
+
+  ring
+
+def quadraticForm
+    {d : ℕ} (A : MetricMatrix d)
+    (v : Vec d) : ℝ :=
+  ⟪v, matrixAction A v⟫_ℝ
+
+theorem quadratic_perturbation
+    {d : ℕ}
+    (A : MetricMatrix d)
+    (a : ℝ)
+    (hpert : ∀ v : Vec d,
+      ‖matrixAction A v - referenceReflection v‖ ≤
+        a*‖v‖)
+    (v : Vec d) :
+    |quadraticForm A v -
+      ⟪v, referenceReflection v⟫_ℝ| ≤ a*‖v‖^2 := by
+
+  unfold quadraticForm
+
+  rw [← inner_sub_right]
+
+  calc
+    |⟪v, matrixAction A v -
+        referenceReflection v⟫_ℝ| ≤
+      ‖v‖ * ‖matrixAction A v - referenceReflection v‖ :=
+      abs_real_inner_le_norm _ _
+    _ ≤ ‖v‖ * (a*‖v‖) :=
+      mul_le_mul_of_nonneg_left (hpert v) (norm_nonneg v)
+    _ = _ := by ring
+
+theorem matrix_tangent_cone_sandwich
+    {n : ℕ}
+    (A : MetricMatrix (n+1))
+    (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+    (hpert : ∀ v : Vec (n+1),
+      ‖matrixAction A v - referenceReflection v‖ ≤
+        a*‖v‖)
+    (v : Vec (n+1))
+    (ht : 0 < v 0) :
+    (spatialRadius v < innerSpeed a*(v 0) →
+      quadraticForm A v < 0)
+    ∧
+    (quadraticForm A v < 0 →
+      spatialRadius v < outerSpeed a*(v 0)) := by
+
+  have h := quadratic_perturbation A a hpert v
+
+  rw [reference_quadratic, euclidean_norm_decomposition]
+    at h
+
+  have hr : 0 ≤ spatialRadius v := Real.sqrt_nonneg _
+
+  have hclose :
+      |quadraticForm A v -
+        ((spatialRadius v)^2-(v 0)^2)| ≤
+        a*((spatialRadius v)^2+(v 0)^2) := by
+
+    simpa only [add_comm ((v 0)^2) ((spatialRadius v)^2)]
+      using h
+
+  exact ⟨
+    inner_cone a (v 0) (spatialRadius v)
+      (quadraticForm A v) ha ha1 ht hr hclose,
+    outer_cone a (v 0) (spatialRadius v)
+      (quadraticForm A v) ha ha1 ht hr hclose⟩
+
+end
+end Chronos.DimensionMetricCone
+
+#print axioms Chronos.DimensionMetricCone.inner_cone
+#print axioms Chronos.DimensionMetricCone.outer_cone
+#print axioms Chronos.DimensionMetricCone.cone_speed_ratio
+#print axioms Chronos.DimensionMetricCone.euclidean_norm_decomposition
+#print axioms Chronos.DimensionMetricCone.reference_quadratic
+#print axioms Chronos.DimensionMetricCone.quadratic_perturbation
+#print axioms Chronos.DimensionMetricCone.matrix_tangent_cone_sandwich
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d44.zLLhGRc2/DimensionCausalEndpoint.lean
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib
+
+set_option maxHeartbeats 2000000
+
+namespace Chronos.DimensionCausalEndpoint
+
+open Set
+
+variable {E : Type*}
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+
+def speedBefore
+    (c : ℝ) (p q : ℝ × E) : Prop :=
+  p.1 < q.1 ∧
+    ‖q.2 - p.2‖ < c * (q.1 - p.1)
+
+def graphPoint
+    (p q : ℝ × E)
+    (f : ℝ → E) (t : ℝ) : ℝ × E :=
+  ((1-t)*p.1 + t*q.1, f t)
+
+def chartBefore
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (p q : ℝ × E) : Prop :=
+  p.1 < q.1 ∧
+    ∃ f v : ℝ → E,
+      f 0 = p.2 ∧
+      f 1 = q.2 ∧
+      ContinuousOn v (Icc 0 1) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1,
+        HasDerivWithinAt f (v t) (Icc 0 1) t) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1,
+        graphPoint p q f t ∈ U ∧
+        T (graphPoint p q f t)
+          (q.1-p.1) (v t))
+
+theorem strict_endpoint
+    (f v : ℝ → E) (C : ℝ)
+    (hv : ContinuousOn v (Icc 0 1))
+    (hd : ∀ t ∈ Icc (0 : ℝ) 1,
+      HasDerivWithinAt f (v t) (Icc 0 1) t)
+    (hb : ∀ t ∈ Icc (0 : ℝ) 1,
+      ‖v t‖ < C) :
+    ‖f 1 - f 0‖ < C := by
+  have hne : (Icc (0 : ℝ) 1).Nonempty := by
+    exact ⟨0, by norm_num⟩
+  obtain ⟨t, ht, hm⟩ :=
+    isCompact_Icc.exists_isMaxOn hne hv.norm
+  have hle : ‖f 1 - f 0‖ ≤ ‖v t‖ := by
+    apply norm_image_sub_le_of_norm_deriv_le_segment_01' hd
+    intro x hx
+    exact hm (Ico_subset_Icc_self hx)
+  exact hle.trans_lt (hb t ht)
+
+theorem chartBefore_endpoints
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (p q : ℝ × E)
+    (h : chartBefore U T p q) :
+    p ∈ U ∧ q ∈ U := by
+  rcases h with
+    ⟨_, f, v, hf0, hf1, _, _, hp⟩
+  constructor
+  · have h0 := (hp 0 (by norm_num)).1
+    simpa [graphPoint, hf0] using h0
+  · have h1 := (hp 1 (by norm_num)).1
+    simpa [graphPoint, hf1] using h1
+
+theorem inner_endpoint
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (c : ℝ)
+    (hU : Convex ℝ U)
+    (hinner : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+      0 < t → ‖v‖ < c*t → T z t v)
+    (p q : ℝ × E)
+    (hp : p ∈ U) (hq : q ∈ U)
+    (h : speedBefore c p q) :
+    chartBefore U T p q := by
+  rcases h with ⟨htime, hspeed⟩
+  let f : ℝ → E := fun t =>
+    p.2 + t • (q.2-p.2)
+  let v : ℝ → E := fun _ => q.2-p.2
+  refine ⟨htime, f, v, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [f]
+  · simp [f]
+  · exact continuous_const.continuousOn
+  · intro t ht
+    have hd :=
+      ((hasDerivAt_id t).smul_const
+        (q.2-p.2)).const_add p.2
+    simpa [f, v] using hd.hasDerivWithinAt
+  · intro t ht
+    have hs :
+        (1-t) • p + t • q ∈ U :=
+      hU hp hq
+        (sub_nonneg.mpr ht.2)
+        ht.1 (by ring)
+    have he :
+        graphPoint p q f t =
+          (1-t) • p + t • q := by
+      apply Prod.ext
+      · rfl
+      · change
+          p.2 + t • (q.2-p.2) =
+            (1-t) • p.2 + t • q.2
+        rw [smul_sub, sub_smul, one_smul]
+        abel
+    have hz : graphPoint p q f t ∈ U := by
+      rw [he]
+      exact hs
+    exact ⟨hz,
+      hinner _ hz _ _
+        (sub_pos.mpr htime) hspeed⟩
+
+theorem outer_endpoint
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (c : ℝ)
+    (houter : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+      0 < t → T z t v → ‖v‖ < c*t)
+    (p q : ℝ × E)
+    (h : chartBefore U T p q) :
+    speedBefore c p q := by
+  rcases h with
+    ⟨htime, f, v, hf0, hf1, hv, hd, hp⟩
+  refine ⟨htime, ?_⟩
+  have hb : ∀ t ∈ Icc (0 : ℝ) 1,
+      ‖v t‖ < c*(q.1-p.1) := by
+    intro t ht
+    exact houter _ (hp t ht).1 _ _
+      (sub_pos.mpr htime) (hp t ht).2
+  have he := strict_endpoint f v _ hv hd hb
+  simpa only [hf0, hf1] using he
+
+theorem endpoint_sandwich
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (lo hi : ℝ)
+    (hU : Convex ℝ U)
+    (hinner : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+      0 < t → ‖v‖ < lo*t → T z t v)
+    (houter : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+      0 < t → T z t v → ‖v‖ < hi*t)
+    (p q : ℝ × E)
+    (hp : p ∈ U) (hq : q ∈ U) :
+    (speedBefore lo p q → chartBefore U T p q) ∧
+    (chartBefore U T p q → speedBefore hi p q) := by
+  exact ⟨
+    inner_endpoint U T lo hU hinner p q hp hq,
+    outer_endpoint U T hi houter p q⟩
+
+def speedDiamond (c : ℝ) : Set (ℝ × E) :=
+  {z |
+    speedBefore c (0,0) z ∧
+    speedBefore c z (1,0)}
+
+def chartDiamond
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop) :
+    Set (ℝ × E) :=
+  {z |
+    chartBefore U T (0,0) z ∧
+    chartBefore U T z (1,0)}
+
+theorem speedDiamond_membership
+    (c : ℝ) (z : ℝ × E) :
+    z ∈ speedDiamond c ↔
+      0 < z.1 ∧ z.1 < 1 ∧
+      ‖z.2‖ < c*z.1 ∧
+      ‖z.2‖ < c*(1-z.1) := by
+  change
+    speedBefore c (0,0) z ∧
+      speedBefore c z (1,0) ↔ _
+  simp only [speedBefore, sub_zero, zero_sub, norm_neg]
+  tauto
+
+theorem speedDiamond_mono
+    {a b : ℝ} (hab : a ≤ b) :
+    (speedDiamond a : Set (ℝ × E)) ⊆
+      speedDiamond b := by
+  intro z hz
+  rcases (speedDiamond_membership a z).mp hz with
+    ⟨h0, h1, ha, hb⟩
+  apply (speedDiamond_membership b z).mpr
+  exact ⟨h0, h1,
+    ha.trans_le
+      (mul_le_mul_of_nonneg_right hab h0.le),
+    hb.trans_le
+      (mul_le_mul_of_nonneg_right hab
+        (sub_nonneg.mpr h1.le))⟩
+
+theorem diamond_sandwich
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (lo hi : ℝ)
+    (hU : Convex ℝ U)
+    (hp : (0,0) ∈ U)
+    (hq : (1,0) ∈ U)
+    (hcontain : speedDiamond lo ⊆ U)
+    (hinner : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+      0 < t → ‖v‖ < lo*t → T z t v)
+    (houter : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+      0 < t → T z t v → ‖v‖ < hi*t) :
+    speedDiamond lo ⊆ chartDiamond U T ∧
+    chartDiamond U T ⊆ speedDiamond hi := by
+  constructor
+  · intro z hz
+    have h : z ∈ U := hcontain hz
+    change
+      speedBefore lo (0,0) z ∧
+        speedBefore lo z (1,0) at hz
+    change
+      chartBefore U T (0,0) z ∧
+        chartBefore U T z (1,0)
+    exact ⟨
+      inner_endpoint U T lo hU hinner
+        (0,0) z hp h hz.1,
+      inner_endpoint U T lo hU hinner
+        z (1,0) h hq hz.2⟩
+  · intro z hz
+    change
+      chartBefore U T (0,0) z ∧
+        chartBefore U T z (1,0) at hz
+    change
+      speedBefore hi (0,0) z ∧
+        speedBefore hi z (1,0)
+    exact ⟨
+      outer_endpoint U T hi houter (0,0) z hz.1,
+      outer_endpoint U T hi houter z (1,0) hz.2⟩
+
+#print axioms strict_endpoint
+#print axioms chartBefore_endpoints
+#print axioms inner_endpoint
+#print axioms outer_endpoint
+#print axioms endpoint_sandwich
+#print axioms speedDiamond_membership
+#print axioms speedDiamond_mono
+#print axioms diamond_sandwich
+
+end Chronos.DimensionCausalEndpoint
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d44.zLLhGRc2/DimensionMetricDiamond.lean
+import DimensionCausalEndpoint
+import DimensionMetricDensity
+import DimensionMetricCone
+
+set_option maxHeartbeats 2000000
+
+namespace Chronos.DimensionMetricDiamond
+
+open Set
+open Chronos.DimensionMetricDensity
+open Chronos.DimensionMetricCone
+open Chronos.DimensionCausalEndpoint
+
+def velocity {n : ℕ}
+    (t : ℝ) (v : Vec n) : Vec (n+1) :=
+  WithLp.toLp 2 (Fin.cases t (fun i => v i))
+
+theorem velocity_time
+    {n : ℕ} (t : ℝ) (v : Vec n) :
+    velocity t v 0 = t := by
+  rfl
+
+theorem velocity_radius
+    {n : ℕ} (t : ℝ) (v : Vec n) :
+    spatialRadius (velocity t v) = ‖v‖ := by
+  unfold spatialRadius
+  have he :
+      (∑ i : Fin n, (velocity t v i.succ)^2) =
+        ‖v‖^2 := by
+    rw [EuclideanSpace.real_norm_sq_eq]
+    rfl
+  rw [he, Real.sqrt_sq (norm_nonneg _)]
+
+def metricTimelike
+    {n : ℕ}
+    (G : (ℝ × Vec n) → MetricMatrix (n+1))
+    (z : ℝ × Vec n) (t : ℝ) (v : Vec n) : Prop :=
+  quadraticForm (G z) (velocity t v) < 0
+
+theorem matrix_velocity_sandwich
+    {n : ℕ}
+    (A : MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hA : A.IsHermitian)
+    (hpert : ∀ w : Vec (n+1),
+      ‖matrixAction A w - referenceReflection w‖ ≤
+        a * ‖w‖)
+    (t : ℝ) (v : Vec n)
+    (ht : 0 < t) :
+    (‖v‖ < innerSpeed a*t →
+      quadraticForm A (velocity t v) < 0) ∧
+    (quadraticForm A (velocity t v) < 0 →
+      ‖v‖ < outerSpeed a*t) := by
+  have ht' : 0 < velocity t v 0 := by
+    simpa only [velocity_time] using ht
+  have hc :
+      (spatialRadius (velocity t v) <
+          innerSpeed a * velocity t v 0 →
+        quadraticForm A (velocity t v) < 0) ∧
+      (quadraticForm A (velocity t v) < 0 →
+        spatialRadius (velocity t v) <
+          outerSpeed a * velocity t v 0) := by
+    apply matrix_tangent_cone_sandwich <;> assumption
+  simpa only [velocity_radius, velocity_time] using hc
+
+theorem metric_endpoint_sandwich
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : (ℝ × Vec n) → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w - referenceReflection w‖ ≤
+        a * ‖w‖)
+    (p q : ℝ × Vec n)
+    (hp : p ∈ U) (hq : q ∈ U) :
+    (speedBefore (innerSpeed a) p q →
+      chartBefore U (metricTimelike G) p q) ∧
+    (chartBefore U (metricTimelike G) p q →
+      speedBefore (outerSpeed a) p q) := by
+  apply endpoint_sandwich U (metricTimelike G)
+    (innerSpeed a) (outerSpeed a) hU
+  · intro z hz t v ht hv
+    exact
+      (matrix_velocity_sandwich (G z) a ha ha1
+        (hSymm z hz) (hpert z hz) t v ht).1 hv
+  · intro z hz t v ht hv
+    exact
+      (matrix_velocity_sandwich (G z) a ha ha1
+        (hSymm z hz) (hpert z hz) t v ht).2 hv
+  · exact hp
+  · exact hq
+
+theorem metric_diamond_sandwich
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : (ℝ × Vec n) → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hp : (0,0) ∈ U)
+    (hq : (1,0) ∈ U)
+    (hcontain : speedDiamond (innerSpeed a) ⊆ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w - referenceReflection w‖ ≤
+        a * ‖w‖) :
+    speedDiamond (innerSpeed a) ⊆
+      chartDiamond U (metricTimelike G) ∧
+    chartDiamond U (metricTimelike G) ⊆
+      speedDiamond (outerSpeed a) := by
+  apply diamond_sandwich U (metricTimelike G)
+    (innerSpeed a) (outerSpeed a)
+    hU hp hq hcontain
+  · intro z hz t v ht hv
+    exact
+      (matrix_velocity_sandwich (G z) a ha ha1
+        (hSymm z hz) (hpert z hz) t v ht).1 hv
+  · intro z hz t v ht hv
+    exact
+      (matrix_velocity_sandwich (G z) a ha ha1
+        (hSymm z hz) (hpert z hz) t v ht).2 hv
+
+#print axioms velocity_time
+#print axioms velocity_radius
+#print axioms matrix_velocity_sandwich
+#print axioms metric_endpoint_sandwich
+#print axioms metric_diamond_sandwich
+
+end Chronos.DimensionMetricDiamond
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d47b-r1.DrSo99jb/DimensionDiamondOpenness.lean
+import DimensionEndpointStability
+import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib
+
+set_option maxHeartbeats 3000000
+
+namespace Chronos.DimensionDiamondOpenness
+
+open Set
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionEndpointStability
+
+noncomputable section
+
+section CompactProjection
+
+variable {P J A : Type*}
+  [TopologicalSpace P]
+  [TopologicalSpace J]
+  [TopologicalSpace A]
+  [CompactSpace J]
+
+theorem uniform_open_admissibility
+    (F : P × J → A)
+    (O : Set A)
+    (hF : Continuous F)
+    (hO : IsOpen O) :
+    IsOpen {p : P | ∀ t : J, F (p,t) ∈ O} := by
+  classical
+
+  have hproj :
+      IsClosedMap (Prod.fst : P × J → P) :=
+    isClosedMap_fst_of_compactSpace
+
+  have hclosed :
+      IsClosed (F ⁻¹' Oᶜ) :=
+    hO.isClosed_compl.preimage hF
+
+  have hbad :
+      IsClosed
+        (Prod.fst '' (F ⁻¹' Oᶜ)) :=
+    hproj _ hclosed
+
+  have he :
+      {p : P | ∀ t : J, F (p,t) ∈ O} =
+        (Prod.fst '' (F ⁻¹' Oᶜ))ᶜ := by
+    ext p
+    change
+      (∀ t : J, F (p,t) ∈ O) ↔
+        ¬ ∃ x : P × J,
+          F x ∉ O ∧ x.1 = p
+    constructor
+    · intro hp hb
+      rcases hb with ⟨⟨q,t⟩, ht, hq⟩
+      change q = p at hq
+      subst q
+      exact ht (hp t)
+    · intro hp t
+      by_contra ht
+      exact hp ⟨(p,t), ht, rfl⟩
+
+  rw [he]
+  exact hbad.isOpen_compl
+
+end CompactProjection
+
+section EndpointGeometry
+
+variable {E : Type*}
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+
+abbrev PathInterval :=
+  ↥(Icc (0 : ℝ) 1)
+
+abbrev EndpointPair (E : Type*) :=
+  (ℝ × E) × (ℝ × E)
+
+def admissibilityRegion
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop) :
+    Set (EndpointPair E) :=
+  {w | w.1 ∈ U ∧ T w.1 w.2.1 w.2.2}
+
+def shiftedData
+    (p q : ℝ × E)
+    (f v : ℝ → E)
+    (w : EndpointPair E × PathInterval) :
+    EndpointPair E :=
+  (graphPoint
+      w.1.1 w.1.2
+      (endpointShift p q w.1.1 w.1.2 f)
+      (w.2 : ℝ),
+    (w.1.2.1-w.1.1.1,
+      velocityShift p q w.1.1 w.1.2 v
+        (w.2 : ℝ)))
+
+theorem shifted_data_continuous
+    (p q : ℝ × E)
+    (f v : ℝ → E)
+    (hf : ContinuousOn f (Icc (0 : ℝ) 1))
+    (hv : ContinuousOn v (Icc (0 : ℝ) 1)) :
+    Continuous (shiftedData p q f v) := by
+
+  have hfJ :
+      Continuous
+        (fun t : PathInterval => f (t : ℝ)) :=
+    continuousOn_iff_continuous_restrict.mp hf
+
+  have hvJ :
+      Continuous
+        (fun t : PathInterval => v (t : ℝ)) :=
+    continuousOn_iff_continuous_restrict.mp hv
+
+  have hf' :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          f (w.2 : ℝ)) :=
+    hfJ.comp continuous_snd
+
+  have hv' :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          v (w.2 : ℝ)) :=
+    hvJ.comp continuous_snd
+
+  have ht :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          (w.2 : ℝ)) :=
+    continuous_subtype_val.comp continuous_snd
+
+  have hp :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.1) :=
+    continuous_fst.comp continuous_fst
+
+  have hq :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.2) :=
+    continuous_snd.comp continuous_fst
+
+  have hpt :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.1.1) :=
+    continuous_fst.comp hp
+
+  have hqt :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.2.1) :=
+    continuous_fst.comp hq
+
+  have hpx :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.1.2) :=
+    continuous_snd.comp hp
+
+  have hqx :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.2.2) :=
+    continuous_snd.comp hq
+
+  have hdp :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.1.2-p.2) :=
+    hpx.sub continuous_const
+
+  have hdq :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.2.2-q.2) :=
+    hqx.sub continuous_const
+
+  have hdelta := hdq.sub hdp
+
+  have hone :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          1-(w.2 : ℝ)) :=
+    continuous_const.sub ht
+
+  have htime :=
+    (hone.mul hpt).add (ht.mul hqt)
+
+  have hspace :=
+    (hf'.add hdp).add (ht.smul hdelta)
+
+  have hvelocity :=
+    hv'.add hdelta
+
+  have hduration :=
+    hqt.sub hpt
+
+  unfold shiftedData graphPoint
+    endpointShift velocityShift
+
+  exact
+    (htime.prodMk hspace).prodMk
+      (hduration.prodMk hvelocity)
+
+theorem shifted_data_base
+    (p q : ℝ × E)
+    (f v : ℝ → E)
+    (t : PathInterval) :
+    shiftedData p q f v ((p,q),t) =
+      (graphPoint p q f (t : ℝ),
+        (q.1-p.1, v (t : ℝ))) := by
+  simp [shiftedData, graphPoint,
+    endpointShift, velocityShift]
+
+theorem chart_before_open
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (hO : IsOpen (admissibilityRegion U T)) :
+    IsOpen
+      {r : EndpointPair E |
+        chartBefore U T r.1 r.2} := by
+
+  letI : CompactSpace PathInterval :=
+    isCompact_iff_compactSpace.mp isCompact_Icc
+
+  refine isOpen_iff_forall_mem_open.mpr ?_
+
+  rintro ⟨p,q⟩ hr
+
+  change chartBefore U T p q at hr
+
+  rcases hr with
+    ⟨htime, f, v, hf0, hf1, hv, hd, hsafe⟩
+
+  have hf :
+      ContinuousOn f (Icc (0 : ℝ) 1) :=
+    admissible_path_continuous f v hd
+
+  let S : Set (EndpointPair E) :=
+    {r | ∀ t : PathInterval,
+      shiftedData p q f v (r,t) ∈
+        admissibilityRegion U T}
+
+  let B : Set (EndpointPair E) :=
+    {r | r.1.1 < r.2.1}
+
+  have hS : IsOpen S :=
+    uniform_open_admissibility
+      (shiftedData p q f v)
+      (admissibilityRegion U T)
+      (shifted_data_continuous p q f v hf hv)
+      hO
+
+  have hB : IsOpen B :=
+    isOpen_lt
+      (continuous_fst.comp continuous_fst)
+      (continuous_fst.comp continuous_snd)
+
+  refine ⟨S ∩ B, ?_, hS.inter hB, ?_⟩
+
+  · intro r hrs
+
+    change chartBefore U T r.1 r.2
+
+    have hnewtime : r.1.1 < r.2.1 :=
+      hrs.2
+
+    have hnewsafe :
+        ∀ t : PathInterval,
+          shiftedData p q f v (r,t) ∈
+            admissibilityRegion U T :=
+      hrs.1
+
+    apply shifted_chart_before
+      U T p q r.1 r.2 f v
+      hf0 hf1 hv hd hnewtime
+
+    intro t ht
+
+    exact hnewsafe ⟨t,ht⟩
+
+  · refine ⟨?_, htime⟩
+
+    change ∀ t : PathInterval,
+      shiftedData p q f v ((p,q),t) ∈
+        admissibilityRegion U T
+
+    intro t
+
+    rw [shifted_data_base]
+
+    exact hsafe (t : ℝ) t.property
+
+theorem chart_diamond_open
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (hO : IsOpen (admissibilityRegion U T)) :
+    IsOpen (chartDiamond U T) := by
+
+  have hR := chart_before_open U T hO
+
+  have hleft :
+      Continuous
+        (fun z : ℝ × E =>
+          ((0,0),z) : EndpointPair E) :=
+    continuous_const.prodMk continuous_id
+
+  have hright :
+      Continuous
+        (fun z : ℝ × E =>
+          (z,(1,0)) : EndpointPair E) :=
+    continuous_id.prodMk continuous_const
+
+  exact
+    (hR.preimage hleft).inter
+      (hR.preimage hright)
+
+theorem chart_diamond_measurable
+    [MeasurableSpace E] [BorelSpace E]
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (hO : IsOpen (admissibilityRegion U T)) :
+    MeasurableSet (chartDiamond U T) :=
+  (chart_diamond_open U T hO).measurableSet
+
+end EndpointGeometry
+end
+end Chronos.DimensionDiamondOpenness
+
+#print axioms Chronos.DimensionDiamondOpenness.uniform_open_admissibility
+#print axioms Chronos.DimensionDiamondOpenness.shifted_data_continuous
+#print axioms Chronos.DimensionDiamondOpenness.shifted_data_base
+#print axioms Chronos.DimensionDiamondOpenness.chart_before_open
+#print axioms Chronos.DimensionDiamondOpenness.chart_diamond_open
+#print axioms Chronos.DimensionDiamondOpenness.chart_diamond_measurable
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d47b-r2.2B1ceTBc/DimensionDiamondOpenness.lean
+import DimensionEndpointStability
+import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib
+
+set_option maxHeartbeats 3000000
+
+namespace Chronos.DimensionDiamondOpenness
+
+open Set
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionEndpointStability
+
+noncomputable section
+
+section CompactProjection
+
+variable {P J A : Type*}
+  [TopologicalSpace P]
+  [TopologicalSpace J]
+  [TopologicalSpace A]
+  [CompactSpace J]
+
+theorem uniform_open_admissibility
+    (F : P × J → A)
+    (O : Set A)
+    (hF : Continuous F)
+    (hO : IsOpen O) :
+    IsOpen {p : P | ∀ t : J, F (p,t) ∈ O} := by
+  classical
+
+  have hproj :
+      IsClosedMap (Prod.fst : P × J → P) :=
+    isClosedMap_fst_of_compactSpace
+
+  have hclosed :
+      IsClosed (F ⁻¹' Oᶜ) :=
+    hO.isClosed_compl.preimage hF
+
+  have hbad :
+      IsClosed
+        (Prod.fst '' (F ⁻¹' Oᶜ)) :=
+    hproj _ hclosed
+
+  have he :
+      {p : P | ∀ t : J, F (p,t) ∈ O} =
+        (Prod.fst '' (F ⁻¹' Oᶜ))ᶜ := by
+    ext p
+    change
+      (∀ t : J, F (p,t) ∈ O) ↔
+        ¬ ∃ x : P × J,
+          F x ∉ O ∧ x.1 = p
+    constructor
+    · intro hp hb
+      rcases hb with ⟨⟨q,t⟩, ht, hq⟩
+      change q = p at hq
+      subst q
+      exact ht (hp t)
+    · intro hp t
+      by_contra ht
+      exact hp ⟨(p,t), ht, rfl⟩
+
+  rw [he]
+  exact hbad.isOpen_compl
+
+end CompactProjection
+
+section EndpointGeometry
+
+variable {E : Type*}
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+
+abbrev PathInterval :=
+  ↥(Icc (0 : ℝ) 1)
+
+abbrev EndpointPair (E : Type*) :=
+  (ℝ × E) × (ℝ × E)
+
+def admissibilityRegion
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop) :
+    Set (EndpointPair E) :=
+  {w | w.1 ∈ U ∧ T w.1 w.2.1 w.2.2}
+
+def shiftedData
+    (p q : ℝ × E)
+    (f v : ℝ → E)
+    (w : EndpointPair E × PathInterval) :
+    EndpointPair E :=
+  (graphPoint
+      w.1.1 w.1.2
+      (endpointShift p q w.1.1 w.1.2 f)
+      (w.2 : ℝ),
+    (w.1.2.1-w.1.1.1,
+      velocityShift p q w.1.1 w.1.2 v
+        (w.2 : ℝ)))
+
+theorem shifted_data_continuous
+    (p q : ℝ × E)
+    (f v : ℝ → E)
+    (hf : ContinuousOn f (Icc (0 : ℝ) 1))
+    (hv : ContinuousOn v (Icc (0 : ℝ) 1)) :
+    Continuous (shiftedData p q f v) := by
+
+  have hfJ :
+      Continuous
+        (fun t : PathInterval => f (t : ℝ)) :=
+    continuousOn_iff_continuous_restrict.mp hf
+
+  have hvJ :
+      Continuous
+        (fun t : PathInterval => v (t : ℝ)) :=
+    continuousOn_iff_continuous_restrict.mp hv
+
+  have hf' :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          f (w.2 : ℝ)) :=
+    hfJ.comp continuous_snd
+
+  have hv' :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          v (w.2 : ℝ)) :=
+    hvJ.comp continuous_snd
+
+  have ht :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          (w.2 : ℝ)) :=
+    continuous_subtype_val.comp continuous_snd
+
+  have hp :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.1) :=
+    continuous_fst.comp continuous_fst
+
+  have hq :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.2) :=
+    continuous_snd.comp continuous_fst
+
+  have hpt :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.1.1) :=
+    continuous_fst.comp hp
+
+  have hqt :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.2.1) :=
+    continuous_fst.comp hq
+
+  have hpx :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.1.2) :=
+    continuous_snd.comp hp
+
+  have hqx :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.2.2) :=
+    continuous_snd.comp hq
+
+  have hdp :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.1.2-p.2) :=
+    hpx.sub continuous_const
+
+  have hdq :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          w.1.2.2-q.2) :=
+    hqx.sub continuous_const
+
+  have hdelta := hdq.sub hdp
+
+  have hone :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          1-(w.2 : ℝ)) :=
+    continuous_const.sub ht
+
+  have htime :=
+    (hone.mul hpt).add (ht.mul hqt)
+
+  have hspace :=
+    (hf'.add hdp).add (ht.smul hdelta)
+
+  have hvelocity :=
+    hv'.add hdelta
+
+  have hduration :=
+    hqt.sub hpt
+
+  unfold shiftedData graphPoint
+    endpointShift velocityShift
+
+  exact
+    (htime.prodMk hspace).prodMk
+      (hduration.prodMk hvelocity)
+
+theorem shifted_data_base
+    (p q : ℝ × E)
+    (f v : ℝ → E)
+    (t : PathInterval) :
+    shiftedData p q f v ((p,q),t) =
+      (graphPoint p q f (t : ℝ),
+        (q.1-p.1, v (t : ℝ))) := by
+  simp [shiftedData, graphPoint,
+    endpointShift, velocityShift]
+
+theorem chart_before_open
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (hO : IsOpen (admissibilityRegion U T)) :
+    IsOpen
+      {r : EndpointPair E |
+        chartBefore U T r.1 r.2} := by
+
+  letI : CompactSpace PathInterval :=
+    isCompact_iff_compactSpace.mp isCompact_Icc
+
+  refine isOpen_iff_forall_mem_open.mpr ?_
+
+  rintro ⟨p,q⟩ hr
+
+  change chartBefore U T p q at hr
+
+  rcases hr with
+    ⟨htime, f, v, hf0, hf1, hv, hd, hsafe⟩
+
+  have hf :
+      ContinuousOn f (Icc (0 : ℝ) 1) :=
+    admissible_path_continuous f v hd
+
+  let S : Set (EndpointPair E) :=
+    {r | ∀ t : PathInterval,
+      shiftedData p q f v (r,t) ∈
+        admissibilityRegion U T}
+
+  let B : Set (EndpointPair E) :=
+    {r | r.1.1 < r.2.1}
+
+  have hS : IsOpen S :=
+    uniform_open_admissibility
+      (shiftedData p q f v)
+      (admissibilityRegion U T)
+      (shifted_data_continuous p q f v hf hv)
+      hO
+
+  have hB : IsOpen B :=
+    isOpen_lt
+      (continuous_fst.comp continuous_fst)
+      (continuous_fst.comp continuous_snd)
+
+  refine ⟨S ∩ B, ?_, hS.inter hB, ?_⟩
+
+  · intro r hrs
+
+    change chartBefore U T r.1 r.2
+
+    have hnewtime : r.1.1 < r.2.1 :=
+      hrs.2
+
+    have hnewsafe :
+        ∀ t : PathInterval,
+          shiftedData p q f v (r,t) ∈
+            admissibilityRegion U T :=
+      hrs.1
+
+    apply shifted_chart_before
+      U T p q r.1 r.2 f v
+      hf0 hf1 hv hd hnewtime
+
+    intro t ht
+
+    exact hnewsafe ⟨t,ht⟩
+
+  · refine ⟨?_, htime⟩
+
+    change ∀ t : PathInterval,
+      shiftedData p q f v ((p,q),t) ∈
+        admissibilityRegion U T
+
+    intro t
+
+    rw [shifted_data_base]
+
+    exact hsafe (t : ℝ) t.property
+
+theorem chart_diamond_open
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (hO : IsOpen (admissibilityRegion U T)) :
+    IsOpen (chartDiamond U T) := by
+
+  have hR := chart_before_open U T hO
+
+  have hleft :
+      Continuous
+        (fun z : ℝ × E =>
+          (((0,0),z) : EndpointPair E)) :=
+    continuous_const.prodMk continuous_id
+
+  have hright :
+      Continuous
+        (fun z : ℝ × E =>
+          ((z,(1,0)) : EndpointPair E)) :=
+    continuous_id.prodMk continuous_const
+
+  exact
+    (hR.preimage hleft).inter
+      (hR.preimage hright)
+
+theorem chart_diamond_measurable
+    [MeasurableSpace E] [BorelSpace E]
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (hO : IsOpen (admissibilityRegion U T)) :
+    MeasurableSet (chartDiamond U T) :=
+  (chart_diamond_open U T hO).measurableSet
+
+end EndpointGeometry
+end
+end Chronos.DimensionDiamondOpenness
+
+#print axioms Chronos.DimensionDiamondOpenness.uniform_open_admissibility
+#print axioms Chronos.DimensionDiamondOpenness.shifted_data_continuous
+#print axioms Chronos.DimensionDiamondOpenness.shifted_data_base
+#print axioms Chronos.DimensionDiamondOpenness.chart_before_open
+#print axioms Chronos.DimensionDiamondOpenness.chart_diamond_open
+#print axioms Chronos.DimensionDiamondOpenness.chart_diamond_measurable
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d47b.mP4T92tM/DimensionDiamondOpenness.lean
+import DimensionEndpointStability
+import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib
+
+set_option maxHeartbeats 3000000
+
+namespace Chronos.DimensionDiamondOpenness
+
+open Set
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionEndpointStability
+
+noncomputable section
+
+section CompactProjection
+
+variable {P J A : Type*}
+  [TopologicalSpace P]
+  [TopologicalSpace J]
+  [TopologicalSpace A]
+  [CompactSpace J]
+
+theorem uniform_open_admissibility
+    (F : P × J → A)
+    (O : Set A)
+    (hF : Continuous F)
+    (hO : IsOpen O) :
+    IsOpen {p : P | ∀ t : J, F (p,t) ∈ O} := by
+  classical
+
+  have hproj :
+      IsClosedMap (Prod.fst : P × J → P) :=
+    isClosedMap_fst_of_compactSpace
+
+  have hclosed :
+      IsClosed (F ⁻¹' Oᶜ) :=
+    hO.isClosed_compl.preimage hF
+
+  have hbad :
+      IsClosed
+        (Prod.fst '' (F ⁻¹' Oᶜ)) :=
+    hproj _ hclosed
+
+  have he :
+      {p : P | ∀ t : J, F (p,t) ∈ O} =
+        (Prod.fst '' (F ⁻¹' Oᶜ))ᶜ := by
+    ext p
+    change
+      (∀ t : J, F (p,t) ∈ O) ↔
+        ¬ ∃ x : P × J,
+          F x ∉ O ∧ x.1 = p
+    constructor
+    · intro hp hb
+      rcases hb with ⟨⟨q,t⟩, ht, hq⟩
+      change q = p at hq
+      subst q
+      exact ht (hp t)
+    · intro hp t
+      by_contra ht
+      exact hp ⟨(p,t), ht, rfl⟩
+
+  rw [he]
+  exact hbad.isOpen_compl
+
+end CompactProjection
+
+section EndpointGeometry
+
+variable {E : Type*}
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+
+abbrev PathInterval :=
+  ↥(Icc (0 : ℝ) 1)
+
+abbrev EndpointPair (E : Type*) :=
+  (ℝ × E) × (ℝ × E)
+
+def admissibilityRegion
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop) :
+    Set (EndpointPair E) :=
+  {w | w.1 ∈ U ∧ T w.1 w.2.1 w.2.2}
+
+def shiftedData
+    (p q : ℝ × E)
+    (f v : ℝ → E)
+    (w : EndpointPair E × PathInterval) :
+    EndpointPair E :=
+  (graphPoint
+      w.1.1 w.1.2
+      (endpointShift p q w.1.1 w.1.2 f)
+      (w.2 : ℝ),
+    (w.1.2.1-w.1.1.1,
+      velocityShift p q w.1.1 w.1.2 v
+        (w.2 : ℝ)))
+
+theorem shifted_data_continuous
+    (p q : ℝ × E)
+    (f v : ℝ → E)
+    (hf : ContinuousOn f (Icc (0 : ℝ) 1))
+    (hv : ContinuousOn v (Icc (0 : ℝ) 1)) :
+    Continuous (shiftedData p q f v) := by
+
+  have hfJ :
+      Continuous
+        (fun t : PathInterval => f (t : ℝ)) :=
+    continuousOn_iff_continuous_restrict.mp hf
+
+  have hvJ :
+      Continuous
+        (fun t : PathInterval => v (t : ℝ)) :=
+    continuousOn_iff_continuous_restrict.mp hv
+
+  have hf' :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          f (w.2 : ℝ)) :=
+    hfJ.comp continuous_snd
+
+  have hv' :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          v (w.2 : ℝ)) :=
+    hvJ.comp continuous_snd
+
+  have ht :
+      Continuous
+        (fun w : EndpointPair E × PathInterval =>
+          (w.2 : ℝ)) :=
+    continuous_subtype_val.comp continuous_snd
+
+  unfold shiftedData graphPoint
+    endpointShift velocityShift
+
+  fun_prop
+
+theorem shifted_data_base
+    (p q : ℝ × E)
+    (f v : ℝ → E)
+    (t : PathInterval) :
+    shiftedData p q f v ((p,q),t) =
+      (graphPoint p q f (t : ℝ),
+        (q.1-p.1, v (t : ℝ))) := by
+  simp [shiftedData, graphPoint,
+    endpointShift, velocityShift]
+
+theorem chart_before_open
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (hO : IsOpen (admissibilityRegion U T)) :
+    IsOpen
+      {r : EndpointPair E |
+        chartBefore U T r.1 r.2} := by
+
+  letI : CompactSpace PathInterval :=
+    isCompact_iff_compactSpace.mp isCompact_Icc
+
+  refine isOpen_iff_forall_mem_open.mpr ?_
+
+  rintro ⟨p,q⟩ hr
+
+  change chartBefore U T p q at hr
+
+  rcases hr with
+    ⟨htime, f, v, hf0, hf1, hv, hd, hsafe⟩
+
+  have hf :
+      ContinuousOn f (Icc (0 : ℝ) 1) :=
+    admissible_path_continuous f v hd
+
+  let S : Set (EndpointPair E) :=
+    {r | ∀ t : PathInterval,
+      shiftedData p q f v (r,t) ∈
+        admissibilityRegion U T}
+
+  let B : Set (EndpointPair E) :=
+    {r | r.1.1 < r.2.1}
+
+  have hS : IsOpen S :=
+    uniform_open_admissibility
+      (shiftedData p q f v)
+      (admissibilityRegion U T)
+      (shifted_data_continuous p q f v hf hv)
+      hO
+
+  have hB : IsOpen B :=
+    isOpen_lt
+      (continuous_fst.comp continuous_fst)
+      (continuous_fst.comp continuous_snd)
+
+  refine ⟨S ∩ B, ?_, hS.inter hB, ?_⟩
+
+  · intro r hrs
+
+    change chartBefore U T r.1 r.2
+
+    have hnewtime : r.1.1 < r.2.1 :=
+      hrs.2
+
+    have hnewsafe :
+        ∀ t : PathInterval,
+          shiftedData p q f v (r,t) ∈
+            admissibilityRegion U T :=
+      hrs.1
+
+    apply shifted_chart_before
+      U T p q r.1 r.2 f v
+      hf0 hf1 hv hd hnewtime
+
+    intro t ht
+
+    exact hnewsafe ⟨t,ht⟩
+
+  · refine ⟨?_, htime⟩
+
+    change ∀ t : PathInterval,
+      shiftedData p q f v ((p,q),t) ∈
+        admissibilityRegion U T
+
+    intro t
+
+    rw [shifted_data_base]
+
+    exact hsafe (t : ℝ) t.property
+
+theorem chart_diamond_open
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (hO : IsOpen (admissibilityRegion U T)) :
+    IsOpen (chartDiamond U T) := by
+
+  have hR := chart_before_open U T hO
+
+  have hleft :
+      Continuous
+        (fun z : ℝ × E =>
+          ((0,0),z) : EndpointPair E) :=
+    continuous_const.prodMk continuous_id
+
+  have hright :
+      Continuous
+        (fun z : ℝ × E =>
+          (z,(1,0)) : EndpointPair E) :=
+    continuous_id.prodMk continuous_const
+
+  exact
+    (hR.preimage hleft).inter
+      (hR.preimage hright)
+
+theorem chart_diamond_measurable
+    [MeasurableSpace E] [BorelSpace E]
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (hO : IsOpen (admissibilityRegion U T)) :
+    MeasurableSet (chartDiamond U T) :=
+  (chart_diamond_open U T hO).measurableSet
+
+end EndpointGeometry
+end
+end Chronos.DimensionDiamondOpenness
+
+#print axioms Chronos.DimensionDiamondOpenness.uniform_open_admissibility
+#print axioms Chronos.DimensionDiamondOpenness.shifted_data_continuous
+#print axioms Chronos.DimensionDiamondOpenness.shifted_data_base
+#print axioms Chronos.DimensionDiamondOpenness.chart_before_open
+#print axioms Chronos.DimensionDiamondOpenness.chart_diamond_open
+#print axioms Chronos.DimensionDiamondOpenness.chart_diamond_measurable
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d56b-intrinsic.DyYCrl7V/DimensionIntrinsicTransport.lean
+import DimensionPullbackUnconditional
+import Mathlib.Tactic
+
+open Set MeasureTheory Filter
+open scoped ENNReal BigOperators
+
+open Chronos.DimensionBridge
+open Chronos.DimensionFinite
+open Chronos.DimensionEncoding
+open Chronos.DimensionPhysicalTail
+open Chronos.DimensionDecoder
+open Chronos.DimensionMoments
+open Chronos.PhysicalFourEvent
+open Chronos.DimensionMetricDensity
+open Chronos.DimensionMetricDiamond
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionMeasureDominance
+open Chronos.DimensionPhysicalConfidence
+open Chronos.DimensionLocalConfidence
+open Chronos.DimensionOriginalMetricRecovery
+open Chronos.DimensionDecoderScale
+open Chronos.DimensionNormalizedPhysicalMeasure
+open Chronos.DimensionPullbackUnconditional
+
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+
+namespace Chronos.DimensionIntrinsicTransport
+
+noncomputable section
+
+def intrinsicRel
+    {M : Type*}
+    (R : M → M → Prop)
+    (x : Fin 4 → M) : Rel := by
+  classical
+  exact fun i j =>
+    decide (R (x (slot i)) (x (slot j)))
+
+def intrinsicBlockScore
+    {M : Type*}
+    (R : M → M → Prop)
+    (x : Fin 4 → M) : ℝ :=
+  front (encode (intrinsicRel R x))
+
+def intrinsicFailure4
+    {M : Type*}
+    [MeasurableSpace M]
+    (D n : ℕ)
+    (ν : Measure M)
+    (R : M → M → Prop) : ℝ :=
+  (Measure.pi (fun _ : Fin n => FourLaw ν)).real
+    {x | recoverDimension D
+      (blockMean n (intrinsicBlockScore R) x) ≠ some 4}
+
+theorem intrinsic_block_score_agrees
+    {M : Type*}
+    (F : ℝ × Vec 3 → M)
+    (R : M → M → Prop)
+    (U : Set (ℝ × Vec 3))
+    (G : ℝ × Vec 3 → MetricMatrix 4)
+    (x : Fin 4 → ℝ × Vec 3)
+    (hrel : ∀ i j : ℕ,
+      R (F (x (slot i))) (F (x (slot j))) ↔
+      chartBefore U (metricTimelike G)
+        (x (slot i)) (x (slot j))) :
+    intrinsicBlockScore R (fun j => F (x j)) =
+      curvedBlockScore U G x := by
+
+  classical
+
+  have he :
+      intrinsicRel R (fun j => F (x j)) =
+        originalChartRel U G x := by
+    funext i j
+    unfold intrinsicRel originalChartRel
+    by_cases h :
+        chartBefore U (metricTimelike G)
+          (x (slot i)) (x (slot j))
+    · have hi :
+          R (F (x (slot i))) (F (x (slot j))) :=
+        (hrel i j).mpr h
+      simp [h, hi]
+    · have hi :
+          ¬ R (F (x (slot i))) (F (x (slot j))) :=
+        fun hh => h ((hrel i j).mp hh)
+      simp [h, hi]
+
+  unfold intrinsicBlockScore curvedBlockScore
+  rw [he]
+
+theorem independent_block_transport
+    {X Y : Type*}
+    [MeasurableSpace X]
+    [MeasurableSpace Y]
+    (P : Measure X)
+    (Q : Measure Y)
+    [IsProbabilityMeasure P]
+    [IsProbabilityMeasure Q]
+    (F : X → Y)
+    (hF : MeasurePreserving F P Q)
+    (n : ℕ) :
+    MeasurePreserving
+      (fun x : Fin n → Fin 4 → X =>
+        fun i j => F (x i j))
+      (Measure.pi (fun _ : Fin n => FourLaw P))
+      (Measure.pi (fun _ : Fin n => FourLaw Q)) := by
+
+  have hFour :
+      MeasurePreserving
+        (fun x : Fin 4 → X =>
+          fun j => F (x j))
+        (FourLaw P)
+        (FourLaw Q) := by
+    first
+    | exact MeasurePreserving.pi
+        (fun _ : Fin 4 => hF)
+    | exact?
+
+  first
+  | exact MeasurePreserving.pi
+      (fun _ : Fin n => hFour)
+  | exact?
+
+theorem intrinsic_failure_transport
+    {M : Type*}
+    [MeasurableSpace M]
+    (D n : ℕ)
+    (hD : 4 ≤ D)
+    (U : Set (ℝ × Vec 3))
+    (G : ℝ × Vec 3 → MetricMatrix 4)
+    (ν : Measure M)
+    [IsProbabilityMeasure ν]
+    (F : ℝ × Vec 3 → M)
+    (R : M → M → Prop)
+    (hP : IsProbabilityMeasure
+      (physicalProbability coordinateBase4 U G))
+    (hF : MeasurePreserving F
+      (physicalProbability coordinateBase4 U G) ν)
+    (hscore : Measurable (intrinsicBlockScore R))
+    (hrel :
+      ∀ᵐ x ∂(Measure.pi
+        (fun _ : Fin n =>
+          FourLaw (physicalProbability
+            coordinateBase4 U G))),
+        ∀ b : Fin n, ∀ i j : ℕ,
+          R (F (x b (slot i)))
+            (F (x b (slot j))) ↔
+          chartBefore U (metricTimelike G)
+            (x b (slot i)) (x b (slot j))) :
+    intrinsicFailure4 D n ν R =
+      failureProbability4 D U G n := by
+
+  let P := physicalProbability coordinateBase4 U G
+
+  letI : IsProbabilityMeasure P := hP
+
+  let L := Measure.pi
+    (fun _ : Fin n => FourLaw P)
+
+  let K := Measure.pi
+    (fun _ : Fin n => FourLaw ν)
+
+  let Φ : (Fin n → Fin 4 → ℝ × Vec 3) →
+      (Fin n → Fin 4 → M) :=
+    fun x i j => F (x i j)
+
+  have hΦ : MeasurePreserving Φ L K :=
+    independent_block_transport P ν F hF n
+
+  let E : Set (Fin n → Fin 4 → M) :=
+    {x | recoverDimension D
+      (blockMean n (intrinsicBlockScore R) x) ≠ some 4}
+
+  let E0 : Set (Fin n → Fin 4 → ℝ × Vec 3) :=
+    {x | recoverDimension D
+      (blockMean n (curvedBlockScore U G) x) ≠ some 4}
+
+  have hE : MeasurableSet E :=
+    decoder4_failure_measurable
+      D n hD (intrinsicBlockScore R) hscore
+
+  have hevents : Φ ⁻¹' E =ᵐ[L] E0 := by
+    filter_upwards [hrel] with x hx
+
+    have hsum :
+        (∑ b : Fin n,
+          intrinsicBlockScore R (fun j => F (x b j))) =
+        ∑ b : Fin n, curvedBlockScore U G (x b) := by
+      apply Finset.sum_congr rfl
+      intro b hb
+      exact intrinsic_block_score_agrees
+        F R U G (x b) (hx b)
+
+    have hm :
+        blockMean n (intrinsicBlockScore R) (Φ x) =
+          blockMean n (curvedBlockScore U G) x := by
+      unfold blockMean Φ
+      rw [hsum]
+
+    change
+      (recoverDimension D
+        (blockMean n (intrinsicBlockScore R) (Φ x))
+          ≠ some 4) ↔
+      (recoverDimension D
+        (blockMean n (curvedBlockScore U G) x)
+          ≠ some 4)
+
+    rw [hm]
+
+  have hmeasure : K E = L E0 := by
+    rw [← hΦ.map_eq,
+        Measure.map_apply hΦ.measurable hE]
+    exact measure_congr hevents
+
+  change (K E).toReal = (L E0).toReal
+  rw [hmeasure]
+
+end
+
+end Chronos.DimensionIntrinsicTransport
+
+#print axioms Chronos.DimensionIntrinsicTransport.intrinsic_block_score_agrees
+#print axioms Chronos.DimensionIntrinsicTransport.independent_block_transport
+#print axioms Chronos.DimensionIntrinsicTransport.intrinsic_failure_transport
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d56b-r1.cYiVyAlP/DimensionIntrinsicTransport.lean
+import DimensionPullbackUnconditional
+import Mathlib.Tactic
+
+open Set MeasureTheory Filter
+open scoped ENNReal BigOperators
+
+open Chronos.DimensionBridge
+open Chronos.DimensionFinite
+open Chronos.DimensionEncoding
+open Chronos.DimensionPhysicalTail
+open Chronos.DimensionDecoder
+open Chronos.DimensionMoments
+open Chronos.PhysicalFourEvent
+open Chronos.DimensionMetricDensity
+open Chronos.DimensionMetricDiamond
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionMeasureDominance
+open Chronos.DimensionPhysicalConfidence
+open Chronos.DimensionLocalConfidence
+open Chronos.DimensionOriginalMetricRecovery
+open Chronos.DimensionDecoderScale
+open Chronos.DimensionNormalizedPhysicalMeasure
+open Chronos.DimensionPullbackUnconditional
+
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+
+namespace Chronos.DimensionIntrinsicTransport
+
+noncomputable section
+
+def intrinsicRel
+    {M : Type*}
+    (R : M → M → Prop)
+    (x : Fin 4 → M) : Rel := by
+  classical
+  exact fun i j =>
+    decide (R (x (slot i)) (x (slot j)))
+
+def intrinsicBlockScore
+    {M : Type*}
+    (R : M → M → Prop)
+    (x : Fin 4 → M) : ℝ :=
+  front (encode (intrinsicRel R x))
+
+def intrinsicFailure4
+    {M : Type*}
+    [MeasurableSpace M]
+    (D n : ℕ)
+    (ν : Measure M)
+    (R : M → M → Prop) : ℝ :=
+  (Measure.pi (fun _ : Fin n => FourLaw ν)).real
+    {x | recoverDimension D
+      (blockMean n (intrinsicBlockScore R) x) ≠ some 4}
+
+theorem intrinsic_block_score_agrees
+    {M : Type*}
+    (F : ℝ × Vec 3 → M)
+    (R : M → M → Prop)
+    (U : Set (ℝ × Vec 3))
+    (G : ℝ × Vec 3 → MetricMatrix 4)
+    (x : Fin 4 → ℝ × Vec 3)
+    (hrel : ∀ i j : ℕ,
+      R (F (x (slot i))) (F (x (slot j))) ↔
+      chartBefore U (metricTimelike G)
+        (x (slot i)) (x (slot j))) :
+    intrinsicBlockScore R (fun j => F (x j)) =
+      curvedBlockScore U G x := by
+
+  classical
+
+  have he :
+      intrinsicRel R (fun j => F (x j)) =
+        originalChartRel U G x := by
+    funext i j
+    unfold intrinsicRel originalChartRel
+    by_cases h :
+        chartBefore U (metricTimelike G)
+          (x (slot i)) (x (slot j))
+    · have hi :
+          R (F (x (slot i))) (F (x (slot j))) :=
+        (hrel i j).mpr h
+      simp [h, hi]
+    · have hi :
+          ¬ R (F (x (slot i))) (F (x (slot j))) :=
+        fun hh => h ((hrel i j).mp hh)
+      simp [h, hi]
+
+  unfold intrinsicBlockScore curvedBlockScore
+  rw [he]
+
+theorem independent_block_transport
+    {X Y : Type*}
+    [MeasurableSpace X]
+    [MeasurableSpace Y]
+    (P : Measure X)
+    (Q : Measure Y)
+    [IsProbabilityMeasure P]
+    [IsProbabilityMeasure Q]
+    (F : X → Y)
+    (hF : MeasurePreserving F P Q)
+    (n : ℕ) :
+    MeasurePreserving
+      (fun x : Fin n → Fin 4 → X =>
+        fun i j => F (x i j))
+      (Measure.pi (fun _ : Fin n => FourLaw P))
+      (Measure.pi (fun _ : Fin n => FourLaw Q)) := by
+
+  have hFour :
+      MeasurePreserving
+        (fun x : Fin 4 → X =>
+          fun j => F (x j))
+        (FourLaw P)
+        (FourLaw Q) := by
+    first
+    | exact MeasurePreserving.pi
+        (fun _ : Fin 4 => hF)
+    | exact?
+
+  letI : IsProbabilityMeasure (FourLaw P) := by
+    unfold FourLaw
+    infer_instance
+
+  letI : IsProbabilityMeasure (FourLaw Q) := by
+    unfold FourLaw
+    infer_instance
+
+  exact measurePreserving_pi
+    (fun _ : Fin n => FourLaw P)
+    (fun _ : Fin n => FourLaw Q)
+    (fun _ : Fin n => hFour)
+
+theorem intrinsic_failure_transport
+    {M : Type*}
+    [MeasurableSpace M]
+    (D n : ℕ)
+    (hD : 4 ≤ D)
+    (U : Set (ℝ × Vec 3))
+    (G : ℝ × Vec 3 → MetricMatrix 4)
+    (ν : Measure M)
+    [IsProbabilityMeasure ν]
+    (F : ℝ × Vec 3 → M)
+    (R : M → M → Prop)
+    (hP : IsProbabilityMeasure
+      (physicalProbability coordinateBase4 U G))
+    (hF : MeasurePreserving F
+      (physicalProbability coordinateBase4 U G) ν)
+    (hscore : Measurable (intrinsicBlockScore R))
+    (hrel :
+      ∀ᵐ x ∂(Measure.pi
+        (fun _ : Fin n =>
+          FourLaw (physicalProbability
+            coordinateBase4 U G))),
+        ∀ b : Fin n, ∀ i j : ℕ,
+          R (F (x b (slot i)))
+            (F (x b (slot j))) ↔
+          chartBefore U (metricTimelike G)
+            (x b (slot i)) (x b (slot j))) :
+    intrinsicFailure4 D n ν R =
+      failureProbability4 D U G n := by
+
+  let P := physicalProbability coordinateBase4 U G
+
+  letI : IsProbabilityMeasure P := hP
+
+  let L := Measure.pi
+    (fun _ : Fin n => FourLaw P)
+
+  let K := Measure.pi
+    (fun _ : Fin n => FourLaw ν)
+
+  let Φ : (Fin n → Fin 4 → ℝ × Vec 3) →
+      (Fin n → Fin 4 → M) :=
+    fun x i j => F (x i j)
+
+  have hΦ : MeasurePreserving Φ L K :=
+    independent_block_transport P ν F hF n
+
+  let E : Set (Fin n → Fin 4 → M) :=
+    {x | recoverDimension D
+      (blockMean n (intrinsicBlockScore R) x) ≠ some 4}
+
+  let E0 : Set (Fin n → Fin 4 → ℝ × Vec 3) :=
+    {x | recoverDimension D
+      (blockMean n (curvedBlockScore U G) x) ≠ some 4}
+
+  have hE : MeasurableSet E :=
+    decoder4_failure_measurable
+      D n hD (intrinsicBlockScore R) hscore
+
+  have hevents : Φ ⁻¹' E =ᵐ[L] E0 := by
+    filter_upwards [hrel] with x hx
+
+    have hsum :
+        (∑ b : Fin n,
+          intrinsicBlockScore R (fun j => F (x b j))) =
+        ∑ b : Fin n, curvedBlockScore U G (x b) := by
+      apply Finset.sum_congr rfl
+      intro b hb
+      exact intrinsic_block_score_agrees
+        F R U G (x b) (hx b)
+
+    have hm :
+        blockMean n (intrinsicBlockScore R) (Φ x) =
+          blockMean n (curvedBlockScore U G) x := by
+      unfold blockMean Φ
+      rw [hsum]
+
+    apply propext
+    change
+      (recoverDimension D
+        (blockMean n (intrinsicBlockScore R) (Φ x))
+          ≠ some 4) ↔
+      (recoverDimension D
+        (blockMean n (curvedBlockScore U G) x)
+          ≠ some 4)
+
+    rw [hm]
+
+  have hmeasure : K E = L E0 := by
+    rw [← hΦ.map_eq,
+        Measure.map_apply hΦ.measurable hE]
+    exact measure_congr hevents
+
+  change (K E).toReal = (L E0).toReal
+  rw [hmeasure]
+
+end
+
+end Chronos.DimensionIntrinsicTransport
+
+#print axioms Chronos.DimensionIntrinsicTransport.intrinsic_block_score_agrees
+#print axioms Chronos.DimensionIntrinsicTransport.independent_block_transport
+#print axioms Chronos.DimensionIntrinsicTransport.intrinsic_failure_transport
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d56c.y2DgjkOr/DimensionIntrinsicDiamond.lean
+import DimensionIntrinsicTransport
+import Mathlib.Tactic
+
+open Set MeasureTheory Filter
+open scoped ENNReal BigOperators
+
+open Chronos.DimensionMetricDensity
+open Chronos.DimensionMetricDiamond
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionMeasureDominance
+open Chronos.DimensionPhysicalConfidence
+open Chronos.DimensionLocalConfidence
+open Chronos.DimensionDecoderScale
+open Chronos.DimensionNormalizedPhysicalMeasure
+open Chronos.DimensionIntrinsicTransport
+open Chronos.PhysicalFourEvent
+
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+
+namespace Chronos.DimensionIntrinsicDiamond
+
+noncomputable section
+
+theorem finite_iid_full_rectangle
+    {I X : Type*}
+    [Fintype I]
+    [MeasurableSpace X]
+    (P : Measure X)
+    [IsProbabilityMeasure P]
+    (S : Set X)
+    (hS : MeasurableSet S)
+    (hfull : P S = 1) :
+    MeasurableSet
+      (Set.pi (Set.univ : Set I) (fun _ => S)) ∧
+    (Measure.pi (fun _ : I => P))
+      (Set.pi Set.univ (fun _ => S)) = 1 := by
+
+  constructor
+
+  · have hFam :
+        ∀ i ∈ (Set.univ : Set I),
+          MeasurableSet S :=
+      fun _ _ => hS
+    first
+    | exact MeasurableSet.pi
+        (Set.to_countable _) hFam
+    | exact?
+
+  · rw [Measure.pi_pi]
+    simp [hfull]
+
+theorem intrinsic_failure_on_diamond
+    {M : Type*}
+    [MeasurableSpace M]
+    (D n : ℕ)
+    (hD : 4 ≤ D)
+    (U : Set (ℝ × Vec 3))
+    (G : ℝ × Vec 3 → MetricMatrix 4)
+    (ν : Measure M)
+    [IsProbabilityMeasure ν]
+    (F : ℝ × Vec 3 → M)
+    (R : M → M → Prop)
+    (hP : IsProbabilityMeasure
+      (physicalProbability coordinateBase4 U G))
+    (hF : MeasurePreserving F
+      (physicalProbability coordinateBase4 U G) ν)
+    (hscore : Measurable (intrinsicBlockScore R))
+    (hB : MeasurableSet
+      (chartDiamond U (metricTimelike G)))
+    (hfull :
+      physicalProbability coordinateBase4 U G
+        (chartDiamond U (metricTimelike G)) = 1)
+    (hrel :
+      ∀ x ∈ chartDiamond U (metricTimelike G),
+      ∀ y ∈ chartDiamond U (metricTimelike G),
+        R (F x) (F y) ↔
+          chartBefore U (metricTimelike G) x y) :
+    intrinsicFailure4 D n ν R =
+      failureProbability4 D U G n := by
+
+  let P := physicalProbability coordinateBase4 U G
+  let B := chartDiamond U (metricTimelike G)
+
+  letI : IsProbabilityMeasure P := hP
+
+  letI : IsProbabilityMeasure (FourLaw P) := by
+    unfold FourLaw
+    infer_instance
+
+  let S : Set (Fin 4 → ℝ × Vec 3) :=
+    Set.pi Set.univ (fun _ => B)
+
+  obtain ⟨hS, hSfull⟩ :=
+    finite_iid_full_rectangle
+      (I := Fin 4) P B hB hfull
+
+  let L := Measure.pi
+    (fun _ : Fin n => FourLaw P)
+
+  letI : IsProbabilityMeasure L := by
+    dsimp [L]
+    infer_instance
+
+  let T : Set (Fin n → Fin 4 → ℝ × Vec 3) :=
+    Set.pi Set.univ (fun _ => S)
+
+  obtain ⟨hT, hTfull⟩ :=
+    finite_iid_full_rectangle
+      (I := Fin n) (FourLaw P) S hS hSfull
+
+  have hT0 : L Tᶜ = 0 := by
+    have ht : MeasurableSet T := hT
+    have hmass : L T = 1 := hTfull
+    rw [measure_compl ht (measure_ne_top L T),
+        hmass, measure_univ, tsub_self]
+
+  have hae : ∀ᵐ x ∂L, x ∈ T := by
+    rw [ae_iff]
+    exact hT0
+
+  have hrelAE :
+      ∀ᵐ x ∂L,
+        ∀ b : Fin n, ∀ i j : ℕ,
+          R (F (x b (slot i)))
+            (F (x b (slot j))) ↔
+          chartBefore U (metricTimelike G)
+            (x b (slot i)) (x b (slot j)) := by
+
+    filter_upwards [hae] with x hx
+
+    intro b i j
+
+    have hb : x b ∈ S :=
+      hx b (Set.mem_univ b)
+
+    have hi : x b (slot i) ∈ B :=
+      hb (slot i) (Set.mem_univ _)
+
+    have hj : x b (slot j) ∈ B :=
+      hb (slot j) (Set.mem_univ _)
+
+    exact hrel
+      (x b (slot i)) hi
+      (x b (slot j)) hj
+
+  exact intrinsic_failure_transport
+    D n hD U G ν F R
+    hP hF hscore hrelAE
+
+end
+
+end Chronos.DimensionIntrinsicDiamond
+
+#print axioms Chronos.DimensionIntrinsicDiamond.finite_iid_full_rectangle
+#print axioms Chronos.DimensionIntrinsicDiamond.intrinsic_failure_on_diamond
+
+DISTINCT_GEOMETRY_SOURCES := 9

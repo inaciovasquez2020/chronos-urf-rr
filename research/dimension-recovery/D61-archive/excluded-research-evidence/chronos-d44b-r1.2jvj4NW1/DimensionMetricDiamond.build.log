@@ -1,0 +1,8 @@
+/Volumes/ResearchSSD/Research/chronos-d44b-r1.2jvj4NW1/DimensionMetricDiamond.lean:45:5: warning: unused variable `hA`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Chronos.DimensionMetricDiamond.velocity_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricDiamond.velocity_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricDiamond.matrix_velocity_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricDiamond.metric_endpoint_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricDiamond.metric_diamond_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]

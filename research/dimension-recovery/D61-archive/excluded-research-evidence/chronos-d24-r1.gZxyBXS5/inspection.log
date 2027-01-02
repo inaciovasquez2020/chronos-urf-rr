@@ -1,0 +1,814 @@
+=== AUTHENTICATE D21 ===
+audit.py: OK
+audit.log: OK
+VERIFICATION.json: OK
+EXACT_CASES.json: OK
+=== REPOSITORY IDENTITY ===
+HEAD := 5acc6d15a326a8e350f63ed1063518a016d32263
+HEAD_IDENTITY := PASS
+=== EXTRACT EXACT TRACKED SOURCES ===
+SOURCE := lean/DimensionIntegrated.lean
+82df048a44d0f0114d109b382e94b1c42a32639e50a6c6a5773adeb2ffd0c972  /Volumes/ResearchSSD/Research/chronos-d24-r1.gZxyBXS5/DimensionIntegrated.lean
+SOURCE := lean/DimensionScoreBounds.lean
+f91423c735d8d655e2b50057151c4b0c2798aaab218cf01bfa88cb0fafa83576  /Volumes/ResearchSSD/Research/chronos-d24-r1.gZxyBXS5/DimensionScoreBounds.lean
+SOURCE := lean/DimensionRareEvent.lean
+7a13cb7017aecd0c5b3386265d008cf59dd20493932facdeadaa3165f10c15c2  /Volumes/ResearchSSD/Research/chronos-d24-r1.gZxyBXS5/DimensionRareEvent.lean
+SOURCE := lean/DimensionPhysicalReversal.lean
+d8c6ead6be69342badda25e58a412cc14eae9b85a01a6af889e794d7c5deb120  /Volumes/ResearchSSD/Research/chronos-d24-r1.gZxyBXS5/DimensionPhysicalReversal.lean
+SOURCE := lean/DimensionPhysicalTail.lean
+2959bd754f66f70ac4d7e5d8bce97a1e2fdf3044e03825776200571a715b2ace  /Volumes/ResearchSSD/Research/chronos-d24-r1.gZxyBXS5/DimensionPhysicalTail.lean
+SOURCE := lean/DimensionIdentification.lean
+e71146c7d1604d75141560fef380cc9bcc954bbdb009ab47f1d973ac7030a7ea  /Volumes/ResearchSSD/Research/chronos-d24-r1.gZxyBXS5/DimensionIdentification.lean
+SOURCE := lean/FourEventEncoding.lean
+fd52e949180f0357e69c52ff145c28381e1e3c142d092c1df804aab596927d75  /Volumes/ResearchSSD/Research/chronos-d24-r1.gZxyBXS5/FourEventEncoding.lean
+=== EXACT FINITE MODEL ===
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Data.Fintype.Fin
+import Mathlib.Data.Rat.Defs
+import Mathlib.Tactic.IntervalCases
+import Lean.Elab.Tactic.Omega
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
+
+namespace Chronos.DimensionFinite
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 5000000
+
+abbrev Rel := Nat → Nat → Bool
+
+structure Perm4 where
+  a : Nat
+  b : Nat
+  c : Nat
+  d : Nat
+  deriving DecidableEq
+
+def vertices : List Nat := [0, 1, 2, 3]
+
+def pairs : List (Nat × Nat) :=
+  [(0,1), (0,2), (0,3), (1,2), (1,3), (2,3)]
+
+def orders : List Perm4 :=
+  [⟨0,1,2,3⟩, ⟨0,1,3,2⟩,
+   ⟨0,2,1,3⟩, ⟨0,2,3,1⟩,
+   ⟨0,3,1,2⟩, ⟨0,3,2,1⟩,
+   ⟨1,0,2,3⟩, ⟨1,0,3,2⟩,
+   ⟨1,2,0,3⟩, ⟨1,2,3,0⟩,
+   ⟨1,3,0,2⟩, ⟨1,3,2,0⟩,
+   ⟨2,0,1,3⟩, ⟨2,0,3,1⟩,
+   ⟨2,1,0,3⟩, ⟨2,1,3,0⟩,
+   ⟨2,3,0,1⟩, ⟨2,3,1,0⟩,
+   ⟨3,0,1,2⟩, ⟨3,0,2,1⟩,
+   ⟨3,1,0,2⟩, ⟨3,1,2,0⟩,
+   ⟨3,2,0,1⟩, ⟨3,2,1,0⟩]
+
+def generatedOrders : List Perm4 :=
+  (vertices.flatMap fun a =>
+    vertices.flatMap fun b =>
+      vertices.flatMap fun c =>
+        vertices.map fun d => Perm4.mk a b c d).filter
+    (fun p => decide
+      (p.a ≠ p.b ∧ p.a ≠ p.c ∧ p.a ≠ p.d ∧
+       p.b ≠ p.c ∧ p.b ≠ p.d ∧ p.c ≠ p.d))
+
+theorem permutations_complete :
+    orders = generatedOrders := by decide
+
+def compatible (r : Rel) (p : Perm4) : Bool :=
+  !(r p.b p.a || r p.c p.a || r p.d p.a ||
+    r p.c p.b || r p.d p.b || r p.d p.c)
+
+def extensionCount (r : Rel) : Nat :=
+  (orders.filter (compatible r)).length
+
+def prefixCount (r : Rel) : Nat :=
+  (orders.filter fun p =>
+    compatible r p && r p.a p.b).length
+
+def suffixCount (r : Rel) : Nat :=
+  (orders.filter fun p =>
+    compatible r p && r p.c p.d).length
+
+def rankAt (p : Perm4) (i : Nat) : Nat :=
+  match i with
+  | 0 => p.a
+  | 1 => p.b
+  | 2 => p.c
+  | _ => p.d
+
+def rankRelation (p : Perm4) : Rel :=
+  fun i j => decide (i < j ∧ rankAt p i < rankAt p j)
+
+def prefixProbability (r : Rel) : ℚ :=
+  (prefixCount r : ℚ) / (extensionCount r : ℚ)
+
+theorem dimension_two_exact :
+    ((orders.map fun p =>
+      prefixProbability (rankRelation p)).foldl
+      (fun x y => x + y) 0) / 24 = (33 : ℚ) / 80 := by
+  have htable :
+      orders.map (fun p =>
+        (prefixCount (rankRelation p),
+         extensionCount (rankRelation p))) =
+      [(1,1), (2,2), (2,2), (3,3), (3,3), (6,6),
+       (0,2), (0,4), (1,3), (2,4), (1,5), (4,8),
+       (1,3), (1,5), (0,6), (0,8), (2,6), (2,12),
+       (2,4), (4,8), (0,8), (2,12), (2,12), (0,24)] := by
+    decide
+  have hmap :
+      orders.map (fun p => prefixProbability (rankRelation p)) =
+        (orders.map (fun p =>
+          (prefixCount (rankRelation p),
+           extensionCount (rankRelation p)))).map
+          (fun q => (q.1 : ℚ) / (q.2 : ℚ)) := by
+    simp only [List.map_map, Function.comp_def, prefixProbability]
+  rw [hmap, htable]
+  norm_num [List.map, List.foldl]
+
+def pairIndex (i j : Nat) : Nat :=
+  if i = 0 then j - 1
+  else if i = 1 then j + 1
+  else 5
+
+def digit (k i j : Nat) : Nat :=
+  k / (3 ^ pairIndex i j) % 3
+
+def decode (k : Nat) : Rel :=
+  fun i j =>
+    if i < j then digit k i j == 1
+    else if j < i then digit k j i == 2
+    else false
+
+def valid (r : Rel) : Bool :=
+  vertices.all fun a =>
+    vertices.all fun b =>
+      vertices.all fun c =>
+        !(r a b && r b c) || r a c
+
+def comparable (r : Rel) (i j : Nat) : Bool :=
+  r i j || r j i
+
+def relationCount (r : Rel) : Nat :=
+  (pairs.filter fun p =>
+    comparable r p.1 p.2).length
+
+def unit (b : Bool) : Nat :=
+  if b then 1 else 0
+
+def disjointCount (r : Rel) : Nat :=
+  unit (comparable r 0 1 && comparable r 2 3) +
+  unit (comparable r 0 2 && comparable r 1 3) +
+  unit (comparable r 0 3 && comparable r 1 2)
+
+def sumNat (xs : List Nat) : Nat :=
+  xs.foldl (fun a b => a + b) 0
+
+def forkCount (r : Rel) : Nat :=
+  sumNat (vertices.map fun x =>
+    sumNat (pairs.map fun p =>
+      unit (r x p.1 && r x p.2) +
+      unit (r p.1 x && r p.2 x)))
+
+abbrev Bounds (r : Rel) : Prop :=
+  0 < extensionCount r ∧
+  extensionCount r * (2 * relationCount r) ≤
+    6 * (prefixCount r + suffixCount r) +
+    extensionCount r * (4 * disjointCount r + forkCount r) ∧
+  6 * (prefixCount r + suffixCount r) ≤
+    extensionCount r * (2 * relationCount r + disjointCount r)
+
+def check (k : Nat) : Bool :=
+  !(valid (decode k)) || decide (Bounds (decode k))
+
+def checkBlock (b : Nat) : Bool :=
+  (List.range 27).all fun j =>
+    check (27 * b + j)
+
+theorem checked_block (b : Nat) (hb : b < 27) :
+    checkBlock b = true := by
+  interval_cases b <;> decide
+
+theorem universal_encoded_bounds
+    (k : Nat) (hk : k < 729)
+    (hv : valid (decode k) = true) :
+    Bounds (decode k) := by
+  have hb : k / 27 < 27 := by omega
+  have hall :
+      (List.range 27).all
+        (fun j => check (27 * (k / 27) + j)) = true :=
+    checked_block (k / 27) hb
+  have hmem : k % 27 ∈ List.range 27 :=
+=== EXACT FRONT STATISTIC ===
+    d = e := by
+  by_contra hne
+  have hc : d < e ∨ e < d := by omega
+  rcases hc with h | h
+  · have hlt := strictly_decreasing_on_positive M hd h
+    linarith
+  · have hlt := strictly_decreasing_on_positive M he h
+    linarith
+
+#print axioms ordering_fraction_tail
+#print axioms three_dimensional_bounds
+#print axioms four_dimensional_upper
+#print axioms tail_separation
+#print axioms dimension_strict
+#print axioms strictly_decreasing_on_positive
+#print axioms positive_dimension_identification
+
+end Chronos.DimensionComparison
+
+namespace Chronos.DimensionBridge
+
+noncomputable section
+
+open Chronos.DimensionFinite
+open scoped BigOperators
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 5000000
+
+abbrev Code := Fin 729
+
+def front (k : Code) : ℝ :=
+  (prefixCount (decode k.val) : ℝ) /
+    (extensionCount (decode k.val) : ℝ)
+
+def back (k : Code) : ℝ :=
+  (suffixCount (decode k.val) : ℝ) /
+    (extensionCount (decode k.val) : ℝ)
+
+def symScore (k : Code) : ℝ :=
+  (front k + back k) / 2
+
+def relCount (k : Code) : ℝ :=
+  relationCount (decode k.val)
+
+def disjoint (k : Code) : ℝ :=
+  disjointCount (decode k.val)
+
+def forks (k : Code) : ℝ :=
+  forkCount (decode k.val)
+
+def localLower (k : Code) : ℝ :=
+  relCount k / 6 - disjoint k / 3 - forks k / 12
+
+def localUpper (k : Code) : ℝ :=
+  relCount k / 6 + disjoint k / 12
+
+def rankMean : ℝ :=
+  ((orders.map fun p =>
+    (prefixCount (rankRelation p) : ℝ) /
+      (extensionCount (rankRelation p) : ℝ)).foldl
+      (fun x y => x + y) 0) / 24
+
+theorem rank_mean_exact :
+    rankMean = (33 : ℝ) / 80 := by
+  unfold rankMean
+  have ht :
+      orders.map (fun p =>
+        (prefixCount (rankRelation p),
+         extensionCount (rankRelation p))) =
+      [(1,1), (2,2), (2,2), (3,3), (3,3), (6,6),
+       (0,2), (0,4), (1,3), (2,4), (1,5), (4,8),
+       (1,3), (1,5), (0,6), (0,8), (2,6), (2,12),
+       (2,4), (4,8), (0,8), (2,12), (2,12), (0,24)] := by
+    decide
+  have hm :
+      orders.map (fun p =>
+        (prefixCount (rankRelation p) : ℝ) /
+          (extensionCount (rankRelation p) : ℝ)) =
+      (orders.map (fun p =>
+        (prefixCount (rankRelation p),
+         extensionCount (rankRelation p)))).map
+         (fun q => (q.1 : ℝ) / (q.2 : ℝ)) := by
+    simp only [List.map_map, Function.comp_def]
+  rw [hm, ht]
+  norm_num [List.map, List.foldl]
+
+theorem pointwise_envelope
+    (k : Code) (hv : valid (decode k.val) = true) :
+    localLower k ≤ symScore k ∧
+    symScore k ≤ localUpper k := by
+=== SCORE BOUNDS ===
+import DimensionAbsoluteRecovery
+
+namespace Chronos.DimensionScoreBounds
+
+open Chronos.DimensionFinite
+open Chronos.DimensionBridge
+
+noncomputable section
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 8000000 in
+theorem finite_count_bounds :
+    ∀ k : Code,
+      prefixCount (decode k.val) ≤
+        extensionCount (decode k.val) ∧
+      extensionCount (decode k.val) ≤ 24 := by
+  decide
+
+theorem front_nonnegative (k : Code) :
+    0 ≤ front k := by
+  unfold front
+  positivity
+
+theorem front_upper (k : Code) :
+    front k ≤ 1 := by
+  have hc := (finite_count_bounds k).1
+  unfold front
+  by_cases hz : extensionCount (decode k.val) = 0
+  · simp [hz]
+  · have hb :
+        (0 : ℝ) <
+          (extensionCount (decode k.val) : ℝ) := by
+      exact_mod_cast (Nat.pos_of_ne_zero hz)
+    apply (div_le_iff₀ hb).2
+    rw [one_mul]
+    exact_mod_cast hc
+
+theorem front_positive_floor
+    (k : Code) (h : 0 < front k) :
+    (1 / 24 : ℝ) ≤ front k := by
+  have hc := (finite_count_bounds k).2
+  have ha : prefixCount (decode k.val) ≠ 0 := by
+    intro hz
+    simp [front, hz] at h
+  have hb : extensionCount (decode k.val) ≠ 0 := by
+    intro hz
+    simp [front, hz] at h
+  have haR :
+      (1 : ℝ) ≤
+        (prefixCount (decode k.val) : ℝ) := by
+    exact_mod_cast (Nat.pos_of_ne_zero ha)
+  have hbR :
+      (0 : ℝ) <
+        (extensionCount (decode k.val) : ℝ) := by
+    exact_mod_cast (Nat.pos_of_ne_zero hb)
+  have hcR :
+      (extensionCount (decode k.val) : ℝ) ≤ 24 := by
+    exact_mod_cast hc
+  unfold front
+  apply (le_div_iff₀ hbR).2
+  linarith
+
+theorem front_range (k : Code) :
+    0 ≤ front k ∧ front k ≤ 1 :=
+  ⟨front_nonnegative k, front_upper k⟩
+
+theorem front_zero_or_floor (k : Code) :
+    front k = 0 ∨ (1 / 24 : ℝ) ≤ front k := by
+  by_cases h : front k = 0
+  · exact Or.inl h
+  · exact Or.inr
+      (front_positive_floor k
+        (lt_of_le_of_ne (front_nonnegative k) (Ne.symm h)))
+
+theorem expectation_front_nonnegative (L : Law) :
+    0 ≤ expectation L front := by
+  unfold expectation
+  exact Finset.sum_nonneg fun k _ =>
+    mul_nonneg (L.nonnegative k) (front_nonnegative k)
+
+theorem expectation_front_upper (L : Law) :
+    expectation L front ≤ 1 := by
+  unfold expectation
+  calc
+    (∑ k, L.weight k * front k) ≤
+        ∑ k, L.weight k := by
+      apply Finset.sum_le_sum
+      intro k _
+      calc
+        L.weight k * front k ≤ L.weight k * 1 :=
+          mul_le_mul_of_nonneg_left
+            (front_upper k) (L.nonnegative k)
+        _ = L.weight k := mul_one _
+    _ = 1 := L.normalized
+
+theorem physical_score_range (d : ℕ) :
+    0 ≤ Chronos.DimensionPhysicalTail.p d ∧
+      Chronos.DimensionPhysicalTail.p d ≤ 1 := by
+  exact ⟨
+    expectation_front_nonnegative
+      (Chronos.DimensionPhysicalTail.law d),
+    expectation_front_upper
+      (Chronos.DimensionPhysicalTail.law d)⟩
+
+end
+
+end Chronos.DimensionScoreBounds
+=== RARE EVENT BOUNDS ===
+import DimensionScoreBounds
+
+namespace Chronos.DimensionRareEvent
+
+open Chronos.DimensionBridge
+open Chronos.DimensionScoreBounds
+
+noncomputable section
+
+def positiveIndicator (k : Code) : ℝ :=
+  if 0 < front k then 1 else 0
+
+def positiveMass (L : Law) : ℝ :=
+  expectation L positiveIndicator
+
+theorem front_le_indicator (k : Code) :
+    front k ≤ positiveIndicator k := by
+  classical
+  unfold positiveIndicator
+  split_ifs with h
+  · exact front_upper k
+  · exact le_of_not_gt h
+
+theorem indicator_le_scaled_front (k : Code) :
+    positiveIndicator k ≤ 24 * front k := by
+  classical
+  unfold positiveIndicator
+  split_ifs with h
+  · have hf := front_positive_floor k h
+    linarith
+  · have hf := front_nonnegative k
+    linarith
+
+theorem expectation_le_positiveMass (L : Law) :
+    expectation L front ≤ positiveMass L := by
+  unfold positiveMass expectation
+  apply Finset.sum_le_sum
+  intro k _
+  exact mul_le_mul_of_nonneg_left
+    (front_le_indicator k) (L.nonnegative k)
+
+theorem positiveMass_le_scaled_expectation (L : Law) :
+    positiveMass L ≤ 24 * expectation L front := by
+  unfold positiveMass expectation
+  calc
+    (∑ k, L.weight k * positiveIndicator k) ≤
+        ∑ k, L.weight k * (24 * front k) := by
+      apply Finset.sum_le_sum
+      intro k _
+      exact mul_le_mul_of_nonneg_left
+        (indicator_le_scaled_front k)
+        (L.nonnegative k)
+    _ = 24 * ∑ k, L.weight k * front k := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro k _
+      ring
+
+theorem positiveMass_bounds (L : Law) :
+    expectation L front ≤ positiveMass L ∧
+      positiveMass L ≤ 24 * expectation L front :=
+  ⟨expectation_le_positiveMass L,
+    positiveMass_le_scaled_expectation L⟩
+
+def physicalPositiveMass (d : ℕ) : ℝ :=
+  positiveMass (Chronos.DimensionPhysicalTail.law d)
+
+theorem physical_positiveMass_bounds (d : ℕ) :
+    Chronos.DimensionPhysicalTail.p d ≤
+        physicalPositiveMass d ∧
+      physicalPositiveMass d ≤
+        24 * Chronos.DimensionPhysicalTail.p d := by
+  exact positiveMass_bounds
+    (Chronos.DimensionPhysicalTail.law d)
+
+theorem physical_positiveMass_exponential (n : ℕ) :
+    physicalPositiveMass (n + 1) ≤
+      24 * (4 / 5 : ℝ) ^ n := by
+  calc
+    physicalPositiveMass (n + 1) ≤
+        24 * Chronos.DimensionPhysicalTail.p (n + 1) :=
+      (physical_positiveMass_bounds (n + 1)).2
+    _ ≤ 24 * (4 / 5 : ℝ) ^ n :=
+      mul_le_mul_of_nonneg_left
+        (Chronos.DimensionAbsoluteRecovery.physical_exponential_upper n)
+        (by norm_num)
+
+end
+
+end Chronos.DimensionRareEvent
+=== FOUR EVENT ENCODING ===
+import DimensionIntegrated
+import Mathlib.Tactic
+
+namespace Chronos.DimensionEncoding
+
+open Chronos.DimensionFinite
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 8000000
+
+def directedDigit (r : Rel) (i j : ℕ) : Fin 3 :=
+  if r i j then 1 else
+    if r j i then 2 else 0
+
+def pack (a b c d e f : Fin 3) : ℕ :=
+  a.val + 3*b.val + 9*c.val +
+    27*d.val + 81*e.val + 243*f.val
+
+theorem pack_spec :
+    ∀ a b c d e f : Fin 3,
+      pack a b c d e f < 729 ∧
+      digit (pack a b c d e f) 0 1 = a.val ∧
+      digit (pack a b c d e f) 0 2 = b.val ∧
+      digit (pack a b c d e f) 0 3 = c.val ∧
+      digit (pack a b c d e f) 1 2 = d.val ∧
+      digit (pack a b c d e f) 1 3 = e.val ∧
+      digit (pack a b c d e f) 2 3 = f.val := by
+  decide
+
+def encode (r : Rel) : Fin 729 :=
+  ⟨pack
+      (directedDigit r 0 1)
+      (directedDigit r 0 2)
+      (directedDigit r 0 3)
+      (directedDigit r 1 2)
+      (directedDigit r 1 3)
+      (directedDigit r 2 3),
+    (pack_spec
+      (directedDigit r 0 1)
+      (directedDigit r 0 2)
+      (directedDigit r 0 3)
+      (directedDigit r 1 2)
+      (directedDigit r 1 3)
+      (directedDigit r 2 3)).1⟩
+
+theorem directedDigit_forward
+    (r : Rel) (i j : ℕ) :
+    ((directedDigit r i j).val == 1) = r i j := by
+  cases h₁ : r i j <;>
+    cases h₂ : r j i <;>
+    simp [directedDigit, h₁, h₂]
+
+theorem directedDigit_reverse
+    (r : Rel) (i j : ℕ)
+    (h : r i j = true → r j i = false) :
+    ((directedDigit r i j).val == 2) = r j i := by
+  cases h₁ : r i j <;>
+    cases h₂ : r j i <;>
+    simp_all [directedDigit]
+
+theorem encoded_digit
+    (r : Rel) (i j : ℕ)
+    (hij : i < j) (hj : j < 4) :
+    digit (encode r).val i j =
+      (directedDigit r i j).val := by
+  have hi : i < 4 := by omega
+  have h := (pack_spec
+    (directedDigit r 0 1)
+    (directedDigit r 0 2)
+    (directedDigit r 0 3)
+    (directedDigit r 1 2)
+    (directedDigit r 1 3)
+    (directedDigit r 2 3)).2
+  interval_cases i <;> interval_cases j <;>
+    first
+    | exact h.1
+    | exact h.2.1
+    | exact h.2.2.1
+    | exact h.2.2.2.1
+    | exact h.2.2.2.2.1
+    | exact h.2.2.2.2.2
+    | omega
+
+theorem decode_encode
+    (r : Rel)
+    (hdiag : ∀ i, i < 4 → r i i = false)
+    (hasym : ∀ i j, i < 4 → j < 4 →
+      r i j = true → r j i = false)
+    (i j : ℕ) (hi : i < 4) (hj : j < 4) :
+    decode (encode r).val i j = r i j := by
+  rcases lt_trichotomy i j with h | h | h
+  · rw [decode, if_pos h,
+        encoded_digit r i j h hj,
+        directedDigit_forward]
+  · subst j
+    simp [decode, hdiag i hi]
+  · rw [decode,
+        if_neg (not_lt_of_ge h.le),
+        if_pos h,
+        encoded_digit r j i h hi]
+    exact directedDigit_reverse r j i
+      (hasym j i hj hi)
+
+theorem encode_valid
+    (r : Rel)
+    (hdiag : ∀ i, i < 4 → r i i = false)
+    (hasym : ∀ i j, i < 4 → j < 4 →
+      r i j = true → r j i = false)
+    (htrans : ∀ i j k,
+      i < 4 → j < 4 → k < 4 →
+      r i j = true → r j k = true →
+      r i k = true) :
+    valid (decode (encode r).val) = true := by
+  have hvertex (i : ℕ)
+      (hi : i ∈ vertices) : i < 4 := by
+    simp [vertices] at hi
+    omega
+  unfold valid
+  apply List.all_eq_true.mpr
+  intro i hi
+  apply List.all_eq_true.mpr
+  intro j hj
+  apply List.all_eq_true.mpr
+  intro k hk
+  have hi' := hvertex i hi
+  have hj' := hvertex j hj
+  have hk' := hvertex k hk
+  rw [decode_encode r hdiag hasym i j hi' hj',
+      decode_encode r hdiag hasym j k hj' hk',
+      decode_encode r hdiag hasym i k hi' hk']
+  cases hij : r i j <;>
+    cases hjk : r j k <;>
+    simp [hij, hjk]
+  exact htrans i j k hi' hj' hk' hij hjk
+
+#print axioms pack_spec
+#print axioms directedDigit_forward
+#print axioms directedDigit_reverse
+#print axioms encoded_digit
+#print axioms decode_encode
+#print axioms encode_valid
+
+end Chronos.DimensionEncoding
+=== PHYSICAL REVERSAL ===
+import PhysicalExpectation
+import Mathlib.Tactic
+
+open MeasureTheory
+open scoped BigOperators
+
+namespace Chronos.DimensionPhysicalReversal
+
+open Chronos.DimensionFinite
+open Chronos.DimensionBridge
+open Chronos.DimensionEncoding
+open Chronos.PhysicalFourEvent
+open Chronos.PhysicalExpectation
+open Chronos.GeneralDirectedMotifs
+open Chronos.GeneralTimeReversal
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 8000000
+
+def dualCode (k : ℕ) : Code :=
+  encode (fun i j => decode k j i)
+
+def dualCheck (k : ℕ) : Bool :=
+  decide (
+    extensionCount (decode (dualCode k).val) =
+      extensionCount (decode k) ∧
+    prefixCount (decode (dualCode k).val) =
+      suffixCount (decode k))
+
+def dualCheckBlock (b : ℕ) : Bool :=
+  (List.range 27).all fun j =>
+    dualCheck (27 * b + j)
+
+theorem dual_checked_block
+    (b : ℕ) (hb : b < 27) :
+    dualCheckBlock b = true := by
+  interval_cases b <;> decide
+
+theorem dual_counts (k : Code) :
+    extensionCount (decode (dualCode k.val).val) =
+      extensionCount (decode k.val) ∧
+    prefixCount (decode (dualCode k.val).val) =
+      suffixCount (decode k.val) := by
+  have hb : k.val / 27 < 27 := by omega
+  have hall := dual_checked_block (k.val / 27) hb
+  have hm : k.val % 27 ∈ List.range 27 :=
+    List.mem_range.mpr (Nat.mod_lt _ (by decide))
+  have hc :=
+    (List.all_eq_true.mp hall) (k.val % 27) hm
+  have he :
+      27 * (k.val / 27) + k.val % 27 = k.val := by
+    omega
+  rw [he] at hc
+  exact of_decide_eq_true hc
+
+theorem front_dual (k : Code) :
+    front (dualCode k.val) = back k := by
+  unfold front back
+  rw [(dual_counts k).1, (dual_counts k).2]
+
+noncomputable section
+
+variable {E : Type*}
+variable [NormedAddCommGroup E]
+variable [InnerProductSpace ℝ E]
+variable [FiniteDimensional ℝ E]
+variable [ProperSpace E]
+variable [MeasurableSpace E]
+variable [BorelSpace E]
+
+def reverseSample (x : Sample E) : Sample E :=
+  fun i => reverseEvent (x i)
+
+theorem reverse_sample_preserving
+    (μ : Measure E) [μ.IsAddHaarMeasure] :
+    MeasurePreserving
+      (reverseSample (E := E))
+      (sampleLaw μ) (sampleLaw μ) := by
+  letI : IsProbabilityMeasure (eventLaw μ) :=
+    eventLaw_probability μ
+  exact measurePreserving_pi
+    (fun _ : Fin 4 => eventLaw μ)
+    (fun _ : Fin 4 => eventLaw μ)
+    (fun _ => reverse_preserving μ)
+
+theorem physical_rel_reverse
+    (x : Sample E) (i j : ℕ) :
+    physicalRel (reverseSample x) i j =
+      physicalRel x j i := by
+  classical
+  simp [physicalRel, reverseSample, reverse_precedes]
+
+theorem physical_code_reverse (x : Sample E) :
+    physicalCode (reverseSample x) =
+      dualCode (physicalCode x).val := by
+  have he (i j : ℕ) (hi : i < 4) (hj : j < 4) :
+      physicalRel (reverseSample x) i j =
+        decode (physicalCode x).val j i := by
+    rw [physical_rel_reverse,
+      physicalCode_decode x j i hj hi]
+
+  apply Fin.ext
+  change
+    (encode (physicalRel (reverseSample x))).val =
+      (encode (fun i j =>
+        decode (physicalCode x).val j i)).val
+
+  simp only [encode, directedDigit]
+
+  rw [he 0 1 (by decide) (by decide),
+      he 1 0 (by decide) (by decide),
+      he 0 2 (by decide) (by decide),
+      he 2 0 (by decide) (by decide),
+      he 0 3 (by decide) (by decide),
+      he 3 0 (by decide) (by decide),
+      he 1 2 (by decide) (by decide),
+      he 2 1 (by decide) (by decide),
+      he 1 3 (by decide) (by decide),
+      he 3 1 (by decide) (by decide),
+      he 2 3 (by decide) (by decide),
+      he 3 2 (by decide) (by decide)]
+
+theorem physical_finite_time_symmetric
+    (μ : Measure E) [μ.IsAddHaarMeasure] :
+    expectation (physicalFiniteLaw μ) front =
+      expectation (physicalFiniteLaw μ) back := by
+
+  change
+    (∑ k : Code, (physicalFiniteLaw μ).weight k *
+      front k) =
+    (∑ k : Code, (physicalFiniteLaw μ).weight k *
+      back k)
+
+  rw [← physical_expectation μ front,
+      ← physical_expectation μ back]
+
+  have hp := reverse_sample_preserving μ
+
+  have hf : Measurable
+      (fun x : Sample E => front (physicalCode x)) :=
+    (measurable_of_countable front).comp
+      physicalCode_measurable
+
+  have hm :=
+    integral_map_of_stronglyMeasurable
+      (μ := sampleLaw μ)
+      hp.measurable hf.stronglyMeasurable
+
+  rw [hp.map_eq] at hm
+
+  calc
+    _ = ∫ x : Sample E,
+        front (physicalCode (reverseSample x))
+          ∂sampleLaw μ := hm
+    _ = _ := by
+      apply integral_congr_ae
+      filter_upwards [] with x
+      rw [physical_code_reverse, front_dual]
+
+end
+end Chronos.DimensionPhysicalReversal
+
+#print axioms Chronos.DimensionPhysicalReversal.dual_checked_block
+#print axioms Chronos.DimensionPhysicalReversal.dual_counts
+#print axioms Chronos.DimensionPhysicalReversal.front_dual
+#print axioms Chronos.DimensionPhysicalReversal.reverse_sample_preserving
+#print axioms Chronos.DimensionPhysicalReversal.physical_rel_reverse
+#print axioms Chronos.DimensionPhysicalReversal.physical_code_reverse
+#print axioms Chronos.DimensionPhysicalReversal.physical_finite_time_symmetric
+=== PRESERVATION GUARDS ===
+REPOSITORY_PRESERVED := PASS
+EXACT_SOURCE_EXTRACTION := PASS
+MONOTONICITY_VERIFICATION := NOT_RUN
+REPOSITORY_MUTATION := NONE

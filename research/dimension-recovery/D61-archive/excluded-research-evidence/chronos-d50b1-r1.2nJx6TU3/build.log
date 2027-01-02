@@ -1,0 +1,11 @@
+'Chronos.DimensionGeometricBudget.coneRatio_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionGeometricBudget.coneRatio_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionGeometricBudget.coneRatio_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionGeometricBudget.power_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionGeometricBudget.domain_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionGeometricBudget.causal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionGeometricBudget.density_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionGeometricBudget.geometric_budget_le_316' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionGeometricBudget.recover_under_geometric_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

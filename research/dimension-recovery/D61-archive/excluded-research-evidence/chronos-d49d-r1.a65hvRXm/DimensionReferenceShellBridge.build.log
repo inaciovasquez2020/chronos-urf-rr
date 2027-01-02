@@ -1,0 +1,29 @@
+/Volumes/ResearchSSD/Research/chronos-d49d-r1.a65hvRXm/DimensionReferenceShellBridge.lean:33:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionReferenceShellBridge.unit_reference_diamond`:
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d49d-r1.a65hvRXm/DimensionReferenceShellBridge.lean:63:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionReferenceShellBridge.base_is_haar`:
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Chronos.DimensionReferenceShellBridge.unit_reference_diamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionReferenceShellBridge.base_is_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceShellBridge.reference_event_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceShellBridge.reference_inner_shell_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionReferenceShellBridge.reference_outer_shell_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

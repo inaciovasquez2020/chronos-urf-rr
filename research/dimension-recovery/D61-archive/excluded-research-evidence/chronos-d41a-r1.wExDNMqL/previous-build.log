@@ -1,0 +1,38 @@
+/Volumes/ResearchSSD/Research/chronos-d41.TMU6jLL1/DimensionMeasureDominance.lean:71:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionMeasureDominance.unpack_pack`:
+  [MeasurableSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d41.TMU6jLL1/DimensionMeasureDominance.lean:160:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?c • ?μ) ?s
+in the target expression
+  ENNReal.ofReal (k ^ 4) * (FourLaw η) Set.univ < ∞
+
+case measure_univ_lt_top
+X : Type u_1
+inst✝² : MeasurableSpace X
+ν η : Measure X
+inst✝¹ : IsProbabilityMeasure ν
+inst✝ : IsProbabilityMeasure η
+k : ℝ
+hk : 0 ≤ k
+h : ν ≤ ENNReal.ofReal k • η
+f : (Fin 4 → X) → ℝ
+hf : Measurable f
+h0 : ∀ (x : Fin 4 → X), 0 ≤ f x
+h1 : ∀ (x : Fin 4 → X), f x ≤ 1
+hm : FourLaw ν ≤ ENNReal.ofReal (k ^ 4) • FourLaw η
+m : Measure (Fin 4 → X) := ENNReal.ofReal (k ^ 4) • FourLaw η
+⊢ ENNReal.ofReal (k ^ 4) * (FourLaw η) Set.univ < ∞
+'Chronos.DimensionMeasureDominance.product_mono_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.pair_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.unpack4_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.unpack_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.four_pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.four_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.pair_real_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.four_integral_domination' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

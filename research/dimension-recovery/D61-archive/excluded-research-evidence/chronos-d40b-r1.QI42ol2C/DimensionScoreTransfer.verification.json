@@ -1,0 +1,62 @@
+{
+  "module": "DimensionScoreTransfer",
+  "build": "PASS",
+  "axiom_audits": {
+    "Chronos.DimensionScoreTransfer.prefix_le_extension": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionScoreTransfer.front_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionScoreTransfer.finite_score_integrable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionScoreTransfer.real_union_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionScoreTransfer.liftPair_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionScoreTransfer.badSet_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionScoreTransfer.liftPair_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionScoreTransfer.badSet_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionScoreTransfer.pointwise_score_transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionScoreTransfer.score_stability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionScoreTransfer.physical_score_stability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "theorem_count": 11,
+  "timeout_seconds": 300
+}

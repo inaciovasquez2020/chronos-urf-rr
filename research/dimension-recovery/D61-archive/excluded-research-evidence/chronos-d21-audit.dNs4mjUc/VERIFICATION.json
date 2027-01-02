@@ -1,0 +1,152 @@
+{
+  "stage": "Chronos D21",
+  "status": "COMPUTATION_PASS",
+  "scope": "Exact rational algebra and bounded checks",
+  "dimensions": [
+    2,
+    64
+  ],
+  "cone_speed_cases": 11,
+  "dimension_speed_cases": 693,
+  "states": 8350,
+  "state_limit": 100000,
+  "time_limit_seconds": 60,
+  "elapsed_seconds": 0.646077375,
+  "results": {
+    "COMPARABILITY_GAMMA_IDENTITY": {
+      "status": "COMPUTATION_PASS",
+      "checks": 189
+    },
+    "CONE_ALGEBRA": {
+      "status": "COMPUTATION_PASS",
+      "checks": 55
+    },
+    "MOVING_DOMAIN_ALGEBRA": {
+      "status": "COMPUTATION_PASS",
+      "checks": 2772
+    },
+    "JACOBI_QUADRATIC_CONSTANT": {
+      "status": "COMPUTATION_PASS",
+      "checks": 105
+    },
+    "RELATIVE_SHELL_CERTIFICATE": {
+      "status": "COMPUTATION_PASS",
+      "checks": 4158
+    },
+    "BOUNDARY_AND_MONOTONICITY": {
+      "status": "COMPUTATION_PASS",
+      "checks": 882
+    },
+    "LINEAR_LEADING_COEFFICIENT": {
+      "status": "COMPUTATION_PASS",
+      "checks": 126
+    }
+  },
+  "comparability_table": [
+    {
+      "dimension": 2,
+      "probability_exact": "1/2",
+      "probability_decimal": 0.5,
+      "unclipped_shell_gain_exact": "4"
+    },
+    {
+      "dimension": 3,
+      "probability_exact": "8/35",
+      "probability_decimal": 0.22857142857142856,
+      "unclipped_shell_gain_exact": "35/2"
+    },
+    {
+      "dimension": 4,
+      "probability_exact": "1/10",
+      "probability_decimal": 0.1,
+      "unclipped_shell_gain_exact": "80"
+    },
+    {
+      "dimension": 5,
+      "probability_exact": "128/3003",
+      "probability_decimal": 0.042624042624042624,
+      "unclipped_shell_gain_exact": "3003/8"
+    },
+    {
+      "dimension": 6,
+      "probability_exact": "1/56",
+      "probability_decimal": 0.017857142857142856,
+      "unclipped_shell_gain_exact": "1792"
+    },
+    {
+      "dimension": 7,
+      "probability_exact": "1024/138567",
+      "probability_decimal": 0.007389926894570857,
+      "unclipped_shell_gain_exact": "138567/16"
+    },
+    {
+      "dimension": 8,
+      "probability_exact": "1/330",
+      "probability_decimal": 0.0030303030303030303,
+      "unclipped_shell_gain_exact": "42240"
+    },
+    {
+      "dimension": 9,
+      "probability_exact": "32768/26558675",
+      "probability_decimal": 0.001233796490224004,
+      "unclipped_shell_gain_exact": "26558675/128"
+    },
+    {
+      "dimension": 10,
+      "probability_exact": "1/2002",
+      "probability_decimal": 0.0004995004995004995,
+      "unclipped_shell_gain_exact": "1025024"
+    },
+    {
+      "dimension": 11,
+      "probability_exact": "262144/1302340845",
+      "probability_decimal": 0.00020128678372212153,
+      "unclipped_shell_gain_exact": "1302340845/256"
+    },
+    {
+      "dimension": 12,
+      "probability_exact": "1/12376",
+      "probability_decimal": 8.080155138978668e-05,
+      "unclipped_shell_gain_exact": "25346048"
+    },
+    {
+      "dimension": 13,
+      "probability_exact": "4194304/129733184175",
+      "probability_decimal": 3.233023244339867e-05,
+      "unclipped_shell_gain_exact": "129733184175/1024"
+    },
+    {
+      "dimension": 14,
+      "probability_exact": "1/77520",
+      "probability_decimal": 1.2899896800825593e-05,
+      "unclipped_shell_gain_exact": "635043840"
+    },
+    {
+      "dimension": 15,
+      "probability_exact": "33554432/6534845820015",
+      "probability_decimal": 5.1346937516458466e-06,
+      "unclipped_shell_gain_exact": "6534845820015/2048"
+    },
+    {
+      "dimension": 16,
+      "probability_exact": "1/490314",
+      "probability_decimal": 2.0395093756246e-06,
+      "unclipped_shell_gain_exact": "16066609152"
+    }
+  ],
+  "jacobi_series_upper_exact": "499797484443495421263121/1311467619904598609578125",
+  "jacobi_constant": "2/5",
+  "analytic_geometry_formalization": "NOT_RUN",
+  "lean_verification": "NOT_RUN",
+  "repository_inspection": "NOT_RUN",
+  "repository_mutation": "NONE",
+  "physical_dimension_recovery": "CONDITIONAL",
+  "remaining_obligations": [
+    "Authenticate exact Chronos motif declarations",
+    "Formalize geometric overlap monotonicity",
+    "Formalize causal and sampling transfer",
+    "Establish physical sampling hypotheses",
+    "Establish causal containment",
+    "Motif-specific relative sampling stability"
+  ]
+}

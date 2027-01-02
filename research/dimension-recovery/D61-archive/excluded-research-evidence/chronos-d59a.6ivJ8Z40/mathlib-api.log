@@ -1,0 +1,5 @@
+MATHLIB_SOURCE_ROOTS := 2
+ROOT: /Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib
+ROOT: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib
+GEOMETRY_API_MATCHES := 0
+API_DISCOVERY_ONLY := TRUE

@@ -1,0 +1,14 @@
+/Volumes/ResearchSSD/Research/chronos-d47c-r2.Bg9bIp5a/RepairTwo.lean:77:12: error: failed to elaborate eliminator, expected type is not available
+/Volumes/ResearchSSD/Research/chronos-d47c-r2.Bg9bIp5a/RepairTwo.lean:54:29: error: unsolved goals
+n : ℕ
+hof : Continuous fun v => v.ofLp
+hv : Continuous fun w => w.2.ofLp
+hto : Continuous fun v => toLp 2 v
+⊢ Continuous fun w => velocity w.1 w.2
+'Chronos.DimensionMetricMeasurability.matrix_action_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.velocity_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

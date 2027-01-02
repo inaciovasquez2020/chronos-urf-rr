@@ -1,0 +1,11 @@
+DimensionChronologicalScale.lean:25:28: warning: This simp argument is unused:
+  real_inner_smul_left
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.smul_mulVec, r̵e̵a̵l̵_̵i̵n̵n̵e̵r̵_̵s̵m̵u̵l̵_̵l̵e̵f̵t̵,̵real_inner_smul_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Chronos.DimensionChronologicalScale.quadratic_form_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionChronologicalScale.metric_timelike_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionChronologicalScale.chart_before_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionChronologicalScale.chart_diamond_scale' depends on axioms: [propext, Classical.choice, Quot.sound]

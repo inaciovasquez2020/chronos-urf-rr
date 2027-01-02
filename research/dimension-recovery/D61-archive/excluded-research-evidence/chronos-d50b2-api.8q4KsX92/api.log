@@ -1,0 +1,30 @@
+@[reducible] def Chronos.DimensionPhysicalTail.Spatial : ℕ → Type :=
+fun d => EuclideanSpace ℝ (Fin (d - 1))
+def Chronos.DimensionPhysicalTail.law : ℕ → Chronos.DimensionBridge.Law :=
+fun d => Chronos.PhysicalFourEvent.physicalFiniteLaw MeasureTheory.MeasureSpace.volume
+def Chronos.DimensionPhysicalTail.p : ℕ → ℝ :=
+fun d => Chronos.DimensionBridge.expectation (Chronos.DimensionPhysicalTail.law d) Chronos.DimensionBridge.front
+def Chronos.PhysicalFourEvent.physicalFiniteLaw.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      [FiniteDimensional ℝ E] →
+        [ProperSpace E] →
+          [inst_4 : MeasurableSpace E] →
+            [BorelSpace E] → (μ : MeasureTheory.Measure E) → [μ.IsAddHaarMeasure] → Chronos.DimensionBridge.Law :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E]
+    [BorelSpace E] μ [μ.IsAddHaarMeasure] =>
+  Chronos.FinitePushforward.pushforwardLaw (Chronos.PhysicalFourEvent.sampleLaw μ)
+    Chronos.PhysicalFourEvent.physicalCode ⋯ ⋯
+def Chronos.PhysicalFourEvent.physicalCode.{u_1} : {E : Type u_1} →
+  [NormedAddCommGroup E] → Chronos.PhysicalFourEvent.Sample E → Chronos.DimensionBridge.Code :=
+fun {E} [NormedAddCommGroup E] x => Chronos.DimensionEncoding.encode (Chronos.PhysicalFourEvent.physicalRel x)
+Chronos.PhysicalFourEvent.physicalCode_measurable.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E] :
+  Measurable Chronos.PhysicalFourEvent.physicalCode
+Chronos.PhysicalFourEvent.physicalFiniteLaw_weight.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E)
+  [μ.IsAddHaarMeasure] (k : Chronos.DimensionBridge.Code) :
+  (Chronos.PhysicalFourEvent.physicalFiniteLaw μ).weight k =
+    ((Chronos.PhysicalFourEvent.sampleLaw μ) (Chronos.PhysicalFourEvent.physicalCode ⁻¹' {k})).toReal
+'Chronos.PhysicalFourEvent.physicalCode_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.PhysicalFourEvent.physicalFiniteLaw_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

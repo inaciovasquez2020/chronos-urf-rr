@@ -1,0 +1,15 @@
+{
+  "D49E_R1": "LEAN_VERIFIED",
+  "repair": "REFERENCE_NAMESPACE_ONLY",
+  "new_axiom_audits": 8,
+  "cumulative_axiom_audits": 206,
+  "causal_speed_scaling": "LEAN_VERIFIED",
+  "pair_symmetry": "LEAN_VERIFIED",
+  "shell_symmetry": "LEAN_VERIFIED",
+  "outer_shell_agreement": "LEAN_VERIFIED",
+  "inner_shell_agreement": "LEAN_VERIFIED",
+  "chart_pullback_agreement": "LEAN_VERIFIED",
+  "new_assumptions": false,
+  "four_event_statistic_transfer": "OPEN",
+  "full_physical_dimension_identification": "OPEN"
+}

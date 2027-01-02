@@ -1,0 +1,6 @@
+'Chronos.DimensionMetricDominanceBudget.outer_reference_envelope_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricDominanceBudget.metric_probability_dominance_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

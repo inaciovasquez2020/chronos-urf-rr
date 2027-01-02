@@ -1,0 +1,3 @@
+'Chronos.DimensionMetricProbabilityDominance.normalized_metric_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

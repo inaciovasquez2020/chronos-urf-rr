@@ -1,0 +1,7 @@
+'Chronos.DimensionChronologyInterpolation.chronology_rectangle_union' depends on axioms: [propext, Quot.sound]
+'Chronos.DimensionChronologyInterpolation.chronology_open_of_interpolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionChronologyInterpolation.intrinsic_score_measurable_of_interpolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

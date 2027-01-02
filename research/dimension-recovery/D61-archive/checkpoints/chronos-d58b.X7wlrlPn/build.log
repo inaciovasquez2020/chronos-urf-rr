@@ -1,0 +1,6 @@
+'Chronos.DimensionIntrinsicOpenChronology.open_chronology_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionIntrinsicOpenChronology.intrinsic_score_measurable_of_open_chronology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

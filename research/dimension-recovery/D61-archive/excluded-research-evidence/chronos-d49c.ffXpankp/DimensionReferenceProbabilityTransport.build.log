@@ -1,0 +1,55 @@
+/Volumes/ResearchSSD/Research/chronos-d49c.ffXpankp/DimensionReferenceProbabilityTransport.lean:38:31: error: Invalid field notation: Identifier or numeral expected
+/Volumes/ResearchSSD/Research/chronos-d49c.ffXpankp/DimensionReferenceProbabilityTransport.lean:199:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (map (⇑(dilationLinear c⁻¹)) (referenceProbability μ c)) univ
+in the target expression
+  (fun ν => ν univ) (map (⇑(dilationLinear c⁻¹)) (referenceProbability μ c)) =
+    (fun ν => ν univ) ((t * (s * m univ)) • η)
+
+E : Type u_1
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : MeasurableSpace E
+inst✝¹ : BorelSpace E
+μ : Measure (ℝ × E)
+inst✝ : μ.IsAddHaarMeasure
+c : ℝ
+hc : 0 < c
+m : Measure (ℝ × E) := μ.restrict (speedDiamond 1)
+η : Measure (ℝ × E) := referenceProbability μ 1
+s : ℝ≥0∞ := ENNReal.ofReal (c ^ Module.finrank ℝ E)
+t : ℝ≥0∞ := ((μ.restrict (speedDiamond c)) univ)⁻¹
+hm0 : m univ ≠ 0
+hmT : m univ ≠ ∞
+hr : m univ • η = m
+hη : IsProbabilityMeasure η
+hφ : Measurable ⇑(dilationLinear c⁻¹)
+hP : IsProbabilityMeasure (referenceProbability μ c)
+hmass : (map (⇑(dilationLinear c⁻¹)) (referenceProbability μ c)) univ = 1
+hrepr : map (⇑(dilationLinear c⁻¹)) (referenceProbability μ c) = (t * (s * m univ)) • η
+h :
+  (fun ν => ν univ) (map (⇑(dilationLinear c⁻¹)) (referenceProbability μ c)) =
+    (fun ν => ν univ) ((t * (s * m univ)) • η)
+⊢ t * (s * m univ) = 1
+/Volumes/ResearchSSD/Research/chronos-d49c.ffXpankp/DimensionReferenceProbabilityTransport.lean:189:30: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [smul_smul,̵ ̵m̵u̵l̵_̵a̵s̵s̵o̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Chronos.DimensionReferenceProbabilityTransport.dilation_measurable' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionReferenceProbabilityTransport.raw_reference_transport' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionReferenceProbabilityTransport.reference_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionReferenceProbabilityTransport.normalized_reference_transport' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

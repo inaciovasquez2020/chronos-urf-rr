@@ -1,0 +1,18 @@
+{
+  "D44A": "LEAN_VERIFIED",
+  "D44B_R1": "LEAN_VERIFIED",
+  "repair": "TRANSITIVE_LEAN_PATH_ONLY",
+  "original_source_identity": "PASS",
+  "theorem_statements_changed": false,
+  "proof_changes": false,
+  "new_assumptions": false,
+  "strict_curve_endpoint_bound": "LEAN_VERIFIED",
+  "matrix_metric_endpoint_sandwich": "LEAN_VERIFIED",
+  "local_metric_diamond_sandwich": "LEAN_VERIFIED",
+  "new_axiom_audits": 5,
+  "total_D44_axiom_audits": 13,
+  "cumulative_D37_through_D44": 116,
+  "reference_diamond_dilation_transport": "OPEN",
+  "curved_diamond_measurability": "OPEN",
+  "full_physical_dimension_identification": "OPEN"
+}

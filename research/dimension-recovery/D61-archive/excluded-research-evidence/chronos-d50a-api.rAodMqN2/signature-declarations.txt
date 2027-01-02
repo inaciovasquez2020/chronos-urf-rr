@@ -1,0 +1,2 @@
+lean/Chronos/Frontier/ExactCausalChainInverseCertificate.lean:10:def p : Rat := 25
+lean/DimensionPhysicalTail.lean:27:def p (d : ℕ) : ℝ :=

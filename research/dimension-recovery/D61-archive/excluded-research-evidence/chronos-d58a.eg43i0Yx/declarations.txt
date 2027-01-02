@@ -1,0 +1,1043 @@
+
+MODULE: lean/AngularDensityAssembly.lean
+
+LINE 8
+private theorem sq_meas :
+    Measurable transverseSq := by
+  unfold transverseSq
+  fun_prop
+
+private theorem transverse_restricted_integral
+    (b : ℝ) (hb : b ≤ 1)
+    (f : ℝ → ℝ≥0∞) (hf : Measurable f) :
+    (∫⁻ v in {v : Fin 2 → ℝ |
+      transverseSq v ∈ Ioo 0 b},
+      f (transverseSq v)) =
+        ENNReal.ofReal Real.pi *
+
+LINE 13
+private theorem transverse_restricted_integral
+    (b : ℝ) (hb : b ≤ 1)
+    (f : ℝ → ℝ≥0∞) (hf : Measurable f) :
+    (∫⁻ v in {v : Fin 2 → ℝ |
+      transverseSq v ∈ Ioo 0 b},
+      f (transverseSq v)) =
+        ENNReal.ofReal Real.pi *
+          ∫⁻ u in Ioo 0 b, f u := by
+
+  let D : Set (Fin 2 → ℝ) :=
+    {v | transverseSq v ≤ 1}
+
+
+LINE 81
+private theorem radial_slice
+    (x : ℝ) (hx : |x| < 1)
+    (F : ℝ × ℝ → ℝ≥0∞)
+    (hF : Measurable F) :
+    (∫⁻ v in {v : Fin 2 → ℝ |
+      transverseSq v ∈ Ioo 0 (1-x^2)},
+      F (Real.sqrt (x^2+transverseSq v),
+        x / Real.sqrt (x^2+transverseSq v))) =
+      ENNReal.ofReal Real.pi *
+        ∫⁻ r in Ioo |x| 1,
+          ENNReal.ofReal (2*r) *
+            F (r,x/r) := by
+
+LINE 124
+private noncomputable def radialAngleIntegrand
+    (F : ℝ × ℝ → ℝ≥0∞)
+    (p : ℝ × ℝ) : ℝ≥0∞ :=
+  if |p.1| < p.2 ∧ p.2 < 1 then
+    ENNReal.ofReal (2*p.2) *
+      F (p.2,p.1/p.2)
+  else 0
+
+private theorem radialAngleIntegrand_measurable
+    (F : ℝ × ℝ → ℝ≥0∞)
+    (hF : Measurable F) :
+    Measurable (radialAngleIntegrand F) := by
+
+LINE 132
+private theorem radialAngleIntegrand_measurable
+    (F : ℝ × ℝ → ℝ≥0∞)
+    (hF : Measurable F) :
+    Measurable (radialAngleIntegrand F) := by
+  unfold radialAngleIntegrand
+
+  have hS : MeasurableSet
+      {p : ℝ × ℝ |
+        |p.1| < p.2 ∧ p.2 < 1} := by
+    exact
+      (isOpen_lt
+        (f := fun p : ℝ × ℝ => |p.1|)
+
+LINE 156
+private theorem integrate_x_first
+    (F : ℝ × ℝ → ℝ≥0∞) :
+    (∫⁻ x in Ioo (-1 : ℝ) 1,
+      ∫⁻ r in Ioo |x| 1,
+        ENNReal.ofReal (2*r)*F (r,x/r)) =
+      ∫⁻ x : ℝ, ∫⁻ r : ℝ,
+        radialAngleIntegrand F (x,r) := by
+
+  rw [← lintegral_indicator measurableSet_Ioo]
+
+  apply lintegral_congr
+  intro x
+
+LINE 198
+private theorem integrate_r_first
+    (F : ℝ × ℝ → ℝ≥0∞) :
+    (∫⁻ r : ℝ, ∫⁻ x : ℝ,
+      radialAngleIntegrand F (x,r)) =
+      ∫⁻ r in Ioo (0 : ℝ) 1,
+        ∫⁻ x in Ioo (-r) r,
+          ENNReal.ofReal (2*r)*F (r,x/r) := by
+
+  rw [← lintegral_indicator measurableSet_Ioo]
+
+  apply lintegral_congr
+  intro r
+
+LINE 243
+theorem angular_ball_integral
+    (F : ℝ × ℝ → ℝ≥0∞)
+    (hF : Measurable F) :
+    (∫⁻ x in Ioo (-1 : ℝ) 1,
+      ∫⁻ v in {v : Fin 2 → ℝ |
+        transverseSq v ∈ Ioo 0 (1-x^2)},
+        F (Real.sqrt (x^2+transverseSq v),
+          x / Real.sqrt (x^2+transverseSq v))) =
+      ENNReal.ofReal Real.pi *
+        ∫⁻ r in Ioo (0 : ℝ) 1,
+          ENNReal.ofReal (2*r^2) *
+            ∫⁻ c in Ioo (-1 : ℝ) 1,
+
+MODULE: lean/Chronos/Frontier/CausalRecordEinsteinRosenAnalyticDevelopmentInterface.lean
+
+LINE 110
+def PreservesCenterSymmetry
+    {Time : Type u}
+    {E : EinsteinMeshSIDFHEquationSystem Time}
+    (S : EinsteinMeshSIDFHLocalSolution E) : Prop :=
+  E.centerSymmetric S.initialTime (S.trajectory S.initialTime) →
+  ∀ t, S.IsInSlab t →
+    E.centerSymmetric t (S.trajectory t)
+
+def PreservesAsymptoticFalloff
+    {Time : Type u}
+    {E : EinsteinMeshSIDFHEquationSystem Time}
+    (S : EinsteinMeshSIDFHLocalSolution E) : Prop :=
+
+MODULE: lean/Chronos/Frontier/CausalRecordEinsteinRosenGlobalDevelopmentReduction.lean
+
+LINE 80
+def canonicalDecodedCoreSystem
+    {Time : Type u}
+    {α : Type w}
+    (G : GlobalHyperbolicR3Development Time α) :
+    DecodedCoreSystem Time α G.sliceEvolution where
+  recordPrefix :=
+    G.recordPrefix
+  prefixSucc :=
+    G.recordPrefixSucc
+  decode :=
+    fun _ _ => (Metric.closedBall (0 : R3) 1 : Set R3)
+  decodeAntitone := by
+
+LINE 200
+theorem restrictedNonRealization_from_globalDevelopment
+    {Time : Type u}
+    {α : Type w}
+    (G : GlobalHyperbolicR3Development Time α)
+    (t : Time) :
+    G.RestrictedNonRealizationConclusion t := by
+  unfold RestrictedNonRealizationConclusion
+  exact
+    causalRecordRestrictedEinsteinRosenNonRealization
+      G.sliceEvolution
+      G.canonicalDecodedCoreSystem
+      G.canonicalCenterSystem
+
+LINE 250
+def causalRecordEinsteinRosenGlobalDevelopmentReductionStatus : String :=
+  "REDUCED_TO_CERTIFIED_GLOBAL_DEVELOPMENT_EXISTENCE"
+
+/-- Exact remaining analytic boundary. -/
+def causalRecordEinsteinRosenGlobalDevelopmentMissingLemma : String :=
+  "EINSTEIN_MESH_SIDFH_GLOBAL_DEVELOPMENT_EXISTS_FROM_ADMISSIBLE_INITIAL_DATA"
+
+end Chronos.Frontier
+
+LINE 254
+def causalRecordEinsteinRosenGlobalDevelopmentMissingLemma : String :=
+  "EINSTEIN_MESH_SIDFH_GLOBAL_DEVELOPMENT_EXISTS_FROM_ADMISSIBLE_INITIAL_DATA"
+
+end Chronos.Frontier
+
+MODULE: lean/Chronos/Frontier/CausalRecordEinsteinRosenRestrictedNonRealization.lean
+
+LINE 7
+structure TopologicalCarrier where
+  carrier : Type
+  topology : TopologicalSpace carrier
+
+instance instTopologicalSpace (X : TopologicalCarrier) : TopologicalSpace X.carrier :=
+  X.topology
+
+abbrev R3 := EuclideanSpace ℝ (Fin 3)
+
+abbrev ClosedBall3 :=
+  {x : R3 // x ∈ Metric.closedBall (0 : R3) 1}
+
+
+LINE 14
+abbrev R3 := EuclideanSpace ℝ (Fin 3)
+
+abbrev ClosedBall3 :=
+  {x : R3 // x ∈ Metric.closedBall (0 : R3) 1}
+
+structure SliceEvolution (Time : Type u) where
+  Slice : Time → TopologicalCarrier
+  initialTime : Time
+  evolutionHomeomorph :
+    ∀ s t, (Slice s).carrier ≃ₜ (Slice t).carrier
+  initialR3Homeomorph :
+    (Slice initialTime).carrier ≃ₜ R3
+
+LINE 16
+abbrev ClosedBall3 :=
+  {x : R3 // x ∈ Metric.closedBall (0 : R3) 1}
+
+structure SliceEvolution (Time : Type u) where
+  Slice : Time → TopologicalCarrier
+  initialTime : Time
+  evolutionHomeomorph :
+    ∀ s t, (Slice s).carrier ≃ₜ (Slice t).carrier
+  initialR3Homeomorph :
+    (Slice initialTime).carrier ≃ₜ R3
+
+namespace SliceEvolution
+
+LINE 83
+theorem decodedCoreIsThreeBall
+    {Time : Type u}
+    {α : Type w}
+    {E : SliceEvolution Time}
+    (C : DecodedCoreSystem Time α E)
+    (t : Time)
+    (d : Nat) :
+    Nonempty
+      ({x // x ∈ C.decode t (C.recordPrefix d)} ≃ₜ ClosedBall3) :=
+  C.coreChart t d
+
+end DecodedCoreSystem
+
+LINE 180
+theorem noSecondAsymptoticEnd
+    {Time : Type u}
+    {initialTime : Time}
+    (A : AsymptoticEndSystem Time initialTime)
+    (t : Time) :
+    ¬ A.HasEinsteinRosenTwoEndTopology t := by
+  rintro ⟨e₁, e₂, hne⟩
+  exact hne (A.endRemainsUnique t e₁ e₂)
+
+end AsymptoticEndSystem
+
+theorem causalRecordRestrictedEinsteinRosenNonRealization
+
+LINE 191
+theorem causalRecordRestrictedEinsteinRosenNonRealization
+    {Time : Type u}
+    {α : Type w}
+    (E : SliceEvolution Time)
+    (C : DecodedCoreSystem Time α E)
+    (Z : CenterSystem Time E)
+    (A : AsymptoticEndSystem Time E.initialTime)
+    (t : Time) :
+    Nonempty ((E.Slice t).carrier ≃ₜ R3) ∧
+    (∀ d,
+      C.decode t (C.recordPrefix (d + 1)) ⊆
+        C.decode t (C.recordPrefix d)) ∧
+
+LINE 227
+def causalRecordRestrictedEinsteinRosenBoundary : String :=
+  "CONDITIONAL_RESTRICTED_NON_REALIZATION_ONLY"
+
+end Chronos.Frontier
+
+MODULE: lean/Chronos/Frontier/CausalRecordEinsteinRosenSobolevBacktrackToolkit.lean
+
+LINE 10
+abbrev ReducedScalarField :=
+  R3 → ℝ
+
+/--
+The ten independent components of a symmetric four-dimensional metric
+perturbation, represented on the fixed spatial chart.
+-/
+abbrev ReducedMetricField :=
+  Fin 10 → ReducedScalarField
+
+/--
+Three spatial derivatives of a scalar field.
+
+LINE 17
+abbrev ReducedMetricField :=
+  Fin 10 → ReducedScalarField
+
+/--
+Three spatial derivatives of a scalar field.
+-/
+abbrev ReducedScalarSpatialGradient :=
+  Fin 3 → ReducedScalarField
+
+/--
+Three spatial derivatives of each reduced metric component.
+-/
+
+LINE 23
+abbrev ReducedScalarSpatialGradient :=
+  Fin 3 → ReducedScalarField
+
+/--
+Three spatial derivatives of each reduced metric component.
+-/
+abbrev ReducedMetricSpatialGradient :=
+  Fin 3 → ReducedMetricField
+
+/--
+First-order reduced harmonic-gauge state vector.
+
+
+LINE 29
+abbrev ReducedMetricSpatialGradient :=
+  Fin 3 → ReducedMetricField
+
+/--
+First-order reduced harmonic-gauge state vector.
+
+The entries represent:
+
+* ten metric components `h`;
+* their time and spatial derivatives;
+* the mesh scalar and its first derivatives;
+* the SIDFH scalar and its first derivatives.
+
+LINE 42
+structure ReducedHarmonicStateVector where
+  metric :
+    ReducedMetricField
+  metricTime :
+    ReducedMetricField
+  metricSpace :
+    ReducedMetricSpatialGradient
+  mesh :
+    ReducedScalarField
+  meshTime :
+    ReducedScalarField
+  meshSpace :
+
+LINE 84
+structure ReducedHarmonicResidualBundle where
+  metric :
+    ReducedMetricField
+  mesh :
+    ReducedScalarField
+  sidfh :
+    ReducedScalarField
+  hamiltonian :
+    ReducedScalarField
+  momentum :
+    ReducedScalarSpatialGradient
+
+
+LINE 98
+def zero :
+    ReducedHarmonicResidualBundle where
+  metric :=
+    fun _ _ => 0
+  mesh :=
+    fun _ => 0
+  sidfh :=
+    fun _ => 0
+  hamiltonian :=
+    fun _ => 0
+  momentum :=
+    fun _ _ => 0
+
+LINE 123
+structure ReducedHarmonicOperatorToolkit
+    (Time : Type u) where
+  regularity :
+    ReducedSobolevRegularityChoice
+  metricWave :
+    Time →
+      ReducedHarmonicStateVector →
+      ReducedMetricField
+  meshWave :
+    Time →
+      ReducedHarmonicStateVector →
+      ReducedScalarField
+
+LINE 199
+def principalOperator
+    {Time : Type u}
+    (O : ReducedHarmonicOperatorToolkit Time)
+    (t : Time)
+    (U : ReducedHarmonicStateVector) :
+    ReducedHarmonicResidualBundle where
+  metric :=
+    O.metricWave t U
+  mesh :=
+    O.meshWave t U
+  sidfh :=
+    O.sidfhWave t U
+
+LINE 219
+def lowerOrderSource
+    {Time : Type u}
+    (O : ReducedHarmonicOperatorToolkit Time)
+    (t : Time)
+    (U : ReducedHarmonicStateVector) :
+    ReducedHarmonicResidualBundle where
+  metric :=
+    fun i x =>
+      O.einsteinQuadraticSource t U i x +
+      O.stressEnergySource t U i x
+  mesh :=
+    fun x =>
+
+LINE 245
+def evolutionResidual
+    {Time : Type u}
+    (O : ReducedHarmonicOperatorToolkit Time)
+    (t : Time)
+    (U : ReducedHarmonicStateVector) :
+    ReducedHarmonicResidualBundle where
+  metric :=
+    fun i x =>
+      O.metricWave t U i x -
+      O.einsteinQuadraticSource t U i x -
+      O.stressEnergySource t U i x
+  mesh :=
+
+LINE 271
+def metricEquationResidual
+    {Time : Type u}
+    (O : ReducedHarmonicOperatorToolkit Time)
+    (t : Time)
+    (U : ReducedHarmonicStateVector) :
+    ReducedHarmonicResidualBundle where
+  metric :=
+    (O.evolutionResidual t U).metric
+  mesh :=
+    fun _ => 0
+  sidfh :=
+    fun _ => 0
+
+LINE 288
+def meshEquationResidual
+    {Time : Type u}
+    (O : ReducedHarmonicOperatorToolkit Time)
+    (t : Time)
+    (U : ReducedHarmonicStateVector) :
+    ReducedHarmonicResidualBundle where
+  metric :=
+    fun _ _ => 0
+  mesh :=
+    (O.evolutionResidual t U).mesh
+  sidfh :=
+    fun _ => 0
+
+LINE 305
+def sidfhEquationResidual
+    {Time : Type u}
+    (O : ReducedHarmonicOperatorToolkit Time)
+    (t : Time)
+    (U : ReducedHarmonicStateVector) :
+    ReducedHarmonicResidualBundle where
+  metric :=
+    fun _ _ => 0
+  mesh :=
+    fun _ => 0
+  sidfh :=
+    (O.evolutionResidual t U).sidfh
+
+LINE 322
+def hamiltonianResidual
+    {Time : Type u}
+    (O : ReducedHarmonicOperatorToolkit Time)
+    (U : ReducedHarmonicStateVector) :
+    ReducedHarmonicResidualBundle where
+  metric :=
+    fun _ _ => 0
+  mesh :=
+    fun _ => 0
+  sidfh :=
+    fun _ => 0
+  hamiltonian :=
+
+LINE 338
+def momentumResidual
+    {Time : Type u}
+    (O : ReducedHarmonicOperatorToolkit Time)
+    (U : ReducedHarmonicStateVector) :
+    ReducedHarmonicResidualBundle where
+  metric :=
+    fun _ _ => 0
+  mesh :=
+    fun _ => 0
+  sidfh :=
+    fun _ => 0
+  hamiltonian :=
+
+LINE 357
+def toEquationSystem
+    {Time : Type u}
+    (O : ReducedHarmonicOperatorToolkit Time) :
+    EinsteinMeshSIDFHEquationSystem Time where
+  State :=
+    ReducedHarmonicStateVector
+  Residual :=
+    ReducedHarmonicResidualBundle
+  zeroResidual :=
+    ReducedHarmonicResidualBundle.zero
+  harmonicGaugeEinsteinResidual :=
+    O.metricEquationResidual
+
+LINE 803
+noncomputable def concreteReducedHsEnergyDensity
+    (R : ReducedSobolevRegularityChoice)
+    (U : ReducedHarmonicStateVector)
+    (x : R3) :
+    ℝ :=
+  (∑ a : Fin 10,
+    reducedScalarFirstOrderHsDensity
+      (R.s - 1)
+      (U.metric a)
+      (U.metricTime a)
+      (fun j => U.metricSpace j a)
+      x) +
+
+LINE 831
+def HasFiniteConcreteReducedHsEnergy
+    (R : ReducedSobolevRegularityChoice)
+    (U : ReducedHarmonicStateVector) :
+    Prop :=
+  Integrable (concreteReducedHsEnergyDensity R U)
+
+/--
+Concrete spatial multi-index differentiated `H^s` energy of the reduced state,
+integrated over the fixed Euclidean `R3` slice with volume measure.
+-/
+noncomputable def concreteReducedHsEnergy
+    (R : ReducedSobolevRegularityChoice)
+
+LINE 841
+noncomputable def concreteReducedHsEnergy
+    (R : ReducedSobolevRegularityChoice)
+    (U : ReducedHarmonicStateVector) :
+    ℝ :=
+  (1 / 2 : ℝ) *
+    ∫ x : R3, concreteReducedHsEnergyDensity R U x
+
+/--
+The coordinate spatial Laplacian on the fixed Euclidean `R3` chart.
+-/
+noncomputable def reducedSpatialLaplacian
+    (field : ReducedScalarField) :
+
+LINE 1283
+def causalRecordEinsteinRosenCompactGreenFluxStatus : String :=
+  "GREEN_FLUX_PRODUCT_RULE_PROVED_AND_REDUCED_TO_COMPACT_DIVERGENCE"
+
+def causalRecordEinsteinRosenCompactGreenFluxMissingObject : String :=
+  "DIFFERENTIABLE_COMPACT_SUPPORT_DIVERGENCE_INTEGRAL_THEOREM"
+
+def causalRecordEinsteinRosenScalarPrincipalWaveIBPStatus : String :=
+  "SCALAR_PRINCIPAL_WAVE_IBP_FROM_VANISHING_GREEN_FLUX"
+
+/--
+Machine-readable boundary left after the scalar identity.
+-/
+
+LINE 1286
+def causalRecordEinsteinRosenCompactGreenFluxMissingObject : String :=
+  "DIFFERENTIABLE_COMPACT_SUPPORT_DIVERGENCE_INTEGRAL_THEOREM"
+
+def causalRecordEinsteinRosenScalarPrincipalWaveIBPStatus : String :=
+  "SCALAR_PRINCIPAL_WAVE_IBP_FROM_VANISHING_GREEN_FLUX"
+
+/--
+Machine-readable boundary left after the scalar identity.
+-/
+def causalRecordEinsteinRosenScalarPrincipalWaveIBPMissingObject : String :=
+  "DIFFERENTIABLE_COMPACT_SUPPORT_DIVERGENCE_INTEGRAL_THEOREM"
+
+
+LINE 1289
+def causalRecordEinsteinRosenScalarPrincipalWaveIBPStatus : String :=
+  "SCALAR_PRINCIPAL_WAVE_IBP_FROM_VANISHING_GREEN_FLUX"
+
+/--
+Machine-readable boundary left after the scalar identity.
+-/
+def causalRecordEinsteinRosenScalarPrincipalWaveIBPMissingObject : String :=
+  "DIFFERENTIABLE_COMPACT_SUPPORT_DIVERGENCE_INTEGRAL_THEOREM"
+
+/--
+Machine-readable status for the concrete energy layer.
+-/
+
+LINE 1295
+def causalRecordEinsteinRosenScalarPrincipalWaveIBPMissingObject : String :=
+  "DIFFERENTIABLE_COMPACT_SUPPORT_DIVERGENCE_INTEGRAL_THEOREM"
+
+/--
+Machine-readable status for the concrete energy layer.
+-/
+def causalRecordEinsteinRosenConcreteHsEnergyStatus : String :=
+  "CONCRETE_SPATIAL_MULTI_INDEX_HS_ENERGY_DEFINED"
+
+/--
+The next analytic boundary after defining the energy itself.
+-/
+
+LINE 1301
+def causalRecordEinsteinRosenConcreteHsEnergyStatus : String :=
+  "CONCRETE_SPATIAL_MULTI_INDEX_HS_ENERGY_DEFINED"
+
+/--
+The next analytic boundary after defining the energy itself.
+-/
+def causalRecordEinsteinRosenConcreteHsEnergyMissingObject : String :=
+  "PDE_ENERGY_IDENTITY_AND_SOURCE_TERM_BOUNDS"
+
+def causalRecordEinsteinRosenSobolevBacktrackStatus : String :=
+  "BACKTRACKED_TO_HS_ENERGY_TOOLKIT_WITH_S_GE_4"
+
+
+LINE 1307
+def causalRecordEinsteinRosenConcreteHsEnergyMissingObject : String :=
+  "PDE_ENERGY_IDENTITY_AND_SOURCE_TERM_BOUNDS"
+
+def causalRecordEinsteinRosenSobolevBacktrackStatus : String :=
+  "BACKTRACKED_TO_HS_ENERGY_TOOLKIT_WITH_S_GE_4"
+
+def causalRecordEinsteinRosenSobolevBacktrackProved : String :=
+  "ENERGY_SCHEMA_UNIQUENESS_BLOWUP_ALTERNATIVE_CENTER_AND_FALLOFF_TRANSPORT"
+
+def causalRecordEinsteinRosenSobolevBacktrackMissingObjects : String :=
+  "PDE_ENERGY_IDENTITY_SOURCE_BOUNDS_LOCAL_AND_GLOBAL_EXISTENCE"
+
+
+LINE 1310
+def causalRecordEinsteinRosenSobolevBacktrackStatus : String :=
+  "BACKTRACKED_TO_HS_ENERGY_TOOLKIT_WITH_S_GE_4"
+
+def causalRecordEinsteinRosenSobolevBacktrackProved : String :=
+  "ENERGY_SCHEMA_UNIQUENESS_BLOWUP_ALTERNATIVE_CENTER_AND_FALLOFF_TRANSPORT"
+
+def causalRecordEinsteinRosenSobolevBacktrackMissingObjects : String :=
+  "PDE_ENERGY_IDENTITY_SOURCE_BOUNDS_LOCAL_AND_GLOBAL_EXISTENCE"
+
+end Chronos.Frontier
+
+LINE 1313
+def causalRecordEinsteinRosenSobolevBacktrackProved : String :=
+  "ENERGY_SCHEMA_UNIQUENESS_BLOWUP_ALTERNATIVE_CENTER_AND_FALLOFF_TRANSPORT"
+
+def causalRecordEinsteinRosenSobolevBacktrackMissingObjects : String :=
+  "PDE_ENERGY_IDENTITY_SOURCE_BOUNDS_LOCAL_AND_GLOBAL_EXISTENCE"
+
+end Chronos.Frontier
+
+LINE 1316
+def causalRecordEinsteinRosenSobolevBacktrackMissingObjects : String :=
+  "PDE_ENERGY_IDENTITY_SOURCE_BOUNDS_LOCAL_AND_GLOBAL_EXISTENCE"
+
+end Chronos.Frontier
+
+MODULE: lean/Chronos/Frontier/ExactCausalChainInverseCertificate.lean
+
+MODULE: lean/LorentzBase.lean
+
+LINE 26
+noncomputable def normalized (μ : Measure α) :
+    Measure α :=
+  (μ Set.univ)⁻¹ • μ
+
+theorem normalized_map
+    (μ : Measure α) (ν : Measure β)
+    (f : α → β) (c : ℝ≥0∞)
+    (hf : Measurable f)
+    (hc0 : c ≠ 0)
+    (hcT : c ≠ ∞)
+    (hmap : μ.map f = c • ν) :
+    (normalized μ).map f = normalized ν := by
+
+LINE 30
+theorem normalized_map
+    (μ : Measure α) (ν : Measure β)
+    (f : α → β) (c : ℝ≥0∞)
+    (hf : Measurable f)
+    (hc0 : c ≠ 0)
+    (hcT : c ≠ ∞)
+    (hmap : μ.map f = c • ν) :
+    (normalized μ).map f = normalized ν := by
+  have hmass :
+      μ Set.univ = c * ν Set.univ := by
+    calc
+      μ Set.univ = (μ.map f) Set.univ := by
+
+LINE 62
+theorem normalized_restriction_transport
+    (μ : Measure α) (ν : Measure β)
+    (f : α → β) (c : ℝ≥0∞)
+    (s : Set α) (t : Set β)
+    (hf : Measurable f)
+    (ht : MeasurableSet t)
+    (hc0 : c ≠ 0)
+    (hcT : c ≠ ∞)
+    (hpre : f ⁻¹' t = s)
+    (hmap : μ.map f = c • ν) :
+    (normalized (μ.restrict s)).map f =
+      normalized (ν.restrict t) := by
+
+LINE 86
+theorem pair_event_transport
+    (μ : Measure α) (ν : Measure β)
+    [SFinite μ]
+    (f : α → β)
+    (A : Set (α × α))
+    (B : Set (β × β))
+    (hf : Measurable f)
+    (hB : MeasurableSet B)
+    (hmap : μ.map f = ν)
+    (hpre : (Prod.map f f) ⁻¹' B = A) :
+    (ν.prod ν) B = (μ.prod μ) A := by
+  rw [← hmap, Measure.map_prod_map μ μ hf hf,
+
+LINE 100
+theorem restriction_mass
+    (μ ν : Measure α)
+    (D : Set α)
+    (J : ℝ≥0∞)
+    (hν : ν Set.univ = 1)
+    (hrestrict : μ.restrict D = J • ν) :
+    μ D = J := by
+  have h := congrArg
+    (fun τ : Measure α => τ Set.univ) hrestrict
+  simpa [Measure.restrict_apply,
+    Measure.smul_apply, smul_eq_mul, hν] using h
+
+
+LINE 112
+theorem restricted_pair_mass
+    (μ ν : Measure α)
+    [SFinite μ] [SFinite ν]
+    (D : Set α)
+    (B : Set (α × α))
+    (J : ℝ≥0∞)
+    (hB : MeasurableSet B)
+    (hrestrict : μ.restrict D = J • ν) :
+    (μ.prod μ) (B ∩ (D ×ˢ D)) =
+      J * J * (ν.prod ν) B := by
+  calc
+    _ = ((μ.prod μ).restrict (D ×ˢ D)) B :=
+
+LINE 134
+theorem future_pair_mass
+    (μ ν : Measure α)
+    [SFinite μ] [SFinite ν]
+    (D : Set α)
+    (B : Set (α × α))
+    (f : α → α)
+    (J : ℝ≥0∞)
+    (hf : Measurable f)
+    (hB : MeasurableSet B)
+    (hν : ν Set.univ = 1)
+    (hmap : μ.map f = ν)
+    (hpre : (Prod.map f f) ⁻¹' B = B)
+
+LINE 174
+noncomputable def boostTime
+    (w : E) (t : ℝ) (x : E) : ℝ :=
+  (1+‖w‖^2)*t + 2*⟪w,x⟫_ℝ
+
+noncomputable def boostSpace
+    (w : E) (t : ℝ) (x : E) : E :=
+  (1-‖w‖^2) • x +
+    (2*(t+⟪w,x⟫_ℝ)) • w
+
+theorem lorentz_square
+    (w : E) (t : ℝ) (x : E) :
+    (boostTime w t x)^2 -
+
+LINE 178
+noncomputable def boostSpace
+    (w : E) (t : ℝ) (x : E) : E :=
+  (1-‖w‖^2) • x +
+    (2*(t+⟪w,x⟫_ℝ)) • w
+
+theorem lorentz_square
+    (w : E) (t : ℝ) (x : E) :
+    (boostTime w t x)^2 -
+      ‖boostSpace w t x‖^2 =
+    (1-‖w‖^2)^2 *
+      (t^2-‖x‖^2) := by
+  rw [← real_inner_self_eq_norm_sq
+
+LINE 183
+theorem lorentz_square
+    (w : E) (t : ℝ) (x : E) :
+    (boostTime w t x)^2 -
+      ‖boostSpace w t x‖^2 =
+    (1-‖w‖^2)^2 *
+      (t^2-‖x‖^2) := by
+  rw [← real_inner_self_eq_norm_sq
+    (boostSpace w t x),
+    ← real_inner_self_eq_norm_sq x]
+  simp only [
+    boostTime, boostSpace,
+    inner_add_left, inner_add_right,
+
+LINE 246
+theorem future_iff
+    (w : E) (t : ℝ) (x : E)
+    (hw : ‖w‖ < 1) :
+    ‖boostSpace w t x‖ <
+      boostTime w t x ↔ ‖x‖ < t := by
+  constructor
+  · intro h
+    have hq' := q_pos_of_future
+      (boostTime w t x)
+      (boostSpace w t x) h
+    rw [lorentz_square] at hq'
+    have hq : 0 < t^2-‖x‖^2 := by
+
+LINE 303
+theorem boostSpace_sub
+    (w : E) (t s : ℝ) (x y : E) :
+    boostSpace w (t-s) (x-y) =
+      boostSpace w t x - boostSpace w s y := by
+  simp only [boostSpace, inner_sub_right]
+  module
+
+theorem causal_order_iff
+    (w : E) (t s : ℝ) (x y : E)
+    (hw : ‖w‖ < 1) :
+    ‖boostSpace w t x -
+      boostSpace w s y‖ <
+
+LINE 310
+theorem causal_order_iff
+    (w : E) (t s : ℝ) (x y : E)
+    (hw : ‖w‖ < 1) :
+    ‖boostSpace w t x -
+      boostSpace w s y‖ <
+      boostTime w t x -
+      boostTime w s y ↔
+    ‖x-y‖ < t-s := by
+  rw [← boostSpace_sub, ← boostTime_sub]
+  exact future_iff w (t-s) (x-y) hw
+
+theorem inverse_time
+
+LINE 628
+theorem affine_haar_scaling
+    (μ : Measure (ℝ × E))
+    [μ.IsAddHaarMeasure]
+    (e : (ℝ × E) ≃+ (ℝ × E))
+    (he : Continuous e)
+    (hei : Continuous e.symm)
+    (a : ℝ × E) :
+    ∃ c : ℝ≥0∞,
+      c ≠ 0 ∧ c ≠ ∞ ∧
+      μ.map (fun p => e p+a) = c • μ := by
+  letI : (μ.map e).IsAddHaarMeasure :=
+    e.isAddHaarMeasure_map μ he hei
+
+LINE 668
+theorem diamond_transport
+    (μ : Measure (ℝ × E))
+    [μ.IsAddHaarMeasure]
+    (a b : ℝ × E)
+    (hab : precedes a b) :
+    ∃ f : (ℝ × E) → (ℝ × E),
+      Measurable f ∧
+      Function.Bijective f ∧
+      f 0 = a ∧
+      f tip = b ∧
+      (∀ p q, precedes (f p) (f q) ↔ precedes p q) ∧
+      f ⁻¹' diamond a b = diamond 0 tip ∧
+
+LINE 763
+noncomputable def uniform
+    (μ : Measure (ℝ × E))
+    (a b : ℝ × E) :
+    Measure (ℝ × E) :=
+  normalized (μ.restrict (diamond a b))
+
+def comparable :
+    Set ((ℝ × E) × (ℝ × E)) :=
+  {z | precedes z.1 z.2 ∨
+       precedes z.2 z.1}
+
+omit [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [ProperSpace E] [LocallyCompactSpace E] in
+
+LINE 769
+def comparable :
+    Set ((ℝ × E) × (ℝ × E)) :=
+  {z | precedes z.1 z.2 ∨
+       precedes z.2 z.1}
+
+omit [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [ProperSpace E] [LocallyCompactSpace E] in
+theorem comparable_open :
+    IsOpen (comparable (E := E)) := by
+  have h1 : Continuous
+      (fun z : (ℝ × E) × (ℝ × E) =>
+        ‖z.2.2-z.1.2‖) := by
+    fun_prop
+
+LINE 797
+theorem canonical_nonempty :
+    (diamond (0:ℝ × E) tip).Nonempty := by
+  refine ⟨((1/2:ℝ),(0:E)),?_⟩
+  change
+    ‖(0:E)-0‖ < (1/2:ℝ)-0 ∧
+    ‖(0:E)-0‖ < 1-(1/2:ℝ)
+  norm_num
+
+omit [ProperSpace E] in
+theorem diamond_nonempty
+    (μ : Measure (ℝ × E))
+    [μ.IsAddHaarMeasure]
+
+LINE 806
+theorem diamond_nonempty
+    (μ : Measure (ℝ × E))
+    [μ.IsAddHaarMeasure]
+    (a b : ℝ × E)
+    (hab : precedes a b) :
+    (diamond a b).Nonempty := by
+  obtain ⟨f,_,_,_,_,_,hpre,_⟩ :=
+    diamond_transport μ a b hab
+  obtain ⟨p,hp⟩ :=
+    canonical_nonempty (E := E)
+  refine ⟨f p,?_⟩
+  change p ∈ f ⁻¹' diamond a b
+
+LINE 822
+theorem diamond_bounded
+    (a b : ℝ × E) :
+    diamond a b ⊆
+      Metric.closedBall a (b.1-a.1) := by
+  intro p hp
+  change
+    ‖p.2-a.2‖ < p.1-a.1 ∧
+    ‖b.2-p.2‖ < b.1-p.1 at hp
+  have hpa : 0 ≤ p.1-a.1 := by
+    linarith [norm_nonneg (p.2-a.2)]
+  have hpb : p.1 ≤ b.1 := by
+    linarith [norm_nonneg (b.2-p.2)]
+
+LINE 846
+theorem diamond_volume_bounds
+    (μ : Measure (ℝ × E))
+    [μ.IsAddHaarMeasure]
+    (a b : ℝ × E)
+    (hab : precedes a b) :
+    0 < μ (diamond a b) ∧
+    μ (diamond a b) < ∞ := by
+  constructor
+  · exact IsOpen.measure_pos μ
+      (diamond_open a b)
+      (diamond_nonempty μ a b hab)
+  · exact lt_of_le_of_lt
+
+LINE 862
+theorem uniform_probability
+    (μ : Measure (ℝ × E))
+    [μ.IsAddHaarMeasure]
+    (a b : ℝ × E)
+    (hab : precedes a b) :
+    IsProbabilityMeasure (uniform μ a b) := by
+  have h := diamond_volume_bounds μ a b hab
+  have hmass :
+      (μ.restrict (diamond a b)) Set.univ =
+      μ (diamond a b) := by
+    simp
+  constructor
+
+LINE 880
+theorem canonical_timelike :
+    precedes (0:ℝ × E) tip := by
+  change ‖(0:E)-0‖ < (1:ℝ)-0
+  norm_num
+
+omit [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [ProperSpace E] [LocallyCompactSpace E] in
+theorem comparable_preimage
+    (f : (ℝ × E) → (ℝ × E))
+    (horder : ∀ p q,
+      precedes (f p) (f q) ↔ precedes p q) :
+    (Prod.map f f) ⁻¹' comparable =
+      comparable := by
+
+LINE 900
+noncomputable def pairProbability
+    (μ : Measure (ℝ × E))
+    (a b : ℝ × E) : ℝ≥0∞ :=
+  ((uniform μ a b).prod
+    (uniform μ a b)) comparable
+
+theorem pair_probability_invariant
+    (μ : Measure (ℝ × E))
+    [μ.IsAddHaarMeasure]
+    (a b : ℝ × E)
+    (hab : precedes a b) :
+    pairProbability μ a b =
+
+LINE 906
+theorem pair_probability_invariant
+    (μ : Measure (ℝ × E))
+    [μ.IsAddHaarMeasure]
+    (a b : ℝ × E)
+    (hab : precedes a b) :
+    pairProbability μ a b =
+      pairProbability μ 0 tip := by
+  obtain ⟨f,hf,_,_,_,horder,_,hmap⟩ :=
+    diamond_transport μ a b hab
+  letI : IsProbabilityMeasure
+      (uniform μ 0 tip) :=
+    uniform_probability μ 0 tip
+
+LINE 928
+theorem arbitrary_diamond_pair_probability
+    (μ : Measure (ℝ × E))
+    [μ.IsAddHaarMeasure]
+    (a b c d : ℝ × E)
+    (hab : precedes a b)
+    (hcd : precedes c d) :
+    pairProbability μ a b =
+      pairProbability μ c d := by
+  rw [pair_probability_invariant μ a b hab,
+    pair_probability_invariant μ c d hcd]
+
+#print axioms comparable_open
+
+LINE 1129
+theorem diamond_volume_scaling
+    (μ : Measure (ℝ × E))
+    [μ.IsAddHaarMeasure]
+    (a b : ℝ × E)
+    (hab : precedes a b) :
+    μ (diamond a b) =
+      ENNReal.ofReal
+        ((Real.sqrt
+          ((b.1-a.1)^2-‖b.2-a.2‖^2))^
+          Module.finrank ℝ (ℝ × E)) *
+      μ (diamond 0 tip) := by
+  obtain ⟨c,w,hc,hw,ht,hs⟩ :=

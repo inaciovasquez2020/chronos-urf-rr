@@ -1,0 +1,37 @@
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Prod.lean:286:def prodMap (f : M →ₗ[R] M₃) (g : M₂ →ₗ[R] M₄) : M × M₂ →ₗ[R] M₃ × M₄ :=
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Prod.lean:352:def prodMapLinear [Module S M₃] [Module S M₄] [SMulCommClass R S M₃] [SMulCommClass R S M₄] :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Prod.lean:360:def prodMapRingHom : (M →ₗ[R] M) × (M₂ →ₗ[R] M₂) →+* M × M₂ →ₗ[R] M × M₂ where
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Prod.lean:397:def prodMapAlgHom : Module.End R M × Module.End R M₂ →ₐ[R] Module.End R (M × M₂) :=
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Prod.lean:764:protected def prodCongr : (M × M₃) ≃ₗ[R] M₂ × M₄ :=
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Orientation.lean:149:theorem map_orientation_eq_det_inv_smul [Finite ι] (e : Basis ι R M) (x : Orientation R M ι)
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Orientation.lean:354:theorem map_eq_det_inv_smul [FiniteDimensional R M] (x : Orientation R M ι) (f : M ≃ₗ[R] M)
+.lake/packages/mathlib/Mathlib/LinearAlgebra/AffineSpace/Matrix.lean:159:theorem det_smul_coords_eq_cramer_coords (x : P) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/AffineSpace/AffineMap.lean:467:def prodMap (f : P1 →ᵃ[k] P2) (g : P3 →ᵃ[k] P4) : P1 × P3 →ᵃ[k] P2 × P4 where
+.lake/packages/mathlib/Mathlib/LinearAlgebra/AffineSpace/AffineEquiv.lean:375:def prodCongr : P₁ × P₃ ≃ᵃ[k] P₂ × P₄ where
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Determinant.lean:249:theorem det_smul [Module.Free A M] (c : A) (f : M →ₗ[A] M) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Determinant.lean:379:theorem det_prodMap [Module.Free R M] [Module.Free R M'] [Module.Finite R M] [Module.Finite R M']
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Determinant.lean:736:theorem det_smul_mk_coord_eq_det_update {v : ι → M} (hli : LinearIndependent R v)
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean:655:theorem det_smul_inv_mulVec_eq_cramer (A : Matrix n n α) (b : n → α) (h : IsUnit A.det) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean:662:theorem det_smul_inv_vecMul_eq_cramer_transpose (A : Matrix n n α) (b : n → α) (h : IsUnit A.det) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Charpoly/Eigs.lean:80:theorem det_eq_prod_roots_charpoly_of_splits (hAps : A.charpoly.Splits) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Charpoly/Eigs.lean:95:theorem det_eq_prod_roots_charpoly [IsAlgClosed K] : A.det = (Matrix.charpoly A).roots.prod :=
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/SemiringInverse.lean:176:theorem isAddUnit_detp_smul_mul_adjp {d : n → R} (hAB : A * B = diagonal d) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/SemiringInverse.lean:201:theorem detp_smul_add_adjp (hAB : A * B = 1) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/SemiringInverse.lean:207:theorem detp_smul_adjp (hAB : A * B = 1) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:271:theorem det_smul (A : Matrix n n R) (c : R) : det (c • A) = c ^ Fintype.card n * det A :=
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:278:theorem det_smul_of_tower {α} [Monoid α] [MulAction α R] [IsScalarTower α R R]
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:288:theorem det_neg_eq_smul (A : Matrix n n R) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:396:theorem det_updateRow_smul (M : Matrix n n R) (j : n) (s : R) (u : n → R) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:400:theorem det_updateCol_smul (M : Matrix n n R) (j : n) (s : R) (u : n → R) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:405:theorem det_updateRow_smul_left (M : Matrix n n R) (j : n) (s : R) (u : n → R) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:409:theorem det_updateCol_smul_left (M : Matrix n n R) (j : n) (s : R) (u : n → R) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:472:theorem det_updateRow_add_smul_self (A : Matrix n n R) {i j : n} (hij : i ≠ j) (c : R) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:477:theorem det_updateCol_add_smul_self (A : Matrix n n R) {i j : n} (hij : i ≠ j) (c : R) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:516:theorem det_eq_of_forall_row_eq_smul_add_const_aux {A B : Matrix n n R} {s : Finset n} :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:545:theorem det_eq_of_forall_row_eq_smul_add_const {A B : Matrix n n R} (c : n → R) (k : n)
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:554:theorem det_eq_of_forall_row_eq_smul_add_pred_aux {n : ℕ} (k : Fin (n + 1)) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:592:theorem det_eq_of_forall_row_eq_smul_add_pred {n : ℕ} {A B : Matrix (Fin (n + 1)) (Fin (n + 1)) R}
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean:600:theorem det_eq_of_forall_col_eq_smul_add_pred {n : ℕ} {A B : Matrix (Fin (n + 1)) (Fin (n + 1)) R}
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Transvection.lean:170:theorem det_toMatrix_prod [Fintype n] (L : List (TransvectionStruct n R)) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Adjugate.lean:478:theorem det_smul_adjugate_adjugate (A : Matrix n n α) :
+.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/AbsoluteValue.lean:62:theorem det_sum_smul_le {ι : Type*} (s : Finset ι) {c : ι → R} {A : ι → Matrix n n R}

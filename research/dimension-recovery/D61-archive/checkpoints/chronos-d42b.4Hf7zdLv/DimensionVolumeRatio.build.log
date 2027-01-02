@@ -1,0 +1,7 @@
+/Volumes/ResearchSSD/Research/chronos-d42b.4Hf7zdLv/DimensionVolumeRatio.lean:32:5: warning: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Chronos.DimensionVolumeRatio.factor_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionVolumeRatio.geometric_ratio_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionVolumeRatio.dimension_density_ratio_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionVolumeRatio.comparison_constant' depends on axioms: [propext, Classical.choice, Quot.sound]

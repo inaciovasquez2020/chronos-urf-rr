@@ -1,0 +1,12 @@
+{
+  "stage": "D34-R1",
+  "build": "PASS",
+  "repair": "NullMeasurableSet coercion",
+  "theorem_statements_unchanged": true,
+  "abstract_measure_comparison": "LEAN_VERIFIED",
+  "axiom_audits": 2,
+  "concrete_euclidean_reflection": "OPEN",
+  "geometric_bridge": "OPEN",
+  "repository_mutation": "NONE",
+  "head": "5acc6d15a326a8e350f63ed1063518a016d32263"
+}

@@ -1,0 +1,31 @@
+/Volumes/ResearchSSD/Research/chronos-d47c-r3.SeFpVfVc/DimensionMetricMeasurability.lean:105:6: warning: 'exact continuous_inner ℝ' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Volumes/ResearchSSD/Research/chronos-d47c-r3.SeFpVfVc/DimensionMetricMeasurability.lean:105:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Volumes/ResearchSSD/Research/chronos-d47c-r3.SeFpVfVc/DimensionMetricMeasurability.lean:124:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Volumes/ResearchSSD/Research/chronos-d47c-r3.SeFpVfVc/DimensionMetricMeasurability.lean:192:8: error: (kernel) unknown constant 'Chronos.DimensionMetricMeasurability.metric_admissibility_open'
+'Chronos.DimensionMetricMeasurability.matrix_action_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.velocity_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricMeasurability.quadratic_form_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.metric_density_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.metric_admissibility_open' does not depend on any axioms
+'Chronos.DimensionMetricMeasurability.metric_diamond_isOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Chronos.DimensionMetricMeasurability.metric_diamond_isOpen]
+'Chronos.DimensionMetricMeasurability.metric_diamond_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Chronos.DimensionMetricMeasurability.metric_diamond_isOpen]

@@ -1,0 +1,18 @@
+/Volumes/ResearchSSD/Research/chronos-d44.zLLhGRc2/DimensionMetricDiamond.lean:1:0: error: unknown module prefix 'DimensionVolumeRatio'
+
+No directory 'DimensionVolumeRatio' or file 'DimensionVolumeRatio.olean' in the search path entries:
+/Volumes/ResearchSSD/Research/chronos-d44.zLLhGRc2
+/Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV
+/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/Cli/.lake/build/lib/lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/batteries/.lake/build/lib/lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/Qq/.lake/build/lib/lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/aesop/.lake/build/lib/lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/proofwidgets/.lake/build/lib/lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/importGraph/.lake/build/lib/lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/plausible/.lake/build/lib/lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/urf_core/.lake/build/lib/lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/.lake/build/lib/lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/build/lib/lean
+/Volumes/ResearchSSD/Research/.elan/toolchains/leanprover--lean4---v4.29.0/lib/lean
+/Volumes/ResearchSSD/Research/.elan/toolchains/leanprover--lean4---v4.29.0/lib/lean

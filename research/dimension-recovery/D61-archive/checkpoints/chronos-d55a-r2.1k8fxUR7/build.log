@@ -1,0 +1,3 @@
+'Chronos.DimensionMetricScaleInvariant.metric_density_scale_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

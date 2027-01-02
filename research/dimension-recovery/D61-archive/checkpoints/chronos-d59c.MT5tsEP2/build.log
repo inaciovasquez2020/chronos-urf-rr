@@ -1,0 +1,10 @@
+'Chronos.DimensionInverseTime.inverse_time_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionInverseTime.inverse_time_derivative_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionInverseTime.reparameterized_spatial_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionInverseTime.positive_time_strict_monotonicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

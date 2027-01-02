@@ -1,0 +1,426 @@
+=== REPOSITORY IDENTITY ===
+a999b816df08bc393036cc7ebe8d0a6ed1939b6b
+proof/gfe-corrected-generator-projector-20260814-070005
+ M .venv/lib/python3.11/site-packages/__pycache__/py.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_distutils_hack/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/_version.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/cacheprovider.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/capture.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/compat.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/debugging.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/deprecated.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/doctest.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/fixtures.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/freeze_support.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/hookspec.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/legacypath.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/logging.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/main.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/monkeypatch.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/nodes.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/outcomes.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/pathlib.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/pytester.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/python.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/python_api.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/raises.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/recwarn.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/reports.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/runner.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/scope.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/stash.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/subtests.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/terminal.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/timing.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/tmpdir.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/warning_types.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_code/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_code/__pycache__/code.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_code/__pycache__/source.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_io/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_io/__pycache__/pprint.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_io/__pycache__/saferepr.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_io/__pycache__/terminalwriter.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_io/__pycache__/wcwidth.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_py/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_py/__pycache__/error.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_py/__pycache__/path.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/assertion/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/assertion/__pycache__/rewrite.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/assertion/__pycache__/truncate.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/assertion/__pycache__/util.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/config/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/config/__pycache__/argparsing.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/config/__pycache__/compat.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/config/__pycache__/exceptions.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/config/__pycache__/findpaths.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/mark/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/mark/__pycache__/expression.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/mark/__pycache__/structures.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/iniconfig/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/iniconfig/__pycache__/_parse.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/iniconfig/__pycache__/exceptions.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_callers.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_hooks.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_manager.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_result.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_tracing.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_version.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_warnings.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/console.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/filter.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/formatter.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/lexer.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/modeline.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/plugin.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/regexopt.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/token.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/unistring.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/util.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/filters/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/formatters/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/formatters/__pycache__/_mapping.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/formatters/__pycache__/terminal.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/lexers/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/lexers/__pycache__/_mapping.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/lexers/__pycache__/diff.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/lexers/__pycache__/python.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/styles/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/styles/__pycache__/_mapping.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pytest/__pycache__/__init__.cpython-311.pyc
+ M lakefile.lean
+?? docs/certificates/
+?? lean/AngularDensityAssembly.lean
+?? lean/AngularMeasure.lean
+?? lean/AxialDiskSlicing.lean
+?? lean/AxialVolumeExact.lean
+?? lean/Chronos/Analytic/
+?? lean/CommonFutureVolume.lean
+?? lean/CoordinateBridge.lean
+?? lean/DimensionIntegrated.lean
+?? lean/EncodingClosure.lean
+?? lean/EncodingCompleteness.lean
+?? lean/EncodingDigits.lean
+?? lean/ExplicitSpacelikeIntegral.lean
+?? lean/FinalExactClosure.lean
+?? lean/FiniteFourEventEncoding.lean
+?? lean/FiniteObservableEquivalence.lean
+?? lean/FiniteProbabilityIdentity.lean
+?? lean/FinitePushforward.lean
+?? lean/FourEventCount.lean
+?? lean/FourEventEncoding.lean
+?? lean/GeneralTimeReversal.lean
+?? lean/InvariantVolume.lean
+?? lean/JointRapidityMeasure.lean
+?? lean/LensTransport.lean
+?? lean/LorentzBase.lean
+?? lean/MinkowskiMotif.lean
+?? lean/NullRapidityMeasure.lean
+?? lean/ObjectiveStatistics.lean
+?? lean/ObservableTransport.lean
+?? lean/PhysicalAffineAngularAssembly.lean
+?? lean/PhysicalAnchoredMotifs.lean
+?? lean/PhysicalAngularIntegral.lean
+?? lean/PhysicalAngularRapidity.lean
+?? lean/PhysicalAngularTransport.lean
+?? lean/PhysicalBipartiteExact.lean
+?? lean/PhysicalBipartiteMoment.lean
+?? lean/PhysicalComparableAssembly.lean
+?? lean/PhysicalComparableExact.lean
+?? lean/PhysicalComparableSplit.lean
+?? lean/PhysicalDomainClosure.lean
+?? lean/PhysicalElementaryMoments.lean
+?? lean/PhysicalElementaryMotifs.lean
+?? lean/PhysicalEventExpectation.lean
+?? lean/PhysicalExchangeSymmetry.lean
+?? lean/PhysicalExchangeability.lean
+?? lean/PhysicalExpectation.lean
+?? lean/PhysicalFinalAngularDomain.lean
+?? lean/PhysicalFinalMotifs.lean
+?? lean/PhysicalFinalProbability.lean
+?? lean/PhysicalFinalScalar.lean
+?? lean/PhysicalFourEvent.lean
+?? lean/PhysicalHomogeneity.lean
+?? lean/PhysicalIntegralTransport.lean
+?? lean/PhysicalInverseRapidity.lean
+?? lean/PhysicalJointAssembly.lean
+?? lean/PhysicalLensMass.lean
+?? lean/PhysicalMixedMoments.lean
+?? lean/PhysicalMomentsBase.lean
+?? lean/PhysicalMotifDecomposition.lean
+?? lean/PhysicalMotifMeasure.lean
+?? lean/PhysicalNAngularExact.lean
+?? lean/PhysicalNDomainAssembly.lean
+?? lean/PhysicalNExact.lean
+?? lean/PhysicalNJointTransport.lean
+?? lean/PhysicalNMotif.lean
+?? lean/PhysicalNPartialDomain.lean
+?? lean/PhysicalNestedMoments.lean
+?? lean/PhysicalNestedMotifExact.lean
+?? lean/PhysicalNormalization.lean
+?? lean/PhysicalNormalizedNullMoment.lean
+?? lean/PhysicalNullBoundary.lean
+?? lean/PhysicalOrderedDomain.lean
+?? lean/PhysicalPastMomentClosure.lean
+?? lean/PhysicalPositiveTransport.lean
+?? lean/PhysicalProbabilityAssembly.lean
+?? lean/PhysicalRadialAssembly.lean
+?? lean/PhysicalRadialScaleClosure.lean
+?? lean/PhysicalRapidityKernel.lean
+?? lean/PhysicalRapidityMeasure.lean
+?? lean/PhysicalReducedMass.lean
+?? lean/PhysicalSubdiamondTransport.lean
+?? lean/PhysicalSymmetryScale.lean
+?? lean/PhysicalTonelliSeparation.lean
+?? lean/PhysicalTriangularAssembly.lean
+?? lean/PhysicalTriangularExact.lean
+?? lean/PhysicalVolumeClosure.lean
+?? lean/PhysicalWeightedIntegral.lean
+?? lean/PosetBlocks.lean
+?? lean/ProbabilityExpectation.lean
+?? lean/ProductTransport.lean
+?? lean/RelationEncoding.lean
+?? lean/RelationTransport.lean
+?? lean/RelativeRapidityMeasure.lean
+?? lean/SingleEventMeasure.lean
+?? lean/SpacelikeFrame.lean
+?? lean/SpacelikeMomentReduction.lean
+?? lean/UnifiedClosure.lean
+?? lean/UnifiedExactPhysical.lean
+?? lean/WeightedObservableTransport.lean
+?? research/
+800b5ba6 tools: document governed agent write contract
+66d0e564 tools: route agent writes through mutate
+c7e09da4 tools: expose rat mutate entrypoint
+33ae1cc5 tools: add provenance-governed agent mutation primitive
+7692798c gfe: verify axial 220 provenance binding
+68c98674 gfe: bind axial 220 certificate provenance
+f0cb3c4f tools: expose certificate claim provenance
+f6ea49ce tools: support certificate claim provenance roots
+0889990d tools: add dependency-governed research agent toolkit
+997eadef frontier: make semantic carrier counterexample universe-polymorphic
+e3a810c7 gfe: certify leading massless-shadow Fredholm obstruction
+8de69088 gfe: prove axial integrated local-energy decay
+d5d08831 gfe: certify exact axial Liouville trapping geometry
+01471709 gfe: certify symbolic axial trapping and Morawetz geometry
+b9c8dd34 docs: record beta13 volume Hamiltonian boundary
+248bca3a theorem: prove derived connection partial lower symmetry
+00777b8f theorem: prove concrete memory observable positivity
+b607a754 theorem: construct domain-bearing nonzero RW response
+9b36c1e1 theorem: derive continuous soft-record visibility
+bf958595 theorem: derive continuous soft-record one diagonal
+7be454ae theorem: derive continuous soft-record zero diagonal
+7b03e1a8 theorem: derive continuous soft-record coherence
+48c662e3 feat: add continuous Gaussian hard-soft joint state
+a562ea60 theorem: derive Gaussian soft-record branch overlap
+ef9170f6 theorem: add normalized Gaussian soft-record state
+5887a0b5 artifacts: add dCS cell 79 to 78.5 interval receipt
+d142abb8 Refine semantic carrier classification
+af76ebad lean: add finite soft-memory backreaction endpoint
+62817e4a lean: simplify potential insertion nonzero proof
+5b764fa0 lean: simplify bounded potential nonzero proof
+61b40f45 lean: add bounded Regge-Wheeler potential response
+6cc3c78e lean: add conditional Regge-Wheeler deviation interface
+2acf3e02 lean: add finite hard-soft emission channel
+f0c913bb lean: add Regge-Wheeler Quznor energy bridge
+6fb1dba7 lean: repair compact divergence contract
+82f723cf lean: prove Green flux product rule
+bc00c27f lean: reduce Green flux to compact divergence
+38b4037e lean: prove scalar principal-wave integration by parts
+43adcc40 lean: define concrete reduced Hs energy
+ab9d8924 lean: register Sobolev energy backtrack toolkit
+3cfdb306 lean: add Sobolev energy backtrack toolkit
+3b004342 lean: register Einstein-mesh-SIDFH analytic interface
+46a434b8 lean: define Einstein-mesh-SIDFH analytic development interface
+cc6761d5 lean: reduce Einstein-Rosen route to global development
+4518743a lean: register restricted Einstein-Rosen theorem
+bfe5974e lean: formalize restricted Einstein-Rosen non-realization
+=== D53B INTEGRITY ===
+b94dc9cb0dc0d0769f91f0aab24d48e6c83d7e9aa1615e6ed344fca4d87e18cd  /Volumes/ResearchSSD/Research/chronos-d53b.FBZnfOAU/DimensionLocalConfidence.lean
+7a975661e57db5095bbbebad351c74c5ddf1190c9cc262c6878b144f4e207ca8  /Volumes/ResearchSSD/Research/chronos-d53b.FBZnfOAU/DimensionLocalConfidence.olean
+=== SOURCE DECLARATIONS ===
+
+--- precedes: /Volumes/ResearchSSD/Research/chronos-urf-rr/lean/LorentzBase.lean:545 ---
+545: def precedes (p q : ℝ × E) : Prop :=
+546:   ‖q.2-p.2‖ < q.1-p.1
+547: 
+
+--- failureProbability4: /Volumes/ResearchSSD/Research/chronos-d53b.FBZnfOAU/DimensionLocalConfidence.lean:65 ---
+65: def failureProbability4
+66:     (D : ℕ)
+67:     (U : Set (ℝ × Vec 3))
+68:     (G : ℝ × Vec 3 → MetricMatrix 4)
+69:     (n : ℕ) : ℝ :=
+70:   (Measure.pi (fun _ : Fin n =>
+71:     FourLaw (physicalProbability
+72:       (Chronos.DimensionPhysicalShell.base
+73:         (volume : Measure (Vec 3))) U G))).real
+74:     {x | recoverDimension D
+75:       (blockMean n (curvedBlockScore U G) x) ≠ some 4}
+76: 
+
+--- canonical_shrinking_confidence: /Volumes/ResearchSSD/Research/chronos-d53b.FBZnfOAU/DimensionLocalConfidence.lean:340 ---
+340: theorem canonical_shrinking_confidence
+341:     (D : ℕ)
+342:     (hD : 4 ≤ D)
+343:     (V : Set (ℝ × Vec 3))
+344:     (G : ℝ × Vec 3 → MetricMatrix 4)
+345:     (hV : IsOpen V)
+346:     (h0 : (0 : ℝ × Vec 3) ∈ V)
+347:     (hG : ContinuousOn G V)
+348:     (hSymm : ∀ z ∈ V, (G z).IsHermitian)
+349:     (hRef : ∀ w : Vec 4,
+350:       matrixAction (G 0) w = referenceReflection w) :
+351:     ∃ ε : ℝ, 0 < ε ∧
+352:       ∀ r : ℝ, 0 < r → r < ε →
+353:         ∀ n : ℕ, 0 < n →
+354:           ∀ δ : ℝ, 0 < δ →
+355:             162 * Real.log (2 / δ) ≤
+356:               (n : ℝ) * (p 4)^2 →
+357:             failureProbability4 D canonicalChart4
+358:               (fun z => G (r • z)) n ≤ δ := by
+359: 
+360:   obtain ⟨ε, hε, hbound⟩ :=
+361:     canonical_shrinking_failure_bound
+362:       D hD V G hV h0 hG hSymm hRef
+363: 
+364:   refine ⟨ε, hε, ?_⟩
+365: 
+366:   intro r hr hrε n hn δ hδ hN
+367: 
+368:   have hdiv : 0 < (2 : ℝ) / δ :=
+369:     div_pos (by norm_num) hδ
+370: 
+371:   have he :
+372:       -2 * (n : ℝ) * (p 4 / 18)^2 ≤
+373:         -Real.log (2 / δ) := by
+374:     nlinarith only [hN]
+375: 
+376:   calc
+377:     _ ≤ 2 * Real.exp
+378:           (-2 * (n : ℝ) * (p 4 / 18)^2) :=
+379:       hbound r hr hrε n hn
+380: 
+381:     _ ≤ 2 * Real.exp (-Real.log (2 / δ)) :=
+382:       mul_le_mul_of_nonneg_left
+383:         (Real.exp_le_exp_of_le he)
+384:         (by norm_num)
+
+--- FourLaw: /Volumes/ResearchSSD/Research/chronos-d41.TMU6jLL1/DimensionMeasureDominance.lean:14 ---
+14: abbrev FourLaw (ν : Measure X) :
+15:     Measure (Fin 4 → X) :=
+16:   Measure.pi (fun _ : Fin 4 => ν)
+17: 
+
+--- metricDensity: /Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricDensity.lean:151 ---
+151: def metricDensity {d : ℕ}
+152:     (A : MetricMatrix d) : ℝ :=
+153:   Real.sqrt |A.det|
+154: 
+
+--- physicalProbability: /Volumes/ResearchSSD/Research/chronos-d48b-r2.ZERwbXKo/DimensionNormalizedPhysicalMeasure.lean:25 ---
+25: def physicalProbability
+26:     (μ : Measure (ℝ × Vec n))
+27:     (U : Set (ℝ × Vec n))
+28:     (G : ℝ × Vec n → MetricMatrix (n+1)) :
+29:     Measure (ℝ × Vec n) :=
+30:   normalizeMeasure (metricMeasure μ U G)
+31: 
+
+--- originalMetricScore4: /Volumes/ResearchSSD/Research/chronos-d51b-r1.Ie7GYTay/DimensionOriginalMetricRecovery.lean:125 ---
+125: def originalMetricScore4
+126:     (U : Set (ℝ × Vec 3))
+127:     (G : ℝ × Vec 3 → MetricMatrix 4) : ℝ :=
+128:   ∫ x : Sample (Vec 3),
+129:     front (encode (originalChartRel U G x))
+130:     ∂FourLaw
+131:       (physicalProbability
+132:         (Chronos.DimensionPhysicalShell.base
+133:           (volume : Measure (Vec 3))) U G)
+134: 
+
+--- canonicalChart4: /Volumes/ResearchSSD/Research/chronos-d52c.nT9L44vp/DimensionCanonicalChart.lean:60 ---
+60: def canonicalChart4 : Set (ℝ × Vec 3) :=
+61:   Metric.ball 0
+62:     (2 + innerSpeed samplingBudget4)
+63: 
+
+--- curvedBlockScore: /Volumes/ResearchSSD/Research/chronos-d53a.xZ4uVlhy/DimensionPhysicalConfidence.lean:250 ---
+250: def curvedBlockScore
+251:     (U : Set (ℝ × Vec 3))
+252:     (G : ℝ × Vec 3 → MetricMatrix 4)
+253:     (x : Sample (Vec 3)) : ℝ :=
+254:   front (encode (originalChartRel U G x))
+255: 
+
+--- curved_dimension4_failure_bound: /Volumes/ResearchSSD/Research/chronos-d53a.xZ4uVlhy/DimensionPhysicalConfidence.lean:293 ---
+293: theorem curved_dimension4_failure_bound
+294:     (D : ℕ)
+295:     (hD : 4 ≤ D)
+296:     (U : Set (ℝ × Vec 3))
+297:     (G : ℝ × Vec 3 → MetricMatrix 4)
+298:     (a : ℝ)
+299:     (ha : 0 ≤ a)
+300:     (ha1 : a < 1)
+301:     (hU : IsOpen U)
+302:     (hconvex : Convex ℝ U)
+303:     (hG : ContinuousOn G U)
+304:     (hp : (0,0) ∈ U)
+305:     (hq : (1,0) ∈ U)
+306:     (hcontain : speedDiamond (innerSpeed a) ⊆ U)
+307:     (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+308:     (hpert : ∀ z ∈ U, ∀ w : Vec 4,
+309:       ‖matrixAction (G z) w -
+310:         referenceReflection w‖ ≤ a * ‖w‖)
+311:     (hsmall : a ≤ 5 * p 4 / 3924)
+312:     (n : ℕ)
+313:     (hn : 0 < n) :
+314:     (Measure.pi (fun _ : Fin n =>
+315:       FourLaw (physicalProbability
+316:         (Chronos.DimensionPhysicalShell.base
+317:           (volume : Measure (Vec 3))) U G))).real
+318:       {x | recoverDimension D
+319:         (blockMean n (curvedBlockScore U G) x) ≠ some 4}
+320:       ≤
+321:         2 * Real.exp
+322:           (-2 * (n : ℝ) * (p 4 / 18)^2) := by
+323: 
+324:   let μ := Chronos.DimensionPhysicalShell.base
+325:     (volume : Measure (Vec 3))
+326: 
+327:   letI : μ.IsAddHaarMeasure :=
+328:     base_is_haar (volume : Measure (Vec 3))
+329: 
+330:   let P := physicalProbability μ U G
+331: 
+332:   letI : IsProbabilityMeasure P :=
+333:     (physical_probability_from_metric
+334:       μ U G a ha ha1 hU hconvex hG
+335:       hp hq hcontain hSymm hpert).1
+336: 
+337:   letI : IsProbabilityMeasure (FourLaw P) := by
+
+=== DECLARATION COVERAGE ===
+physicalProbability := FOUND
+FourLaw := FOUND
+curvedBlockScore := FOUND
+failureProbability4 := FOUND
+originalMetricScore4 := FOUND
+canonicalChart4 := FOUND
+canonical_shrinking_confidence := FOUND
+curved_dimension4_failure_bound := FOUND
+metricDensity := FOUND
+metricVolume := MISSING
+metricDiamond := MISSING
+precedes := FOUND
+SOURCE_FILES_INSPECTED := 1168
+DECLARATIONS_LOCATED := 10
+SOURCE_DISCOVERY := COMPLETE
+INTRINSIC_INTEGRATION := OPEN
+LEAN_BUILD := NOT_RUN
+REPOSITORY_WRITES := 0
+PUSH := NOT_RUN
+MERGE := NOT_RUN

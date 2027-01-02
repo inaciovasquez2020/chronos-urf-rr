@@ -1,0 +1,12 @@
+DimensionIntrinsicMeasurability.lean:89:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+DimensionIntrinsicMeasurability.lean:89:6: warning: 'exact?' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Chronos.DimensionIntrinsicMeasurability.intrinsic_score_measurable_of_relation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionIntrinsicMeasurability.intrinsic_failure_from_measurable_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

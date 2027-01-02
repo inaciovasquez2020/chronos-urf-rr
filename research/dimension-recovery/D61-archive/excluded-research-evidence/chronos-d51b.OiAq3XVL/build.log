@@ -1,0 +1,75 @@
+Chronos.DimensionPhysicalMetricRealization.physical_probability_from_metric {n : ℕ} (μ : Measure (ℝ × Vec n))
+  [μ.IsAddHaarMeasure] (U : Set (ℝ × Vec n)) (G : ℝ × Vec n → MetricMatrix (n + 1)) (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+  (hU : IsOpen U) (hconvex : Convex ℝ U) (hG : ContinuousOn G U) (hp : (0, 0) ∈ U) (hq : (1, 0) ∈ U)
+  (hcontain : speedDiamond (innerSpeed a) ⊆ U) (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+  (hpert : ∀ z ∈ U, ∀ (w : Vec (n + 1)), ‖matrixAction (G z) w - referenceReflection w‖ ≤ a * ‖w‖) :
+  IsProbabilityMeasure (physicalProbability μ U G) ∧ (physicalProbability μ U G) (chartDiamond U (metricTimelike G)) = 1
+Chronos.DimensionReferenceProbabilityTransport.dilation_measurable.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (c : ℝ) : Measurable ⇑(dilationLinear c)
+Chronos.DimensionCausalShellTransfer.pullback_on_chart {n : ℕ} (U : Set (ℝ × Vec n))
+  (G : ℝ × Vec n → MetricMatrix (n + 1)) (c : ℝ) (p q : ℝ × Vec n) (hp : spatialDilation c p ∈ U)
+  (hq : spatialDilation c q ∈ U) :
+  chartPullback U G c p q ↔ chartBefore U (metricTimelike G) (spatialDilation c p) (spatialDilation c q)
+Chronos.DimensionEndpointStability.chart_diamond_subset_chart.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] (U : Set (ℝ × E)) (T : ℝ × E → ℝ → E → Prop) : chartDiamond U T ⊆ U
+Chronos.DimensionMetricMeasurability.metric_diamond_measurable {n : ℕ} (U : Set (ℝ × Vec n))
+  (G : ℝ × Vec n → MetricMatrix (n + 1)) (hU : IsOpen U) (hG : ContinuousOn G U) :
+  MeasurableSet (chartDiamond U (metricTimelike G))
+Chronos.DimensionMetricRecovery.recover_actual_metric_dimension4 (D : ℕ) (hD : 4 ≤ D) (U : Set (ℝ × Vec 3))
+  (G : ℝ × Vec 3 → MetricMatrix 4) (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) (hU : IsOpen U) (hconvex : Convex ℝ U)
+  (hG : ContinuousOn G U) (hp : (0, 0) ∈ U) (hq : (1, 0) ∈ U) (hcontain : speedDiamond (innerSpeed a) ⊆ U)
+  (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+  (hpert : ∀ z ∈ U, ∀ (w : Vec 4), ‖matrixAction (G z) w - referenceReflection w‖ ≤ a * ‖w‖)
+  (hsmall : a ≤ 5 * p 4 / 1962) : recoverDimension D (metricScore4 U G a) = some 4
+/Volumes/ResearchSSD/Research/chronos-d51b.OiAq3XVL/DimensionOriginalMetricRecovery.lean:116:5: error(lean.unknownIdentifier): Unknown identifier `decide_congr`
+/Volumes/ResearchSSD/Research/chronos-d51b.OiAq3XVL/DimensionOriginalMetricRecovery.lean:200:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  chartRel U G c fun i => (dilationLinear c⁻¹) (x i)
+in the target expression
+  ((fun x => front (encode (chartRel U G c x))) fun i => φ (x i)) = (fun x => front (encode (originalChartRel U G x))) x
+
+U : Set (ℝ × Vec 3)
+G : ℝ × Vec 3 → MetricMatrix 4
+a : ℝ
+ha : 0 ≤ a
+ha1 : a < 1
+hU : IsOpen U
+hconvex : Convex ℝ U
+hG : ContinuousOn G U
+hp : (0, 0) ∈ U
+hq : (1, 0) ∈ U
+hcontain : speedDiamond (innerSpeed a) ⊆ U
+hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z)
+hpert : ∀ z ∈ U, ∀ (w : Vec 4), ‖matrixAction (G z) w - referenceReflection w‖ ≤ a * ‖w‖
+μ : Measure (ℝ × Vec 3) := base volume
+this✝¹ : μ.IsAddHaarMeasure := base_is_haar volume
+P : Measure (ℝ × Vec 3) := physicalProbability μ U G
+hphysical :
+  IsProbabilityMeasure (physicalProbability μ U G) ∧ (physicalProbability μ U G) (chartDiamond U (metricTimelike G)) = 1
+this✝ : IsProbabilityMeasure P := hphysical.left
+hmass : P (chartDiamond U (metricTimelike G)) = 1
+hdiamond : ∀ᵐ (z : ℝ × Vec 3) ∂P, z ∈ chartDiamond U (metricTimelike G)
+hsupport : ∀ᵐ (z : ℝ × Vec 3) ∂P, z ∈ U
+c : ℝ := outerSpeed a
+hc : c ≠ 0
+φ : ℝ × Vec 3 →ₗ[ℝ] ℝ × Vec 3 := dilationLinear c⁻¹
+hφ : Measurable ⇑φ
+this : IsProbabilityMeasure (Measure.map (⇑φ) P) := Measure.isProbabilityMeasure_map (Measurable.aemeasurable hφ)
+hg : Measurable fun x => front (encode (chartRel U G c x))
+x : Fin 4 → ℝ × Vec 3
+hx : ∀ (i : Fin 4), x i ∈ U
+⊢ ((fun x => front (encode (chartRel U G c x))) fun i => φ (x i)) = (fun x => front (encode (originalChartRel U G x))) x
+'Chronos.DimensionOriginalMetricRecovery.spatial_transport_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionOriginalMetricRecovery.original_chart_relation_transport' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionOriginalMetricRecovery.original_metric_score_identity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionOriginalMetricRecovery.recover_original_metric_dimension4' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

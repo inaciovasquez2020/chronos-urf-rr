@@ -1,0 +1,23 @@
+/Volumes/ResearchSSD/Research/chronos-d47c-r5a.CuCRSx6R/GenericAudit.lean:105:6: warning: 'exact continuous_inner ℝ' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Volumes/ResearchSSD/Research/chronos-d47c-r5a.CuCRSx6R/GenericAudit.lean:105:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Volumes/ResearchSSD/Research/chronos-d47c-r5a.CuCRSx6R/GenericAudit.lean:179:7: error(lean.invalidField): Invalid field `comp_continuousAt`: The environment does not contain `Continuous.comp_continuousAt`, so it is not possible to project the field `comp_continuousAt` from an expression
+  hQ
+of type `Continuous Q`
+'Chronos.DimensionMetricMeasurability.matrix_action_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.velocity_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricMeasurability.quadratic_form_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.metric_density_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.open_joint_constraint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

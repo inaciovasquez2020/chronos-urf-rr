@@ -1,0 +1,16 @@
+'Chronos.DimensionRobustShrinking.sampling_budget_four_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionRobustShrinking.recover_original_metric_with_sampling_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionRobustShrinking.recover_robust_shrinking_chart_dimension4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def Chronos.DimensionCausalEndpoint.speedDiamond.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → ℝ → Set (ℝ × E) :=
+fun {E} [NormedAddCommGroup E] c => {z | speedBefore c (0, 0) z ∧ speedBefore c z (1, 0)}
+def Chronos.DimensionMetricCone.innerSpeed : ℝ → ℝ :=
+fun a => √((1 - a) / (1 + a))
+def Chronos.DimensionBridge.front : Code → ℝ :=
+fun k => ↑(prefixCount (decode ↑k)) / ↑(extensionCount (decode ↑k))
+@[reducible] def Chronos.DimensionMeasureDominance.FourLaw.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → Measure X → Measure (Fin 4 → X) :=
+fun {X} [MeasurableSpace X] ν => Measure.pi fun x => ν

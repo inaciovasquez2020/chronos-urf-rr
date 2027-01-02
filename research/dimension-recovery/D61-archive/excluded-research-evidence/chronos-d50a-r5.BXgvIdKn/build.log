@@ -1,0 +1,114 @@
+/Volumes/ResearchSSD/Research/chronos-d50a-r5.BXgvIdKn/DimensionPerturbedDecoder.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `p`
+Chronos.DimensionDecoder.DimensionCandidate (D : ℕ) (y : ℝ) (d : ℕ) : Prop
+Chronos.DimensionDecoder.recoverDimension_correct (D d : ℕ) (y : ℝ) (hd : DimensionCandidate D y d) :
+  recoverDimension D y = some d
+/Volumes/ResearchSSD/Research/chronos-d50a-r5.BXgvIdKn/DimensionPerturbedDecoder.lean:17:22: error: Function expected at
+  p
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `p` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Volumes/ResearchSSD/Research/chronos-d50a-r5.BXgvIdKn/DimensionPerturbedDecoder.lean:18:19: error: Function expected at
+  p
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `p` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Volumes/ResearchSSD/Research/chronos-d50a-r5.BXgvIdKn/DimensionPerturbedDecoder.lean:21:14: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/Volumes/ResearchSSD/Research/chronos-d50a-r5.BXgvIdKn/DimensionPerturbedDecoder.lean:27:22: error: Function expected at
+  p
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `p` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Volumes/ResearchSSD/Research/chronos-d50a-r5.BXgvIdKn/DimensionPerturbedDecoder.lean:28:29: error: Function expected at
+  p
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `p` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Volumes/ResearchSSD/Research/chronos-d50a-r5.BXgvIdKn/DimensionPerturbedDecoder.lean:29:37: error: unsolved goals
+x✝ : Sort u_1
+p : x✝
+D d : ℕ
+y a C : ℝ
+hd : 1 ≤ d
+hdD : d ≤ D
+htransfer : |y - sorry| ≤ C * a
+hbudget : 9 * (C * a) ≤ sorry
+⊢ Sort ?u.1481.14
+
+x✝ : Sort u_1
+p : x✝
+D d : ℕ
+y a C : ℝ
+hd : 1 ≤ d
+hdD : d ≤ D
+htransfer : |y - sorry| ≤ C * a
+hbudget : 9 * (C * a) ≤ sorry
+⊢ ?m.42
+/Volumes/ResearchSSD/Research/chronos-d50a-r5.BXgvIdKn/DimensionPerturbedDecoder.lean:38:22: error: Function expected at
+  p
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `p` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Volumes/ResearchSSD/Research/chronos-d50a-r5.BXgvIdKn/DimensionPerturbedDecoder.lean:39:14: error: Function expected at
+  p
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `p` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Volumes/ResearchSSD/Research/chronos-d50a-r5.BXgvIdKn/DimensionPerturbedDecoder.lean:40:37: error: unsolved goals
+x✝ : Sort u_1
+p : x✝
+D d : ℕ
+y a : ℝ
+hd : 1 ≤ d
+hdD : d ≤ D
+htransfer : |y - sorry| ≤ 316 * a
+ha : a ≤ sorry / 2844
+⊢ Sort ?u.2280.13
+
+x✝ : Sort u_1
+p : x✝
+D d : ℕ
+y a : ℝ
+hd : 1 ≤ d
+hdD : d ≤ D
+htransfer : |y - sorry| ≤ 316 * a
+ha : a ≤ sorry / 2844
+⊢ ?m.40
+'Chronos.DimensionDecoder.recoverDimension_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPerturbedDecoder.recover_under_transfer' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPerturbedDecoder.recover_under_linear_transfer' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPerturbedDecoder.recover_under_316_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

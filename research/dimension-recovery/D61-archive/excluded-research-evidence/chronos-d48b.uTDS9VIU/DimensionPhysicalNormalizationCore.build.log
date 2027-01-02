@@ -1,0 +1,17 @@
+/Volumes/ResearchSSD/Research/chronos-d48b.uTDS9VIU/DimensionPhysicalNormalizationCore.lean:46:26: error: unsolved goals
+X : Type u_1
+inst✝ : MeasurableSpace X
+ν : Measure X
+A : Set X
+⊢ (ν univ)⁻¹ • ν A = (ν univ)⁻¹ * ν A
+'Chronos.DimensionPhysicalNormalizationCore.mass_positive_finite_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPhysicalNormalizationCore.normalizeMeasure_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPhysicalNormalizationCore.normalizeMeasure_probability' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

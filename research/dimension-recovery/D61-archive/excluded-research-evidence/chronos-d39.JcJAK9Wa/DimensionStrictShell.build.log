@@ -1,0 +1,85 @@
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionStrictShell.lean:26:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionStrictShell.strictPairs_measurable`:
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionStrictShell.lean:44:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionStrictShell.distanceBoundary_measurable`:
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionStrictShell.lean:59:28: warning: This simp argument is unused:
+  Metric.mem_sphere
+
+Hint: Omit it from the simp argument list.
+  simp [distanceBoundary, M̵e̵t̵r̵i̵c̵.̵m̵e̵m̵_̵s̵p̵h̵e̵r̵e̵,̵ ̵dist_eq_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionStrictShell.lean:59:47: warning: This simp argument is unused:
+  dist_eq_norm
+
+Hint: Omit it from the simp argument list.
+  simp [distanceBoundary, Metric.mem_sphere,̵ ̵d̵i̵s̵t̵_̵e̵q̵_̵n̵o̵r̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionStrictShell.lean:78:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionStrictShell.lean:82:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionStrictShell.lean:92:17: warning: This simp argument is unused:
+  Metric.mem_sphere
+
+Hint: Omit it from the simp argument list.
+  simp [A, M̵e̵t̵r̵i̵c̵.̵m̵e̵m̵_̵s̵p̵h̵e̵r̵e̵,̵ ̵dist_zero_right, h₁]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionStrictShell.lean:92:36: warning: This simp argument is unused:
+  dist_zero_right
+
+Hint: Omit it from the simp argument list.
+  simp [A, Metric.mem_sphere, d̵i̵s̵t̵_̵z̵e̵r̵o̵_̵r̵i̵g̵h̵t̵,̵ ̵h₁]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionStrictShell.lean:95:17: warning: This simp argument is unused:
+  Metric.mem_sphere
+
+Hint: Omit it from the simp argument list.
+  simp [B, M̵e̵t̵r̵i̵c̵.̵m̵e̵m̵_̵s̵p̵h̵e̵r̵e̵,̵ ̵dist_zero_right, h₂]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionStrictShell.lean:95:36: warning: This simp argument is unused:
+  dist_zero_right
+
+Hint: Omit it from the simp argument list.
+  simp [B, Metric.mem_sphere, d̵i̵s̵t̵_̵z̵e̵r̵o̵_̵r̵i̵g̵h̵t̵,̵ ̵h₂]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionStrictShell.lean:127:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionStrictShell.strictRegion_measurable`:
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionStrictShell.lean:157:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionStrictShell.strict_time_section`:
+  [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Chronos.DimensionStrictShell.strictPairs_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionStrictShell.distanceBoundary_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionStrictShell.distanceBoundary_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionStrictShell.pair_boundary_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionStrictShell.strict_pair_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionStrictShell.strictRegion_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionStrictShell.strict_time_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionStrictShell.strict_region_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionStrictShell.strict_diamond_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,102 @@
+/Volumes/ResearchSSD/Research/chronos-d37-d38.22GbsBqc/DimensionPairContraction.lean:39:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionPairContraction.homothety_coordinates`:
+  [FiniteDimensional ℝ E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d37-d38.22GbsBqc/DimensionPairContraction.lean:47:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionPairContraction.homothety_difference`:
+  [FiniteDimensional ℝ E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d37-d38.22GbsBqc/DimensionPairContraction.lean:96:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Volumes/ResearchSSD/Research/chronos-d37-d38.22GbsBqc/DimensionPairContraction.lean:86:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionPairContraction.fiber_contraction`:
+  [SFinite μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SFinite μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d37-d38.22GbsBqc/DimensionPairContraction.lean:120:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Prod.mk x ⁻¹' pairs r s u
+in the target expression
+  (fun a => ENNReal.ofReal (ρ ^ Module.finrank ℝ E) * μ (Prod.mk a ⁻¹' pairs r s u)) x ≤
+    (fun a => μ (Prod.mk a ⁻¹' pairs r s (ρ * u))) x
+
+case pos
+E : Type u_1
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : NormedSpace ℝ E
+inst✝⁴ : FiniteDimensional ℝ E
+inst✝³ : MeasurableSpace E
+inst✝² : BorelSpace E
+μ : Measure E
+inst✝¹ : μ.IsAddHaarMeasure
+inst✝ : SFinite μ
+r s u ρ : ℝ
+hrs : r ≤ s
+hρ₀ : 0 ≤ ρ
+hρ₁ : ρ ≤ 1
+x : E
+hx : ‖x‖ ≤ r
+hsection : ∀ (v : ℝ), Prod.mk x ⁻¹' pairs r s v = fiber x s v
+⊢ (fun a => ENNReal.ofReal (ρ ^ Module.finrank ℝ E) * μ (Prod.mk a ⁻¹' pairs r s u)) x ≤
+    (fun a => μ (Prod.mk a ⁻¹' pairs r s (ρ * u))) x
+/Volumes/ResearchSSD/Research/chronos-d37-d38.22GbsBqc/DimensionPairContraction.lean:126:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Prod.mk x ⁻¹' pairs r s u
+in the target expression
+  (fun a => ENNReal.ofReal (ρ ^ Module.finrank ℝ E) * μ (Prod.mk a ⁻¹' pairs r s u)) x ≤
+    (fun a => μ (Prod.mk a ⁻¹' pairs r s (ρ * u))) x
+
+case neg
+E : Type u_1
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : NormedSpace ℝ E
+inst✝⁴ : FiniteDimensional ℝ E
+inst✝³ : MeasurableSpace E
+inst✝² : BorelSpace E
+μ : Measure E
+inst✝¹ : μ.IsAddHaarMeasure
+inst✝ : SFinite μ
+r s u ρ : ℝ
+hrs : r ≤ s
+hρ₀ : 0 ≤ ρ
+hρ₁ : ρ ≤ 1
+x : E
+hx : ¬‖x‖ ≤ r
+hsection : ∀ (v : ℝ), Prod.mk x ⁻¹' pairs r s v = ∅
+⊢ (fun a => ENNReal.ofReal (ρ ^ Module.finrank ℝ E) * μ (Prod.mk a ⁻¹' pairs r s u)) x ≤
+    (fun a => μ (Prod.mk a ⁻¹' pairs r s (ρ * u))) x
+/Volumes/ResearchSSD/Research/chronos-d37-d38.22GbsBqc/DimensionPairContraction.lean:129:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionPairContraction.pair_swap`:
+  [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d37-d38.22GbsBqc/DimensionPairContraction.lean:140:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionPairContraction.pair_swap_volume`:
+  [μ.IsAddHaarMeasure]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [μ.IsAddHaarMeasure] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Chronos.DimensionPairContraction.pairs_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPairContraction.homothety_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPairContraction.homothety_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPairContraction.fiber_image_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPairContraction.fiber_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPairContraction.pair_contraction_ordered' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPairContraction.pair_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPairContraction.pair_swap_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPairContraction.pair_contraction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

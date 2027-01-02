@@ -1,0 +1,7 @@
+'Chronos.DimensionIntrinsicVolume.normalize_measure_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionIntrinsicVolume.intrinsic_volume_preserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionIntrinsicVolume.intrinsic_failure_from_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

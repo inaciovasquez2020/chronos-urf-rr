@@ -1,0 +1,11 @@
+{
+  "D41A_R1": "LEAN_VERIFIED",
+  "theorem_statements_changed": false,
+  "new_assumptions": false,
+  "four_event_measure_domination": "LEAN_VERIFIED",
+  "four_event_integral_domination": "LEAN_VERIFIED",
+  "new_axiom_audits": 8,
+  "cumulative_D37_through_D41A": 72,
+  "D41B": "NOT_RUN",
+  "curved_metric_realization": "OPEN"
+}

@@ -1,0 +1,32 @@
+.lake/packages/mathlib/Mathlib/MeasureTheory/Group/AddCircle.lean:95:theorem volume_of_add_preimage_eq (s I : Set <| AddCircle T) (u x : AddCircle T)
+.lake/packages/mathlib/Mathlib/MeasureTheory/Function/Jacobian.lean:290:theorem addHaar_image_le_mul_of_det_lt (A : E →L[ℝ] E) {m : ℝ≥0}
+.lake/packages/mathlib/Mathlib/MeasureTheory/Function/Jacobian.lean:395:theorem mul_le_addHaar_image_of_lt_det (A : E →L[ℝ] E) {m : ℝ≥0}
+.lake/packages/mathlib/Mathlib/MeasureTheory/Function/Jacobian.lean:602:theorem addHaar_image_eq_zero_of_det_fderivWithin_eq_zero_aux
+.lake/packages/mathlib/Mathlib/MeasureTheory/Function/Jacobian.lean:650:theorem addHaar_image_eq_zero_of_det_fderivWithin_eq_zero
+.lake/packages/mathlib/Mathlib/MeasureTheory/Function/Jacobian.lean:806:theorem addHaar_image_le_lintegral_abs_det_fderiv_aux1 (hs : MeasurableSet s)
+.lake/packages/mathlib/Mathlib/MeasureTheory/Function/Jacobian.lean:885:theorem addHaar_image_le_lintegral_abs_det_fderiv_aux2 (hs : MeasurableSet s) (h's : μ s ≠ ∞)
+.lake/packages/mathlib/Mathlib/MeasureTheory/Function/Jacobian.lean:903:theorem addHaar_image_le_lintegral_abs_det_fderiv (hs : MeasurableSet s)
+.lake/packages/mathlib/Mathlib/MeasureTheory/Function/JacobianOneDim.lean:222:theorem lintegral_deriv_eq_volume_image_of_monotoneOn (hs : MeasurableSet s)
+.lake/packages/mathlib/Mathlib/MeasureTheory/Function/JacobianOneDim.lean:380:theorem lintegral_deriv_eq_volume_image_of_antitoneOn (hs : MeasurableSet s)
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean:210:theorem WithLp.volume_preserving_symm_measurableEquiv_toLp_prod :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean:234:theorem map_linearMap_addHaar_eq_smul_addHaar {f : E →ₗ[ℝ] E} (hf : LinearMap.det f ≠ 0) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean:264:theorem addHaar_preimage_linearMap {f : E →ₗ[ℝ] E} (hf : LinearMap.det f ≠ 0) (s : Set E) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean:289:theorem volume_pi_le_prod_diam (s : Set (ι → ℝ)) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean:312:theorem smul_map_volume_mul_left {a : ℝ} (h : a ≠ 0) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean:324:theorem map_volume_mul_left {a : ℝ} (h : a ≠ 0) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean:331:theorem volume_preimage_mul_left {a : ℝ} (h : a ≠ 0) (s : Set ℝ) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean:338:theorem smul_map_volume_mul_right {a : ℝ} (h : a ≠ 0) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean:342:theorem map_volume_mul_right {a : ℝ} (h : a ≠ 0) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean:347:theorem volume_preimage_mul_right {a : ℝ} (h : a ≠ 0) (s : Set ℝ) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean:364:theorem smul_map_diagonal_volume_pi [DecidableEq ι] {D : ι → ℝ} (h : det (diagonal D) ≠ 0) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean:411:theorem map_matrix_volume_pi_eq_smul_volume_pi [DecidableEq ι] {M : Matrix ι ι ℝ} (hM : det M ≠ 0) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean:433:theorem map_linearMap_volume_pi_eq_smul_volume_pi {f : (ι → ℝ) →ₗ[ℝ] ι → ℝ}
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Complex.lean:63:theorem volume_preserving_equiv_real_prod : MeasurePreserving measurableEquivRealProd :=
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Prod.lean:180:theorem volume_eq_prod (α β) [MeasureSpace α] [MeasureSpace β] :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Prod.lean:1235:theorem _root_.MeasureTheory.volume_preserving_prodAssoc {α₁ β₁ γ₁ : Type*} [MeasureSpace α₁]
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Restrict.lean:969:theorem volume_set_coe_def (s : Set α) : (volume : Measure s) = comap ((↑) : s → α) volume :=
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Restrict.lean:972:theorem MeasurableSet.map_coe_volume {s : Set α} (hs : MeasurableSet s) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Restrict.lean:976:theorem volume_image_subtype_coe {s : Set α} (hs : MeasurableSet s) (t : Set s) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Restrict.lean:981:theorem volume_preimage_coe (hs : NullMeasurableSet s) (ht : MeasurableSet t) :
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Pi.lean:100:theorem integral_fin_nat_prod_volume_eq_prod {n : ℕ} {E : Fin n → Type*}
+.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Pi.lean:115:theorem integral_fintype_prod_volume_eq_prod {E : ι → Type*} (f : (i : ι) → E i → 𝕜)

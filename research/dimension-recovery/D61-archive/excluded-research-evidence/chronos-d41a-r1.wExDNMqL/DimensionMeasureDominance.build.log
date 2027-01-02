@@ -1,0 +1,14 @@
+/Volumes/ResearchSSD/Research/chronos-d41a-r1.wExDNMqL/DimensionMeasureDominance.lean:71:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionMeasureDominance.unpack_pack`:
+  [MeasurableSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Chronos.DimensionMeasureDominance.product_mono_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.pair_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.unpack4_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.unpack_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.four_pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.four_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.pair_real_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMeasureDominance.four_integral_domination' depends on axioms: [propext, Classical.choice, Quot.sound]

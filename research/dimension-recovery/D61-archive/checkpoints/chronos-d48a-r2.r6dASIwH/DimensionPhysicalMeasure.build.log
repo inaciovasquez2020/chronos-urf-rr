@@ -1,0 +1,5 @@
+'Chronos.DimensionPhysicalMeasure.chart_density_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPhysicalMeasure.metric_measure_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPhysicalMeasure.metric_physical_measure_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

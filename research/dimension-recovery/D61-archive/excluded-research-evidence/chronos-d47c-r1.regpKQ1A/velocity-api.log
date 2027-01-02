@@ -1,0 +1,15 @@
+PiLp.continuous_ofLp.{u_2, u_4} (p : ENNReal) {ι : Type u_2} (β : ι → Type u_4) [(i : ι) → TopologicalSpace (β i)] :
+  Continuous ofLp
+PiLp.continuous_toLp.{u_2, u_4} (p : ENNReal) {ι : Type u_2} (β : ι → Type u_4) [(i : ι) → TopologicalSpace (β i)] :
+  Continuous (toLp p)
+continuous_pi.{u, u_5, u_6} {X : Type u} {ι : Type u_5} {A : ι → Type u_6} [TopologicalSpace X]
+  [T : (i : ι) → TopologicalSpace (A i)] {f : X → (i : ι) → A i} (h : ∀ (i : ι), Continuous fun a => f a i) :
+  Continuous f
+continuous_apply.{u_5, u_6} {ι : Type u_5} {A : ι → Type u_6} [T : (i : ι) → TopologicalSpace (A i)] (i : ι) :
+  Continuous fun p => p i
+Fin.cases.{u_1} {n : ℕ} {motive : Fin (n + 1) → Sort u_1} (zero : motive 0) (succ : (i : Fin n) → motive i.succ)
+  (i : Fin (n + 1)) : motive i
+Fin.cases_zero.{u_1} {n : ℕ} {motive : Fin (n + 1) → Sort u_1} {zero : motive 0} {succ : (i : Fin n) → motive i.succ} :
+  Fin.cases zero succ 0 = zero
+Fin.cases_succ.{u_1} {n : ℕ} {motive : Fin (n + 1) → Sort u_1} {zero : motive 0} {succ : (i : Fin n) → motive i.succ}
+  (i : Fin n) : Fin.cases zero succ i.succ = succ i

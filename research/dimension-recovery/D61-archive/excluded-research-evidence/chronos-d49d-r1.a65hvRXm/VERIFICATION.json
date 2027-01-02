@@ -1,0 +1,12 @@
+{
+  "D49D_R1": "LEAN_VERIFIED",
+  "repair": "EVENT_LAW_NAMESPACE_ONLY",
+  "new_axiom_audits": 5,
+  "cumulative_axiom_audits": 198,
+  "product_haar_measure": "LEAN_VERIFIED",
+  "reference_event_law_identity": "LEAN_VERIFIED",
+  "inner_reference_shell_bound": "LEAN_VERIFIED",
+  "outer_reference_shell_bound": "LEAN_VERIFIED",
+  "actual_curved_order_transfer": "OPEN",
+  "full_physical_dimension_identification": "OPEN"
+}

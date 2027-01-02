@@ -1,0 +1,271 @@
+ M .venv/lib/python3.11/site-packages/__pycache__/py.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_distutils_hack/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/_version.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/cacheprovider.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/capture.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/compat.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/debugging.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/deprecated.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/doctest.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/fixtures.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/freeze_support.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/hookspec.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/legacypath.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/logging.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/main.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/monkeypatch.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/nodes.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/outcomes.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/pathlib.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/pytester.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/python.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/python_api.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/raises.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/recwarn.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/reports.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/runner.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/scope.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/stash.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/subtests.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/terminal.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/timing.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/tmpdir.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/__pycache__/warning_types.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_code/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_code/__pycache__/code.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_code/__pycache__/source.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_io/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_io/__pycache__/pprint.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_io/__pycache__/saferepr.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_io/__pycache__/terminalwriter.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_io/__pycache__/wcwidth.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_py/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_py/__pycache__/error.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/_py/__pycache__/path.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/assertion/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/assertion/__pycache__/rewrite.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/assertion/__pycache__/truncate.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/assertion/__pycache__/util.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/config/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/config/__pycache__/argparsing.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/config/__pycache__/compat.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/config/__pycache__/exceptions.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/config/__pycache__/findpaths.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/mark/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/mark/__pycache__/expression.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/_pytest/mark/__pycache__/structures.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/iniconfig/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/iniconfig/__pycache__/_parse.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/iniconfig/__pycache__/exceptions.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_callers.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_hooks.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_manager.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_result.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_tracing.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_version.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pluggy/__pycache__/_warnings.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/console.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/filter.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/formatter.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/lexer.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/modeline.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/plugin.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/regexopt.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/token.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/unistring.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/__pycache__/util.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/filters/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/formatters/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/formatters/__pycache__/_mapping.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/formatters/__pycache__/terminal.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/lexers/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/lexers/__pycache__/_mapping.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/lexers/__pycache__/diff.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/lexers/__pycache__/python.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/styles/__pycache__/__init__.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pygments/styles/__pycache__/_mapping.cpython-311.pyc
+ M .venv/lib/python3.11/site-packages/pytest/__pycache__/__init__.cpython-311.pyc
+ M lakefile.lean
+?? docs/certificates/downset-projective-growth-rigidity-20261130/Archive.zip
+?? docs/certificates/downset-projective-growth-rigidity-20261130/README.md
+?? docs/certificates/downset-projective-growth-rigidity-20261130/SHA256SUMS
+?? docs/certificates/downset-projective-growth-rigidity-20261130/STATUS.md
+?? docs/certificates/downset-projective-growth-rigidity-20261130/lean/DimensionOverwatch.lean
+?? docs/certificates/downset-projective-growth-rigidity-20261130/lean/FinalObstruction.lean
+?? docs/certificates/downset-projective-growth-rigidity-20261130/lean/FlagTraceBudget.lean
+?? docs/certificates/downset-projective-growth-rigidity-20261130/lean/PivotalDistinction.lean
+?? docs/certificates/downset-projective-growth-rigidity-20261130/lean/PivotalIdealEquivalence.lean
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-diamond-kernel.2k6uTpQN/SHA256SUMS
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-diamond-kernel.2k6uTpQN/status-after.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-diamond-kernel.2k6uTpQN/status-before.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-final-obstruction.eNoyiI2q/SHA256SUMS
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-final-obstruction.eNoyiI2q/status-after.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-final-obstruction.eNoyiI2q/status-before.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-flag-structural.yaXaBSoc/SHA256SUMS
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-flag-structural.yaXaBSoc/status-after.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-flag-structural.yaXaBSoc/status-before.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-growth-rigidity.K9rhBSzQ/SHA256SUMS
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-growth-rigidity.K9rhBSzQ/status-after.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-growth-rigidity.K9rhBSzQ/status-before.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-history-verified.zdc30jqK/SHA256SUMS
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-history-verified.zdc30jqK/status-after.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-history-verified.zdc30jqK/status-before.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-kernel-verified.23kPXYrI/SHA256SUMS
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-kernel-verified.23kPXYrI/status-after.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-kernel-verified.23kPXYrI/status-before.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-pivotal-verified.sk3qimHE/SHA256SUMS
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-pivotal-verified.sk3qimHE/status-after.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-pivotal-verified.sk3qimHE/status-before.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-reverse-selection.ykrNNYtz/SHA256SUMS
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-reverse-selection.ykrNNYtz/status-after.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-reverse-selection.ykrNNYtz/status-before.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-root-verified.x3veXcaR/SHA256SUMS
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-root-verified.x3veXcaR/status-after.txt
+?? docs/certificates/downset-projective-growth-rigidity-20261130/receipts/chronos-root-verified.x3veXcaR/status-before.txt
+?? lean/AngularDensityAssembly.lean
+?? lean/AngularMeasure.lean
+?? lean/AxialDiskSlicing.lean
+?? lean/AxialVolumeExact.lean
+?? lean/Chronos/Analytic/BaselClosure.lean
+?? lean/Chronos/Analytic/DiagonalMomentAlgebra.lean
+?? lean/Chronos/Analytic/DiagonalSeries.lean
+?? lean/Chronos/Analytic/FiniteRemainder.lean
+?? lean/Chronos/Analytic/GeneralMomentDecomposition.lean
+?? lean/Chronos/Analytic/GeneralMomentExact.lean
+?? lean/Chronos/Analytic/GeneralMomentIntegrability.lean
+?? lean/Chronos/Analytic/HarmonicTailLimit.lean
+?? lean/Chronos/Analytic/KernelDomain.lean
+?? lean/Chronos/Analytic/KernelExactIntegral.lean
+?? lean/Chronos/Analytic/KernelIntegrability.lean
+?? lean/Chronos/Analytic/KernelSeriesAE.lean
+?? lean/Chronos/Analytic/KernelTonelli.lean
+?? lean/Chronos/Analytic/LogDefiniteIntegral.lean
+?? lean/Chronos/Analytic/LogPrimitive.lean
+?? lean/Chronos/Analytic/MonomialLIntegral.lean
+?? lean/Chronos/Analytic/MonomialTelescoping.lean
+?? lean/Chronos/Analytic/OffDiagonalFractions.lean
+?? lean/Chronos/Analytic/OffDiagonalSeries.lean
+?? lean/Chronos/Analytic/OpenSquareAE.lean
+?? lean/Chronos/Analytic/PhysicalKernelIdentity.lean
+?? lean/Chronos/Analytic/PhysicalMeasureSubstitution.lean
+?? lean/Chronos/Analytic/PhysicalPolynomialFTC.lean
+?? lean/Chronos/Analytic/PhysicalSubstitutionDerivatives.lean
+?? lean/Chronos/Analytic/PhysicalSubstitutionDomain.lean
+?? lean/Chronos/Analytic/PhysicalWeightedTransformation.lean
+?? lean/Chronos/Analytic/PointwiseKernelSeries.lean
+?? lean/Chronos/Analytic/ProbabilityAssemblyAlgebra.lean
+?? lean/Chronos/Analytic/ProductMonomialIntegral.lean
+?? lean/Chronos/Analytic/RationalKernelArithmetic.lean
+?? lean/Chronos/Analytic/RationalKernelExact.lean
+?? lean/Chronos/Analytic/RationalKernelIntegrability.lean
+?? lean/Chronos/Analytic/SquarePowerIntegrable.lean
+?? lean/Chronos/Analytic/UnitPowerIntegral.lean
+?? lean/CommonFutureVolume.lean
+?? lean/CoordinateBridge.lean
+?? lean/DimensionIntegrated.lean
+?? lean/EncodingClosure.lean
+?? lean/EncodingCompleteness.lean
+?? lean/EncodingDigits.lean
+?? lean/ExplicitSpacelikeIntegral.lean
+?? lean/FinalExactClosure.lean
+?? lean/FiniteFourEventEncoding.lean
+?? lean/FiniteObservableEquivalence.lean
+?? lean/FiniteProbabilityIdentity.lean
+?? lean/FinitePushforward.lean
+?? lean/FourEventCount.lean
+?? lean/FourEventEncoding.lean
+?? lean/GeneralTimeReversal.lean
+?? lean/InvariantVolume.lean
+?? lean/JointRapidityMeasure.lean
+?? lean/LensTransport.lean
+?? lean/LorentzBase.lean
+?? lean/MinkowskiMotif.lean
+?? lean/NullRapidityMeasure.lean
+?? lean/ObjectiveStatistics.lean
+?? lean/ObservableTransport.lean
+?? lean/PhysicalAffineAngularAssembly.lean
+?? lean/PhysicalAnchoredMotifs.lean
+?? lean/PhysicalAngularIntegral.lean
+?? lean/PhysicalAngularRapidity.lean
+?? lean/PhysicalAngularTransport.lean
+?? lean/PhysicalBipartiteExact.lean
+?? lean/PhysicalBipartiteMoment.lean
+?? lean/PhysicalComparableAssembly.lean
+?? lean/PhysicalComparableExact.lean
+?? lean/PhysicalComparableSplit.lean
+?? lean/PhysicalDomainClosure.lean
+?? lean/PhysicalElementaryMoments.lean
+?? lean/PhysicalElementaryMotifs.lean
+?? lean/PhysicalEventExpectation.lean
+?? lean/PhysicalExchangeSymmetry.lean
+?? lean/PhysicalExchangeability.lean
+?? lean/PhysicalExpectation.lean
+?? lean/PhysicalFinalAngularDomain.lean
+?? lean/PhysicalFinalMotifs.lean
+?? lean/PhysicalFinalProbability.lean
+?? lean/PhysicalFinalScalar.lean
+?? lean/PhysicalFourEvent.lean
+?? lean/PhysicalHomogeneity.lean
+?? lean/PhysicalIntegralTransport.lean
+?? lean/PhysicalInverseRapidity.lean
+?? lean/PhysicalJointAssembly.lean
+?? lean/PhysicalLensMass.lean
+?? lean/PhysicalMixedMoments.lean
+?? lean/PhysicalMomentsBase.lean
+?? lean/PhysicalMotifDecomposition.lean
+?? lean/PhysicalMotifMeasure.lean
+?? lean/PhysicalNAngularExact.lean
+?? lean/PhysicalNDomainAssembly.lean
+?? lean/PhysicalNExact.lean
+?? lean/PhysicalNJointTransport.lean
+?? lean/PhysicalNMotif.lean
+?? lean/PhysicalNPartialDomain.lean
+?? lean/PhysicalNestedMoments.lean
+?? lean/PhysicalNestedMotifExact.lean
+?? lean/PhysicalNormalization.lean
+?? lean/PhysicalNormalizedNullMoment.lean
+?? lean/PhysicalNullBoundary.lean
+?? lean/PhysicalOrderedDomain.lean
+?? lean/PhysicalPastMomentClosure.lean
+?? lean/PhysicalPositiveTransport.lean
+?? lean/PhysicalProbabilityAssembly.lean
+?? lean/PhysicalRadialAssembly.lean
+?? lean/PhysicalRadialScaleClosure.lean
+?? lean/PhysicalRapidityKernel.lean
+?? lean/PhysicalRapidityMeasure.lean
+?? lean/PhysicalReducedMass.lean
+?? lean/PhysicalSubdiamondTransport.lean
+?? lean/PhysicalSymmetryScale.lean
+?? lean/PhysicalTonelliSeparation.lean
+?? lean/PhysicalTriangularAssembly.lean
+?? lean/PhysicalTriangularExact.lean
+?? lean/PhysicalVolumeClosure.lean
+?? lean/PhysicalWeightedIntegral.lean
+?? lean/PosetBlocks.lean
+?? lean/ProbabilityExpectation.lean
+?? lean/ProductTransport.lean
+?? lean/RelationEncoding.lean
+?? lean/RelationTransport.lean
+?? lean/RelativeRapidityMeasure.lean
+?? lean/SingleEventMeasure.lean
+?? lean/SpacelikeFrame.lean
+?? lean/SpacelikeMomentReduction.lean
+?? lean/UnifiedClosure.lean
+?? lean/UnifiedExactPhysical.lean
+?? lean/WeightedObservableTransport.lean
+?? research/event_first/priority_20261126/README.md
+?? research/event_first/priority_20261126/SHA256SUMS
+?? research/event_first/priority_20261126/general_receipt.txt
+?? research/event_first/priority_20261126/lean_certificate/PrefixCovariance.lean
+?? research/event_first/priority_20261126/lean_certificate/SHA256SUMS
+?? research/event_first/priority_20261126/lean_certificate/VERIFICATION.json
+?? research/event_first/priority_20261126/lean_certificate/lake-manifest.json
+?? research/event_first/priority_20261126/lean_certificate/lean-toolchain
+?? research/event_first/priority_20261126/manuscript.tex
+?? research/event_first/priority_20261126/original_certificate.md
+?? research/event_first/priority_20261126/original_receipt.txt
+?? research/event_first/priority_20261126/verify_general.py
+?? research/event_first/priority_20261126/verify_original.py

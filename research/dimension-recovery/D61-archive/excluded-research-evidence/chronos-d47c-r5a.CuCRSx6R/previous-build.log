@@ -1,0 +1,28 @@
+/Volumes/ResearchSSD/Research/chronos-d47c-r5.KCPT5lBO/GenericAudit.lean:105:6: warning: 'exact continuous_inner ℝ' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Volumes/ResearchSSD/Research/chronos-d47c-r5.KCPT5lBO/GenericAudit.lean:105:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Volumes/ResearchSSD/Research/chronos-d47c-r5.KCPT5lBO/GenericAudit.lean:183:13: error: Application type mismatch: The argument
+  hpair
+has type
+  ContinuousAt.{max u_1 u_2, max u_4 u_3} (fun z => (G z.1, v z.2)) w
+but is expected to have type
+  ContinuousAt.{u_4, max u_3 u_4} (Prod.mk (G w.1)) (v w.2)
+in the application
+  ContinuousAt.comp hQ0 hpair
+'Chronos.DimensionMetricMeasurability.matrix_action_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.velocity_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricMeasurability.quadratic_form_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.metric_density_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.open_joint_constraint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

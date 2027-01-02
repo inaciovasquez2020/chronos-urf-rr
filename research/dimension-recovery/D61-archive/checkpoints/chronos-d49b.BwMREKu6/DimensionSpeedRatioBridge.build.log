@@ -1,0 +1,3 @@
+Try this:
+  [apply] exact cone_speed_ratio a ha ha1
+'Chronos.DimensionSpeedRatioBridge.metric_speed_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

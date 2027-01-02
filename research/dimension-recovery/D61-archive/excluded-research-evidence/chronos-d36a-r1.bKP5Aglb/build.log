@@ -1,0 +1,7 @@
+'Chronos.DimensionEuclideanTransport.coordinates_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionEuclideanTransport.coordinates_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionEuclideanTransport.central_axial_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionEuclideanTransport.euclideanOverlap_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionEuclideanTransport.euclideanOverlap_antitone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

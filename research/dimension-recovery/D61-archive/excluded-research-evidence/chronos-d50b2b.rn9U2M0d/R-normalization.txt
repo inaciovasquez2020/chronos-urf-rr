@@ -1,0 +1,59 @@
+
+=== /Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/GeneralTimeReversal.lean:520 ===
+end
+end Chronos.GeneralRadial
+
+
+
+namespace Chronos.DimensionMoments
+
+noncomputable section
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 5000000
+
+def R (x : ℝ) : ℝ :=
+  Real.Gamma (x + 1) * Real.Gamma (x / 2) /
+    (2 * Real.Gamma (3 * x / 2))
+
+def M (x : ℝ) : ℝ :=
+  Real.Gamma x * Real.Gamma (x + 1) /
+    (3 * Real.Gamma (2 * x))
+
+def rStep (x : ℝ) : ℝ :=
+  4 * (x + 1) * (x + 2) /
+    (3 * (3 * x + 2) * (3 * x + 4))
+
+def mStep (x : ℝ) : ℝ :=
+  (x + 1) / (2 * (2 * x + 1))
+
+theorem gamma_two (x : ℝ) (hx : 0 < x) :
+
+=== /Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/LorentzBase.lean:969 ===
+open Chronos.MinkowskiDiamond
+
+variable {E : Type*}
+variable [NormedAddCommGroup E]
+variable [InnerProductSpace ℝ E]
+
+noncomputable def L (w : E) :
+    (ℝ × E) →ₗ[ℝ] (ℝ × E) where
+  toFun := B w
+  map_add' := B_add w
+  map_smul' := B_smul w
+
+def R : (ℝ × E) →ₗ[ℝ] (ℝ × E) where
+  toFun := fun p => (p.1,-p.2)
+  map_add' := by
+    intro p q
+    apply Prod.ext <;> simp [add_comm]
+  map_smul' := by
+    intro c p
+    apply Prod.ext <;> simp
+
+theorem reflection_square :
+    (R (E := E)).comp R = LinearMap.id := by
+  apply LinearMap.ext
+  intro p
+  change (p.1,-(-p.2)) = p
+  simp

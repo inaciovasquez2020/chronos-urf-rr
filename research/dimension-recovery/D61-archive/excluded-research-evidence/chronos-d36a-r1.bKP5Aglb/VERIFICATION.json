@@ -1,0 +1,15 @@
+{
+  "stage": "D36A-R1",
+  "build": "PASS",
+  "repair": "Explicit WithLp type arguments",
+  "theorem_statements_unchanged": true,
+  "axiom_audits": 5,
+  "L2_volume_transport": "LEAN_VERIFIED",
+  "L2_norm_identity": "LEAN_VERIFIED",
+  "transported_overlap_antitone": "LEAN_VERIFIED",
+  "arbitrary_direction_transport": "OPEN",
+  "radial_probability_bridge": "OPEN",
+  "geometric_bridge": "OPEN",
+  "repository_mutation": "NONE",
+  "head": "5acc6d15a326a8e350f63ed1063518a016d32263"
+}

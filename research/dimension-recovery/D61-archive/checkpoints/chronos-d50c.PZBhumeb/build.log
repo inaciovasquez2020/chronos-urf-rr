@@ -1,0 +1,13 @@
+Chronos.DimensionMoments.r_four : R 4 = 1 / 10
+@[reducible] def Chronos.DimensionMetricDensity.Vec : ℕ → Type :=
+fun d => EuclideanSpace ℝ (Fin d)
+def Chronos.DimensionMetricVolumeBudget.distortion : ℝ → ℝ :=
+fun a => (1 - a) / (1 + a)
+/Volumes/ResearchSSD/Research/chronos-d50c.PZBhumeb/DimensionMetricRecovery.lean:71:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Chronos.DimensionMetricRecovery.sharp_budget_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricRecovery.metric_score_four_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricRecovery.recover_actual_metric_dimension4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

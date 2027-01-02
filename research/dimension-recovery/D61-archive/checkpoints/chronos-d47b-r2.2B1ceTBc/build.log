@@ -1,0 +1,6 @@
+'Chronos.DimensionDiamondOpenness.uniform_open_admissibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionDiamondOpenness.shifted_data_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionDiamondOpenness.shifted_data_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionDiamondOpenness.chart_before_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionDiamondOpenness.chart_diamond_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionDiamondOpenness.chart_diamond_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]

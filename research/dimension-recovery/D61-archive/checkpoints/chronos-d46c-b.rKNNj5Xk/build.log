@@ -1,0 +1,13 @@
+/Volumes/ResearchSSD/Research/chronos-d46c-b.rKNNj5Xk/DimensionMetricIntegrated.lean:51:5: warning: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Chronos.DimensionMetricIntegrated.metric_speeds_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricIntegrated.lower_density_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricIntegrated.density_envelope_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricIntegrated.metric_field_density_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricIntegrated.metric_coordinate_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricIntegrated.integrated_envelope_distortion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

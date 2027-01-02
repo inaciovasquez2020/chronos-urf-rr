@@ -1,0 +1,7 @@
+'Chronos.DimensionChartScoreTransfer.slot_fin' depends on axioms: [propext]
+'Chronos.DimensionChartScoreTransfer.chart_code_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionChartScoreTransfer.pair_test_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionChartScoreTransfer.outer_chart_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionChartScoreTransfer.outer_chart_score_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

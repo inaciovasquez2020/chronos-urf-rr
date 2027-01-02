@@ -1,0 +1,8 @@
+/Volumes/ResearchSSD/Research/chronos-d46a.wohpQI7N/DimensionGeometricVolume.lean:51:8: warning: `mul_le_mul_right'` has been deprecated: Use `mul_le_mul_left` instead
+'Chronos.DimensionGeometricVolume.reference_cross_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionGeometricVolume.reference_volume_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionGeometricVolume.curved_volume_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionGeometricVolume.curved_volume_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionGeometricVolume.curved_volume_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

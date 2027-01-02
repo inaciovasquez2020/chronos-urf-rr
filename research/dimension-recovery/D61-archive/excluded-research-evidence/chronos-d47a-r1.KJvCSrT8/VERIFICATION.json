@@ -1,0 +1,43 @@
+{
+  "stage": "D47A-R1",
+  "build": "PASS",
+  "axiom_audit": "PASS",
+  "theorems": {
+    "Chronos.DimensionEndpointStability.admissible_path_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionEndpointStability.endpoint_shift_values": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionEndpointStability.endpoint_shift_derivative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionEndpointStability.velocity_shift_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionEndpointStability.shifted_chart_before": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionEndpointStability.chart_diamond_subset_chart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unique_new_audits": 6,
+  "cumulative_audits": 153,
+  "endpoint_deformation": "LEAN_VERIFIED",
+  "diamond_subset_chart": "LEAN_VERIFIED",
+  "uniform_admissibility": "OPEN",
+  "diamond_measurability": "OPEN"
+}

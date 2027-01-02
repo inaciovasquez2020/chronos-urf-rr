@@ -1,0 +1,43 @@
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransfer.lean:90:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionScoreTransfer.liftPair_measurable`:
+  [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedAddCommGroup
+  E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransfer.lean:105:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionScoreTransfer.liftPair_mass`:
+  [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedAddCommGroup
+  E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransfer.lean:156:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionScoreTransfer.pointwise_score_transfer`:
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Chronos.DimensionScoreTransfer.prefix_le_extension' depends on axioms: [propext, Quot.sound]
+'Chronos.DimensionScoreTransfer.front_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.finite_score_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.real_union_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.liftPair_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.badSet_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.liftPair_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.badSet_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.pointwise_score_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.score_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionScoreTransfer.physical_score_stability' depends on axioms: [propext, Classical.choice, Quot.sound]

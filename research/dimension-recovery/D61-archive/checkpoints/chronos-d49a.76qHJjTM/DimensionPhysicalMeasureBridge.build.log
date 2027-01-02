@@ -1,0 +1,6 @@
+'Chronos.DimensionPhysicalMeasureBridge.weightedMeasure_eq_rawVolume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPhysicalMeasureBridge.normalized_weightedMeasure_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
