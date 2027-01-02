@@ -1,0 +1,12 @@
+./DimensionIdentification.lean: OK
+./DimensionIntegrated.lean: OK
+./DimensionPhysicalReversal.lean: OK
+./DimensionPhysicalTail.lean: OK
+./DimensionRareEvent.lean: OK
+./DimensionScoreBounds.lean: OK
+./FourEventEncoding.lean: OK
+./head-after.txt: OK
+./head-before.txt: OK
+./status-after.txt: OK
+./status-before.txt: OK
+inspection.log: OK

@@ -1,0 +1,18 @@
+{
+  "valid_posets": 219,
+  "inclusions": 3221,
+  "monotonicity_violations": 408,
+  "positive_to_zero": 312,
+  "sharp_positive_floor": "1/6",
+  "dimensions": [
+    2,
+    256
+  ],
+  "states": 49674,
+  "arithmetic": "EXACT_RATIONAL",
+  "moment_identities": "PASS",
+  "uniform_lower_bound": "PASS",
+  "rational_stability_threshold": "PASS",
+  "lean_verification": "NOT_RUN",
+  "physical_recovery": "CONDITIONAL"
+}

@@ -1,0 +1,61 @@
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:66:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsProbabilityMeasure m
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:66:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * 1
+in the target expression
+  1 ≤ U * b Set.univ
+
+X : Type u_1
+inst✝² : MeasurableSpace X
+m a b : Measure X
+inst✝¹ : IsProbabilityMeasure a
+inst✝ : IsProbabilityMeasure b
+L U : ℝ≥0∞
+hL : L ≠ 0
+hU : U ≠ ∞
+hlo : L • a ≤ m
+hhi : m ≤ U • b
+hmL : L ≤ m Set.univ
+h : 1 ≤ U * b Set.univ
+⊢ m Set.univ ≤ U
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:124:8: error: Tactic `rfl` failed: equality lhs
+  U * (L⁻¹ * ((m Set.univ)⁻¹ * m S))
+is not definitionally equal to rhs
+  U * ((m Set.univ)⁻¹ * (L⁻¹ * m S))
+
+X : Type u_1
+inst✝² : MeasurableSpace X
+m a b : Measure X
+inst✝¹ : IsProbabilityMeasure a
+inst✝ : IsProbabilityMeasure b
+L U : ℝ≥0∞
+hL : L ≠ 0
+hU : U ≠ ∞
+hlo : L • a ≤ m
+hhi : m ≤ U • b
+hmL : L ≤ m Set.univ
+hmU : m Set.univ ≤ U
+hm0 : m Set.univ ≠ 0
+hmt : m Set.univ ≠ ∞
+hLt : L ≠ ∞
+S : Set X
+hs : L * a S ≤ m S
+⊢ U * (L⁻¹ * ((m Set.univ)⁻¹ * m S)) = U * ((m Set.univ)⁻¹ * (L⁻¹ * m S))
+'Chronos.DimensionNormalizedVolume.smul_measure_mono_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionNormalizedVolume.normalize_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionNormalizedVolume.restore_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionNormalizedVolume.normalized_sandwich' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionNormalizedVolume.raw_density_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionNormalizedVolume.normalized_density_sandwich' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionNormalizedVolume.chart_measure_domination' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

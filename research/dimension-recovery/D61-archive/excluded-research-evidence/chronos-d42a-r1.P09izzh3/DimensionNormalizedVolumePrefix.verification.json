@@ -1,0 +1,13 @@
+{
+  "module": "DimensionNormalizedVolumePrefix",
+  "build": "PASS",
+  "axiom_audits": {
+    "Chronos.DimensionNormalizedVolume.upper_mass_rewrite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "theorem_count": 1,
+  "timeout_seconds": 300
+}

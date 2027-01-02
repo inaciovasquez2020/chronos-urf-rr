@@ -1,0 +1,48 @@
+{
+  "module": "DimensionMeasureDominance",
+  "build": "PASS",
+  "axiom_audits": {
+    "Chronos.DimensionMeasureDominance.product_mono_local": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMeasureDominance.pair_domination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMeasureDominance.unpack4_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMeasureDominance.unpack_pack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMeasureDominance.four_pushforward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMeasureDominance.four_domination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMeasureDominance.pair_real_domination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMeasureDominance.four_integral_domination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "theorem_count": 8,
+  "timeout_seconds": 300
+}

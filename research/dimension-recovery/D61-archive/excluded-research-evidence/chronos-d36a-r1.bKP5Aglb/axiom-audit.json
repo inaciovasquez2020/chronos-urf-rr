@@ -1,0 +1,27 @@
+{
+  "coordinates_preserving": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "coordinates_norm_sq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "central_axial_norm_sq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "euclideanOverlap_volume": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "euclideanOverlap_antitone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

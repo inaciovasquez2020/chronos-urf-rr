@@ -1,0 +1,55 @@
+{
+  "D47C_R6": "LEAN_VERIFIED",
+  "new_axiom_audits": 8,
+  "cumulative_axiom_audits": 167,
+  "metric_admissibility_openness": "LEAN_VERIFIED",
+  "metric_diamond_openness": "LEAN_VERIFIED",
+  "metric_diamond_measurability": "LEAN_VERIFIED",
+  "metric_density_continuity": "LEAN_VERIFIED",
+  "theorem_statements_changed": false,
+  "new_assumptions": false,
+  "axioms": {
+    "Chronos.DimensionMetricMeasurability.matrix_action_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.velocity_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.quadratic_form_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.metric_density_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.metric_admissibility_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.metric_diamond_isOpen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.metric_diamond_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.open_joint_constraint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "normalized_physical_measure": "OPEN",
+  "full_physical_dimension_identification": "OPEN"
+}

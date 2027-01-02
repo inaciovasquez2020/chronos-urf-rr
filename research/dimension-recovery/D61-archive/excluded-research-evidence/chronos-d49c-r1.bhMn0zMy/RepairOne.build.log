@@ -1,0 +1,9 @@
+'Chronos.DimensionReferenceProbabilityTransport.dilation_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionReferenceProbabilityTransport.raw_reference_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionReferenceProbabilityTransport.reference_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

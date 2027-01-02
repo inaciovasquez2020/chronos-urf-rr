@@ -1,0 +1,10 @@
+Chronos.DimensionPhysicalTail.p (d : ℕ) : ℝ
+Chronos.DimensionDecoder.DimensionCandidate (D : ℕ) (y : ℝ) (d : ℕ) : Prop
+Chronos.DimensionDecoder.recoverDimension_correct (D d : ℕ) (y : ℝ) (hd : DimensionCandidate D y d) :
+  recoverDimension D y = some d
+'Chronos.DimensionDecoder.recoverDimension_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPerturbedDecoder.recover_under_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPerturbedDecoder.recover_under_linear_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPerturbedDecoder.recover_under_316_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

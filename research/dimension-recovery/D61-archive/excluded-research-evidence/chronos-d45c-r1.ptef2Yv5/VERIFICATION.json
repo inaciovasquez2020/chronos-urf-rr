@@ -1,0 +1,45 @@
+{
+  "stage": "D45C-R1",
+  "build": "PASS",
+  "axiom_audit": "PASS",
+  "theorems": {
+    "Chronos.DimensionReferenceVolume.inverse_preimage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionReferenceVolume.inverse_det_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionReferenceVolume.inverse_det_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionReferenceVolume.reference_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionReferenceVolume.exact_reference_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionReferenceVolume.reference_volume_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionReferenceVolume.reference_volume_finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "unique_new_audits": 7,
+  "cumulative_audits": 130,
+  "global_dimension_identification": "OPEN"
+}

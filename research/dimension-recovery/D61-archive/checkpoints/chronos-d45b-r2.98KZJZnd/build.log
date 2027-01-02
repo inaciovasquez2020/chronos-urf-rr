@@ -1,0 +1,7 @@
+'Chronos.DimensionReferenceDilation.dilation_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceDilation.dilation_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceDilation.dilation_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceDilation.reference_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceDilation.reference_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceDilation.dilationLinear_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceDilation.dilation_det' depends on axioms: [propext, Classical.choice, Quot.sound]

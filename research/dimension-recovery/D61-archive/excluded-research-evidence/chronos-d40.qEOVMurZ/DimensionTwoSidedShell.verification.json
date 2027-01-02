@@ -1,0 +1,58 @@
+{
+  "module": "DimensionTwoSidedShell",
+  "build": "PASS",
+  "axiom_audits": {
+    "Chronos.DimensionTwoSidedShell.general_strict_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionTwoSidedShell.general_physical_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionTwoSidedShell.directed_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionTwoSidedShell.directed_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionTwoSidedShell.comparable_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionTwoSidedShell.directed_disjoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionTwoSidedShell.comparability_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionTwoSidedShell.physical_shell_R": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionTwoSidedShell.pairTest_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionTwoSidedShell.expanded_shell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "theorem_count": 10,
+  "timeout_seconds": 300
+}

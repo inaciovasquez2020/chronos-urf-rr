@@ -1,0 +1,1649 @@
+
+=== /Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransfer.lean ===
+import DimensionTwoSidedShell
+import DimensionMarginals
+import PhysicalExpectation
+import Mathlib.Tactic
+
+noncomputable section
+
+open MeasureTheory Set
+open scoped ENNReal BigOperators
+
+namespace Chronos.DimensionScoreTransfer
+
+open Chronos.DimensionBridge
+open Chronos.DimensionFinite
+open Chronos.DimensionEncoding
+open Chronos.DimensionMarginals
+open Chronos.PhysicalFourEvent
+open Chronos.PhysicalExpectation
+open Chronos.GeneralDirectedMotifs
+
+theorem prefix_le_extension (r : Rel) :
+    prefixCount r ≤ extensionCount r := by
+  unfold prefixCount extensionCount
+  have he :
+      orders.filter (fun p => compatible r p && r p.a p.b) =
+        (orders.filter (compatible r)).filter
+          (fun p => r p.a p.b) := by
+    simp [List.filter_filter,Bool.and_comm]
+  rw [he]
+  exact List.length_filter_le _ _
+
+theorem front_bounds (k : Code) :
+    0 ≤ front k ∧ front k ≤ 1 := by
+  unfold front
+  constructor
+  · positivity
+  · by_cases he : extensionCount (decode k.val) = 0
+    · simp [he]
+    · have hp :
+          0 < (extensionCount (decode k.val) : ℝ) := by
+        exact_mod_cast Nat.pos_of_ne_zero he
+      apply (div_le_iff₀ hp).2
+      rw [one_mul]
+      exact_mod_cast prefix_le_extension (decode k.val)
+
+theorem finite_score_integrable
+    {Ω : Type*} [MeasurableSpace Ω]
+    (m : Measure Ω) [IsFiniteMeasure m]
+    (c : Ω → Code) (hc : Measurable c) :
+    Integrable (fun x => front (c x)) m := by
+  apply (integrable_const (1 : ℝ)).mono'
+    ((measurable_of_countable front).comp hc).aestronglyMeasurable
+  filter_upwards [] with x
+  change ‖front (c x)‖ ≤ 1
+  rw [Real.norm_eq_abs,abs_of_nonneg (front_bounds (c x)).1]
+  exact (front_bounds (c x)).2
+
+theorem real_union_le
+    {Ω : Type*} [MeasurableSpace Ω]
+    (m : Measure Ω) [IsFiniteMeasure m]
+    (A B : Set Ω) :
+    (m (A ∪ B)).toReal ≤ (m A).toReal + (m B).toReal := by
+  have ha : m A ≠ ⊤ := measure_ne_top _ _
+  have hb : m B ≠ ⊤ := measure_ne_top _ _
+  have ht : m A + m B ≠ ⊤ :=
+    ENNReal.add_ne_top.mpr ⟨ha,hb⟩
+  have h := ENNReal.toReal_mono ht
+    (measure_union_le (μ := m) A B)
+  rw [ENNReal.toReal_add ha hb] at h
+  exact h
+
+variable {E : Type*}
+    [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    [ProperSpace E]
+    [MeasurableSpace E]
+    [BorelSpace E]
+
+def liftPair (S : Set ((ℝ × E) × (ℝ × E)))
+    (i j : Fin 4) : Set (Sample E) :=
+  (fun x : Sample E => (x i,x j)) ⁻¹' S
+
+def badSet (S : Set ((ℝ × E) × (ℝ × E))) :
+    Set (Sample E) :=
+  ((((liftPair S 0 1 ∪ liftPair S 0 2) ∪
+      liftPair S 0 3) ∪ liftPair S 1 2) ∪
+      liftPair S 1 3) ∪ liftPair S 2 3
+
+theorem liftPair_measurable
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S) (i j : Fin 4) :
+    MeasurableSet (liftPair S i j) := by
+  exact ((measurable_pi_apply i).prodMk
+    (measurable_pi_apply j)) hS
+
+theorem badSet_measurable
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S) :
+    MeasurableSet (badSet S) := by
+  have hm := liftPair_measurable S hS
+  exact (((((hm 0 1).union (hm 0 2)).union
+    (hm 0 3)).union (hm 1 2)).union (hm 1 3)).union (hm 2 3)
+
+theorem liftPair_mass
+    (ν : Measure (ℝ × E)) [IsProbabilityMeasure ν]
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S)
+    (i j : Fin 4) (hij : i ≠ j) :
+    (Measure.pi (fun _ : Fin 4 => ν)) (liftPair S i j) =
+      (ν.prod ν) S := by
+  exact (pair_marginal ν i j hij).measure_preimage
+    hS.nullMeasurableSet
+
+theorem badSet_mass
+    (ν : Measure (ℝ × E)) [IsProbabilityMeasure ν]
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S) :
+    ((Measure.pi (fun _ : Fin 4 => ν)) (badSet S)).toReal ≤
+      6 * ((ν.prod ν) S).toReal := by
+  let m := Measure.pi (fun _ : Fin 4 => ν)
+  letI : IsProbabilityMeasure m := by
+    constructor
+    unfold m
+    rw [Measure.pi_univ]
+    simp
+  let A := liftPair S 0 1
+  let B := liftPair S 0 2
+  let C := liftPair S 0 3
+  let D := liftPair S 1 2
+  let F := liftPair S 1 3
+  let G := liftPair S 2 3
+  have hm (i j : Fin 4) (hij : i ≠ j) :
+      (m (liftPair S i j)).toReal = ((ν.prod ν) S).toReal :=
+    congrArg ENNReal.toReal (liftPair_mass ν S hS i j hij)
+  have hA : (m A).toReal = ((ν.prod ν) S).toReal :=
+    hm 0 1 (by decide)
+  have hB : (m B).toReal = ((ν.prod ν) S).toReal :=
+    hm 0 2 (by decide)
+  have hC : (m C).toReal = ((ν.prod ν) S).toReal :=
+    hm 0 3 (by decide)
+  have hD : (m D).toReal = ((ν.prod ν) S).toReal :=
+    hm 1 2 (by decide)
+  have hF : (m F).toReal = ((ν.prod ν) S).toReal :=
+    hm 1 3 (by decide)
+  have hG : (m G).toReal = ((ν.prod ν) S).toReal :=
+    hm 2 3 (by decide)
+  have h₁ := real_union_le m A B
+  have h₂ := real_union_le m (A ∪ B) C
+  have h₃ := real_union_le m ((A ∪ B) ∪ C) D
+  have h₄ := real_union_le m (((A ∪ B) ∪ C) ∪ D) F
+  have h₅ := real_union_le m ((((A ∪ B) ∪ C) ∪ D) ∪ F) G
+  change (m (((((A ∪ B) ∪ C) ∪ D) ∪ F) ∪ G)).toReal ≤ _
+  linarith only [h₁,h₂,h₃,h₄,h₅,hA,hB,hC,hD,hF,hG]
+
+theorem pointwise_score_transfer
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (r : Sample E → Rel)
+    (hgap : ∀ x (i j : Fin 4), i < j →
+      (x i,x j) ∉ S →
+      directedDigit (r x) i.val j.val =
+        directedDigit (physicalRel x) i.val j.val)
+    (x : Sample E) :
+    |front (encode (r x)) - front (physicalCode x)| ≤
+      (badSet S).indicator (fun _ : Sample E => (1 : ℝ)) x := by
+  classical
+  by_cases hb : x ∈ badSet S
+  · rw [Set.indicator_of_mem hb]
+    have ha := front_bounds (encode (r x))
+    have hd := front_bounds (physicalCode x)
+    apply abs_le.mpr
+    constructor <;> linarith [ha.1,ha.2,hd.1,hd.2]
+  · have h01 := hgap x 0 1 (by decide)
+      (by intro h; exact hb (by simp [badSet,liftPair,h]))
+    have h02 := hgap x 0 2 (by decide)
+      (by intro h; exact hb (by simp [badSet,liftPair,h]))
+    have h03 := hgap x 0 3 (by decide)
+      (by intro h; exact hb (by simp [badSet,liftPair,h]))
+    have h12 := hgap x 1 2 (by decide)
+      (by intro h; exact hb (by simp [badSet,liftPair,h]))
+    have h13 := hgap x 1 3 (by decide)
+      (by intro h; exact hb (by simp [badSet,liftPair,h]))
+    have h23 := hgap x 2 3 (by decide)
+      (by intro h; exact hb (by simp [badSet,liftPair,h]))
+    have he : encode (r x) = physicalCode x := by
+      apply Fin.ext
+      simp only [physicalCode,encode]
+      change directedDigit (r x) 0 1 =
+        directedDigit (physicalRel x) 0 1 at h01
+      change directedDigit (r x) 0 2 =
+        directedDigit (physicalRel x) 0 2 at h02
+      change directedDigit (r x) 0 3 =
+        directedDigit (physicalRel x) 0 3 at h03
+      change directedDigit (r x) 1 2 =
+        directedDigit (physicalRel x) 1 2 at h12
+      change directedDigit (r x) 1 3 =
+        directedDigit (physicalRel x) 1 3 at h13
+      change directedDigit (r x) 2 3 =
+        directedDigit (physicalRel x) 2 3 at h23
+      rw [h01,h02,h03,h12,h13,h23]
+    simp [Set.indicator_of_notMem hb,he]
+
+theorem score_stability
+    (ν : Measure (ℝ × E)) [IsProbabilityMeasure ν]
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S)
+    (r : Sample E → Rel)
+    (hr : Measurable (fun x => encode (r x)))
+    (hgap : ∀ x (i j : Fin 4), i < j →
+      (x i,x j) ∉ S →
+      directedDigit (r x) i.val j.val =
+        directedDigit (physicalRel x) i.val j.val) :
+    |(∫ x : Sample E, front (encode (r x))
+        ∂Measure.pi (fun _ : Fin 4 => ν)) -
+      (∫ x : Sample E, front (physicalCode x)
+        ∂Measure.pi (fun _ : Fin 4 => ν))| ≤
+        6 * ((ν.prod ν) S).toReal := by
+  let m := Measure.pi (fun _ : Fin 4 => ν)
+  letI : IsProbabilityMeasure m := by
+    constructor
+    unfold m
+    rw [Measure.pi_univ]
+    simp
+  let f : Sample E → ℝ := fun x => front (encode (r x))
+  let g : Sample E → ℝ := fun x => front (physicalCode x)
+  have hf : Integrable f m :=
+    finite_score_integrable m (fun x => encode (r x)) hr
+  have hg : Integrable g m :=
+    finite_score_integrable m physicalCode physicalCode_measurable
+  have hi :
+      Integrable ((badSet S).indicator
+        (fun _ : Sample E => (1 : ℝ))) m :=
+    (integrable_const (1 : ℝ)).indicator
+      (badSet_measurable S hS)
+  have hd :
+      Integrable (fun x => |f x-g x|) m := by
+    simpa only [Real.norm_eq_abs] using (hf.sub hg).norm
+  change |(∫ x, f x ∂m) - (∫ x, g x ∂m)| ≤ _
+  rw [← integral_sub hf hg]
+  calc
+    _ ≤ ∫ x, |f x-g x| ∂m := by
+      simpa only [Real.norm_eq_abs] using
+        norm_integral_le_integral_norm
+          (μ := m) (fun x => f x-g x)
+    _ ≤ ∫ x, (badSet S).indicator
+        (fun _ : Sample E => (1 : ℝ)) x ∂m :=
+      integral_mono hd hi (pointwise_score_transfer S r hgap)
+    _ = (m (badSet S)).toReal := by
+      rw [integral_indicator_const (1 : ℝ) (badSet_measurable S hS)]
+      simp [Measure.real]
+    _ ≤ _ := badSet_mass ν S hS
+
+theorem physical_score_stability
+    (μ : Measure E) [μ.IsAddHaarMeasure]
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S)
+    (r : Sample E → Rel)
+    (hr : Measurable (fun x => encode (r x)))
+    (hgap : ∀ x (i j : Fin 4), i < j →
+      (x i,x j) ∉ S →
+      directedDigit (r x) i.val j.val =
+        directedDigit (physicalRel x) i.val j.val) :
+    |(∫ x : Sample E, front (encode (r x)) ∂sampleLaw μ) -
+        expectation (physicalFiniteLaw μ) front| ≤
+      6 * (((eventLaw μ).prod (eventLaw μ)) S).toReal := by
+  letI : IsProbabilityMeasure (eventLaw μ) :=
+    eventLaw_probability μ
+  have h := score_stability (eventLaw μ) S hS r hr hgap
+  change
+    |(∫ x : Sample E, front (encode (r x)) ∂sampleLaw μ) -
+      (∫ x : Sample E, front (physicalCode x) ∂sampleLaw μ)| ≤ _ at h
+  rw [physical_expectation μ front] at h
+  exact h
+
+end Chronos.DimensionScoreTransfer
+
+#print axioms Chronos.DimensionScoreTransfer.prefix_le_extension
+#print axioms Chronos.DimensionScoreTransfer.front_bounds
+#print axioms Chronos.DimensionScoreTransfer.finite_score_integrable
+#print axioms Chronos.DimensionScoreTransfer.real_union_le
+#print axioms Chronos.DimensionScoreTransfer.liftPair_measurable
+#print axioms Chronos.DimensionScoreTransfer.badSet_measurable
+#print axioms Chronos.DimensionScoreTransfer.liftPair_mass
+#print axioms Chronos.DimensionScoreTransfer.badSet_mass
+#print axioms Chronos.DimensionScoreTransfer.pointwise_score_transfer
+#print axioms Chronos.DimensionScoreTransfer.score_stability
+#print axioms Chronos.DimensionScoreTransfer.physical_score_stability
+
+
+=== /Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransferPrefix.lean ===
+import DimensionTwoSidedShell
+import DimensionMarginals
+import PhysicalExpectation
+import Mathlib.Tactic
+
+noncomputable section
+
+open MeasureTheory Set
+open scoped ENNReal BigOperators
+
+namespace Chronos.DimensionScoreTransfer
+
+open Chronos.DimensionBridge
+open Chronos.DimensionFinite
+open Chronos.DimensionEncoding
+open Chronos.DimensionMarginals
+open Chronos.PhysicalFourEvent
+open Chronos.PhysicalExpectation
+open Chronos.GeneralDirectedMotifs
+
+theorem prefix_le_extension (r : Rel) :
+    prefixCount r ≤ extensionCount r := by
+  unfold prefixCount extensionCount
+  have he :
+      orders.filter (fun p => compatible r p && r p.a p.b) =
+        (orders.filter (compatible r)).filter
+          (fun p => r p.a p.b) := by
+    simp [List.filter_filter,Bool.and_comm]
+  rw [he]
+  exact List.length_filter_le _ _
+
+theorem front_bounds (k : Code) :
+    0 ≤ front k ∧ front k ≤ 1 := by
+  unfold front
+  constructor
+  · positivity
+  · by_cases he : extensionCount (decode k.val) = 0
+    · simp [he]
+    · have hp :
+          0 < (extensionCount (decode k.val) : ℝ) := by
+        exact_mod_cast Nat.pos_of_ne_zero he
+      apply (div_le_iff₀ hp).2
+      rw [one_mul]
+      exact_mod_cast prefix_le_extension (decode k.val)
+
+theorem finite_score_integrable
+    {Ω : Type*} [MeasurableSpace Ω]
+    (m : Measure Ω) [IsFiniteMeasure m]
+    (c : Ω → Code) (hc : Measurable c) :
+    Integrable (fun x => front (c x)) m := by
+  apply (integrable_const (1 : ℝ)).mono'
+    ((measurable_of_countable front).comp hc).aestronglyMeasurable
+  filter_upwards [] with x
+  change ‖front (c x)‖ ≤ 1
+  rw [Real.norm_eq_abs,abs_of_nonneg (front_bounds (c x)).1]
+  exact (front_bounds (c x)).2
+
+
+end Chronos.DimensionScoreTransfer
+
+#print axioms Chronos.DimensionScoreTransfer.prefix_le_extension
+#print axioms Chronos.DimensionScoreTransfer.front_bounds
+#print axioms Chronos.DimensionScoreTransfer.finite_score_integrable
+
+
+=== /Volumes/ResearchSSD/Research/chronos-d46c-b.rKNNj5Xk/DimensionMetricIntegrated.lean ===
+import DimensionMetricVolumeBudget
+import DimensionMetricCone
+import DimensionMetricDensity
+import DimensionMetricDiamond
+import DimensionVolumeRatio
+import Mathlib
+
+set_option maxHeartbeats 2000000
+
+namespace Chronos.DimensionMetricIntegrated
+
+open Set MeasureTheory MeasureTheory.Measure
+open scoped ENNReal
+
+open Chronos.DimensionMetricDensity
+open Chronos.DimensionMetricCone
+open Chronos.DimensionMetricDiamond
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionReferenceVolume
+open Chronos.DimensionMetricVolumeBudget
+open Chronos.DimensionVolumeRatio
+
+noncomputable section
+
+def lowerDensity (d : ℕ) (a : ℝ) : ℝ :=
+  Real.sqrt ((1-a)^d)
+
+def upperDensity (d : ℕ) (a : ℝ) : ℝ :=
+  Real.sqrt ((1+a)^d)
+
+theorem metric_speeds_positive
+    (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) :
+    0 < innerSpeed a ∧ 0 < outerSpeed a := by
+  constructor
+  · unfold innerSpeed
+    exact Real.sqrt_pos.mpr
+      (div_pos (by linarith) (by linarith))
+  · unfold outerSpeed
+    exact Real.sqrt_pos.mpr
+      (div_pos (by linarith) (by linarith))
+
+theorem lower_density_positive
+    (d : ℕ) (a : ℝ) (ha1 : a < 1) :
+    0 < lowerDensity d a := by
+  unfold lowerDensity
+  exact Real.sqrt_pos.mpr
+    (pow_pos (by linarith) d)
+
+theorem density_envelope_ratio
+    (d : ℕ) (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1) :
+    ENNReal.ofReal (upperDensity d a) /
+      ENNReal.ofReal (lowerDensity d a) =
+    ENNReal.ofReal
+      (upperDensity d a / lowerDensity d a) := by
+  exact
+    (ENNReal.ofReal_div_of_pos
+      (lower_density_positive d a ha1)).symm
+
+theorem metric_field_density_envelope
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+    (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a * ‖w‖) :
+    ∀ z ∈ U,
+      lowerDensity (n+1) a ≤ metricDensity (G z) ∧
+      metricDensity (G z) ≤ upperDensity (n+1) a := by
+  intro z hz
+  exact metric_density_band
+    (hSymm z hz) a ha ha1 (hpert z hz)
+
+section Geometry
+
+variable {n : ℕ}
+
+variable (μ : Measure (ℝ × Vec n))
+  [IsAddHaarMeasure μ]
+
+theorem metric_coordinate_ratio
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hp : (0,0) ∈ U)
+    (hq : (1,0) ∈ U)
+    (hcontain : speedDiamond (innerSpeed a) ⊆ U)
+    (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a * ‖w‖) :
+    μ (chartDiamond U (metricTimelike G)) /
+      μ (speedDiamond (innerSpeed a)) ≤
+    ENNReal.ofReal (1 / (distortion a)^n) := by
+  have hs := metric_speeds_positive a ha ha1
+
+  have hD :=
+    metric_diamond_sandwich
+      U G a ha ha1 hU hp hq hcontain hSymm hpert
+
+  have hr :
+      innerSpeed a / outerSpeed a = distortion a :=
+    cone_speed_ratio a ha ha1
+
+  have hv :=
+    metric_curved_volume_ratio
+      μ (chartDiamond U (metricTimelike G))
+      a (innerSpeed a) (outerSpeed a)
+      ha ha1 hs.1 hs.2 hr hD.1 hD.2
+
+  simpa [Vec] using hv
+
+theorem integrated_envelope_distortion
+    (hn : 1 ≤ n)
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hp : (0,0) ∈ U)
+    (hq : (1,0) ∈ U)
+    (hcontain : speedDiamond (innerSpeed a) ⊆ U)
+    (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a * ‖w‖) :
+    ∃ k : ℝ,
+      1 ≤ k ∧
+      k^2 = 1 / (distortion a)^(3*(n+1)-2) ∧
+      (ENNReal.ofReal (upperDensity (n+1) a) *
+        μ (chartDiamond U (metricTimelike G))) /
+      (ENNReal.ofReal (lowerDensity (n+1) a) *
+        μ (speedDiamond (innerSpeed a))) ≤
+      ENNReal.ofReal k := by
+
+  have hρ := distortion_positive a ha ha1
+  have hρ1 := distortion_le_one a ha
+
+  obtain ⟨k, hk, hk2⟩ :=
+    comparison_constant (n+1) (distortion a) hρ hρ1
+
+  have hd : 2 ≤ n+1 := by omega
+
+  have hs := metric_speeds_positive a ha ha1
+
+  have hm := lower_density_positive (n+1) a ha1
+
+  have hmplus : 0 ≤ upperDensity (n+1) a := by
+    unfold upperDensity
+    exact Real.sqrt_nonneg _
+
+  have hden0 :
+      ENNReal.ofReal (lowerDensity (n+1) a) ≠ 0 := by
+    exact ne_of_gt (ENNReal.ofReal_pos.mpr hm)
+
+  have hdenT :
+      ENNReal.ofReal (lowerDensity (n+1) a) ≠ ⊤ :=
+    ENNReal.ofReal_ne_top
+
+  have hA :
+      0 ≤ upperDensity (n+1) a /
+        lowerDensity (n+1) a :=
+    div_nonneg hmplus hm.le
+
+  have hB : 0 ≤ 1 / (distortion a)^n :=
+    div_nonneg zero_le_one (pow_nonneg hρ.le _)
+
+  have hA2 :
+      (upperDensity (n+1) a /
+        lowerDensity (n+1) a)^2 ≤
+        1 / (distortion a)^(n+1) := by
+    exact le_of_eq
+      (exact_density_ratio (n+1) a ha ha1)
+
+  have hBn :
+      1 / (distortion a)^n ≤
+        1 / (distortion a)^(n+1-1) := by
+    simp
+
+  have hD :
+      ENNReal.ofReal (upperDensity (n+1) a) /
+        ENNReal.ofReal (lowerDensity (n+1) a) ≤
+      ENNReal.ofReal
+        (upperDensity (n+1) a /
+          lowerDensity (n+1) a) :=
+    le_of_eq (density_envelope_ratio (n+1) a ha ha1)
+
+  have hV :=
+    metric_coordinate_ratio
+      μ U G a ha ha1 hU hp hq hcontain hSymm hpert
+
+  refine ⟨k, hk, hk2, ?_⟩
+
+  exact dimension_density_ratio_budget
+    (n+1) hd (distortion a) k
+    (upperDensity (n+1) a / lowerDensity (n+1) a)
+    (1 / (distortion a)^n)
+    hρ hk hA hB hk2 hA2 hBn
+    (ENNReal.ofReal (lowerDensity (n+1) a))
+    (ENNReal.ofReal (upperDensity (n+1) a))
+    (μ (speedDiamond (innerSpeed a)))
+    (μ (chartDiamond U (metricTimelike G)))
+    hden0 hdenT hD hV
+
+end Geometry
+end
+end Chronos.DimensionMetricIntegrated
+
+#print axioms Chronos.DimensionMetricIntegrated.metric_speeds_positive
+#print axioms Chronos.DimensionMetricIntegrated.lower_density_positive
+#print axioms Chronos.DimensionMetricIntegrated.density_envelope_ratio
+#print axioms Chronos.DimensionMetricIntegrated.metric_field_density_envelope
+#print axioms Chronos.DimensionMetricIntegrated.metric_coordinate_ratio
+#print axioms Chronos.DimensionMetricIntegrated.integrated_envelope_distortion
+
+
+=== /Volumes/ResearchSSD/Research/chronos-d48b-r2.ZERwbXKo/DimensionNormalizedPhysicalMeasure.lean ===
+import DimensionPhysicalNormalizationCore
+import DimensionPhysicalMeasure
+import DimensionGeometricVolume
+
+open Set MeasureTheory
+open scoped ENNReal
+
+open Chronos.DimensionMetricDensity
+open Chronos.DimensionMetricDiamond
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionMetricIntegrated
+open Chronos.DimensionMetricMeasurability
+open Chronos.DimensionPhysicalMeasure
+open Chronos.DimensionGeometricVolume
+open Chronos.DimensionPhysicalNormalizationCore
+
+noncomputable section
+
+set_option maxHeartbeats 3000000
+
+namespace Chronos.DimensionNormalizedPhysicalMeasure
+
+variable {n : ℕ}
+
+def physicalProbability
+    (μ : Measure (ℝ × Vec n))
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1)) :
+    Measure (ℝ × Vec n) :=
+  normalizeMeasure (metricMeasure μ U G)
+
+theorem metric_mass_positive_finite
+    (μ : Measure (ℝ × Vec n))
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a)
+    (ha1 : a < 1)
+    (hU : IsOpen U)
+    (hG : ContinuousOn G U)
+    (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+    (hpert :
+      ∀ z ∈ U, ∀ w : Vec (n+1),
+        ‖matrixAction (G z) w -
+          referenceReflection w‖ ≤ a * ‖w‖)
+    (hμ0 :
+      0 < μ (chartDiamond U (metricTimelike G)))
+    (hμT :
+      μ (chartDiamond U (metricTimelike G)) < ⊤) :
+    0 < metricMeasure μ U G univ ∧
+      metricMeasure μ U G univ < ⊤ := by
+
+  have hlo :
+      0 < ENNReal.ofReal (lowerDensity (n+1) a) :=
+    ENNReal.ofReal_pos.mpr
+      (lower_density_positive (n+1) a ha1)
+
+  have hhi :
+      ENNReal.ofReal (upperDensity (n+1) a) < ⊤ := by
+    simp
+
+  have hb :=
+    metric_physical_measure_bounds
+      μ U G a ha ha1 hU hG hSymm hpert
+
+  exact mass_positive_finite_of_bounds
+    (metricMeasure μ U G)
+    (μ (chartDiamond U (metricTimelike G)))
+    (ENNReal.ofReal (lowerDensity (n+1) a))
+    (ENNReal.ofReal (upperDensity (n+1) a))
+    hμ0 hμT hlo hhi hb
+
+theorem metric_mass_supported
+    (μ : Measure (ℝ × Vec n))
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (hU : IsOpen U)
+    (hG : ContinuousOn G U) :
+    metricMeasure μ U G
+      (chartDiamond U (metricTimelike G)) =
+    metricMeasure μ U G univ := by
+
+  have hC :=
+    metric_diamond_measurable U G hU hG
+
+  rw [
+    metric_measure_apply μ U
+      (chartDiamond U (metricTimelike G))
+      G hU hG hC,
+    metric_measure_apply μ U univ
+      G hU hG MeasurableSet.univ
+  ]
+
+  simp
+
+theorem metric_probability
+    (μ : Measure (ℝ × Vec n))
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a)
+    (ha1 : a < 1)
+    (hU : IsOpen U)
+    (hG : ContinuousOn G U)
+    (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+    (hpert :
+      ∀ z ∈ U, ∀ w : Vec (n+1),
+        ‖matrixAction (G z) w -
+          referenceReflection w‖ ≤ a * ‖w‖)
+    (hμ0 :
+      0 < μ (chartDiamond U (metricTimelike G)))
+    (hμT :
+      μ (chartDiamond U (metricTimelike G)) < ⊤) :
+    IsProbabilityMeasure (physicalProbability μ U G) ∧
+      physicalProbability μ U G
+        (chartDiamond U (metricTimelike G)) = 1 := by
+
+  have hmass :=
+    metric_mass_positive_finite
+      μ U G a ha ha1 hU hG hSymm hpert hμ0 hμT
+
+  have hp :
+      IsProbabilityMeasure (physicalProbability μ U G) :=
+    normalizeMeasure_probability
+      (metricMeasure μ U G) hmass.1 hmass.2
+
+  have hs :=
+    metric_mass_supported μ U G hU hG
+
+  refine ⟨hp, ?_⟩
+
+  calc
+    physicalProbability μ U G
+        (chartDiamond U (metricTimelike G)) =
+      physicalProbability μ U G univ := by
+        simp only [
+          physicalProbability,
+          normalizeMeasure_apply,
+          hs
+        ]
+    _ = 1 := isProbabilityMeasure_iff.mp hp
+
+theorem physical_probability_from_sandwich
+    (μ : Measure (ℝ × Vec n))
+    [μ.IsAddHaarMeasure]
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a l h : ℝ)
+    (ha : 0 ≤ a)
+    (ha1 : a < 1)
+    (hl : 0 < l)
+    (hh : 0 < h)
+    (hU : IsOpen U)
+    (hG : ContinuousOn G U)
+    (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+    (hpert :
+      ∀ z ∈ U, ∀ w : Vec (n+1),
+        ‖matrixAction (G z) w -
+          referenceReflection w‖ ≤ a * ‖w‖)
+    (hinner :
+      speedDiamond l ⊆
+        chartDiamond U (metricTimelike G))
+    (houter :
+      chartDiamond U (metricTimelike G) ⊆
+        speedDiamond h) :
+    IsProbabilityMeasure (physicalProbability μ U G) ∧
+      physicalProbability μ U G
+        (chartDiamond U (metricTimelike G)) = 1 := by
+
+  have hμ0 :=
+    curved_volume_positive μ
+      (chartDiamond U (metricTimelike G))
+      l hl hinner
+
+  have hμT :=
+    curved_volume_finite μ
+      (chartDiamond U (metricTimelike G))
+      h hh houter
+
+  exact metric_probability
+    μ U G a ha ha1 hU hG hSymm hpert hμ0 hμT
+
+end Chronos.DimensionNormalizedPhysicalMeasure
+
+#print axioms Chronos.DimensionNormalizedPhysicalMeasure.metric_mass_positive_finite
+#print axioms Chronos.DimensionNormalizedPhysicalMeasure.metric_mass_supported
+#print axioms Chronos.DimensionNormalizedPhysicalMeasure.metric_probability
+#print axioms Chronos.DimensionNormalizedPhysicalMeasure.physical_probability_from_sandwich
+
+
+=== /Volumes/ResearchSSD/Research/chronos-d49a.76qHJjTM/DimensionMetricProbabilityDominance.lean ===
+import DimensionPhysicalMeasureBridge
+import DimensionPhysicalMetricRealization
+import DimensionNormalizedVolume
+import DimensionEndpointStability
+
+open Set MeasureTheory
+open scoped ENNReal
+
+open Chronos.DimensionMetricDensity
+open Chronos.DimensionMetricCone
+open Chronos.DimensionMetricDiamond
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionMetricIntegrated
+open Chronos.DimensionGeometricVolume
+open Chronos.DimensionMetricMeasurability
+open Chronos.DimensionEndpointStability
+open Chronos.DimensionPhysicalMeasure
+open Chronos.DimensionNormalizedPhysicalMeasure
+open Chronos.DimensionNormalizedVolume
+open Chronos.DimensionPhysicalMeasureBridge
+
+noncomputable section
+
+set_option maxHeartbeats 3000000
+
+namespace Chronos.DimensionMetricProbabilityDominance
+
+variable {n : ℕ}
+
+theorem normalized_metric_sandwich
+    (μ : Measure (ℝ × Vec n))
+    [μ.IsAddHaarMeasure]
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a)
+    (ha1 : a < 1)
+    (hU : IsOpen U)
+    (hconvex : Convex ℝ U)
+    (hG : ContinuousOn G U)
+    (hp : (0,0) ∈ U)
+    (hq : (1,0) ∈ U)
+    (hcontain :
+      speedDiamond (innerSpeed a) ⊆ U)
+    (hSymm :
+      ∀ z ∈ U, (G z).IsHermitian)
+    (hpert :
+      ∀ z ∈ U, ∀ w : Vec (n+1),
+        ‖matrixAction (G z) w -
+          referenceReflection w‖ ≤ a * ‖w‖) :
+
+    let A := speedDiamond (innerSpeed a)
+    let B := speedDiamond (outerSpeed a)
+    let lo := ENNReal.ofReal (lowerDensity (n+1) a)
+    let hi := ENNReal.ofReal (upperDensity (n+1) a)
+    let K := volumeRatio μ A B lo hi
+
+    physicalProbability μ U G ≤
+      K • normalizeMeasure (μ.restrict B) ∧
+    normalizeMeasure (μ.restrict A) ≤
+      K • physicalProbability μ U G := by
+
+  let A : Set (ℝ × Vec n) :=
+    speedDiamond (innerSpeed a)
+
+  let B : Set (ℝ × Vec n) :=
+    speedDiamond (outerSpeed a)
+
+  let C :=
+    chartDiamond U (metricTimelike G)
+
+  let J : ℝ × Vec n → ℝ≥0∞ :=
+    fun z => ENNReal.ofReal (metricDensity (G z))
+
+  let lo :=
+    ENNReal.ofReal (lowerDensity (n+1) a)
+
+  let hi :=
+    ENNReal.ofReal (upperDensity (n+1) a)
+
+  change
+    physicalProbability μ U G ≤
+      volumeRatio μ A B lo hi •
+        normalizeMeasure (μ.restrict B) ∧
+    normalizeMeasure (μ.restrict A) ≤
+      volumeRatio μ A B lo hi •
+        physicalProbability μ U G
+
+  have hs :=
+    metric_diamond_sandwich
+      U G a ha ha1 hconvex
+      hp hq hcontain hSymm hpert
+
+  have hs₁ : A ⊆ C := hs.1
+  have hs₂ : C ⊆ B := hs.2
+
+  have hv :=
+    metric_speeds_positive a ha ha1
+
+  have hC : MeasurableSet C :=
+    metric_diamond_measurable U G hU hG
+
+  have hsub : C ⊆ U :=
+    chart_diamond_subset_chart U (metricTimelike G)
+
+  have hlo0 : lo ≠ 0 :=
+    ne_of_gt
+      (ENNReal.ofReal_pos.mpr
+        (lower_density_positive (n+1) a ha1))
+
+  have hhiT : hi ≠ ⊤ := by
+    simp [hi]
+
+  have hA0 :
+      (μ.restrict A) univ ≠ 0 := by
+
+    rw [Measure.restrict_apply_univ]
+
+    exact ne_of_gt
+      (curved_volume_positive
+        μ A (innerSpeed a) hv.1
+        (fun _ hx => hx))
+
+  have hBT :
+      (μ.restrict B) univ ≠ ⊤ := by
+
+    rw [Measure.restrict_apply_univ]
+
+    exact ne_of_lt
+      (curved_volume_finite
+        μ B (outerSpeed a) hv.2
+        (fun _ hx => hx))
+
+  have hband :=
+    metric_field_density_envelope
+      U G a ha ha1 hSymm hpert
+
+  have hmem :
+      ∀ᵐ z ∂μ.restrict C, z ∈ C :=
+    ae_restrict_mem hC
+
+  have hJlo :
+      (fun _ : ℝ × Vec n => lo)
+        ≤ᵐ[μ.restrict C] J := by
+
+    filter_upwards [hmem] with z hz
+
+    exact ENNReal.ofReal_le_ofReal
+      (hband z (hsub hz)).1
+
+  have hJhi :
+      J ≤ᵐ[μ.restrict C]
+        (fun _ : ℝ × Vec n => hi) := by
+
+    filter_upwards [hmem] with z hz
+
+    exact ENNReal.ofReal_le_ofReal
+      (hband z (hsub hz)).2
+
+  have h :=
+    normalized_density_sandwich
+      μ A C B hs₁ hs₂ J lo hi
+      hlo0 hhiT hA0 hBT hJlo hJhi
+
+  have heq :
+      physicalProbability μ U G =
+        normalizeMeasure (rawVolume μ C J) :=
+    normalized_weightedMeasure_eq μ C J hC
+
+  rw [heq]
+
+  exact ⟨h.2.2.1, h.2.2.2⟩
+
+end Chronos.DimensionMetricProbabilityDominance
+
+#print axioms Chronos.DimensionMetricProbabilityDominance.normalized_metric_sandwich
+
+
+=== /Volumes/ResearchSSD/Research/chronos-d49a.76qHJjTM/DimensionPhysicalMeasureBridge.lean ===
+import DimensionNormalizedVolume
+import DimensionPhysicalMeasureCore
+import DimensionPhysicalNormalizationCore
+
+open Set MeasureTheory
+open scoped ENNReal
+
+open Chronos.DimensionPhysicalMeasureCore
+
+noncomputable section
+
+namespace Chronos.DimensionPhysicalMeasureBridge
+
+variable {X : Type*} [MeasurableSpace X]
+
+theorem weightedMeasure_eq_rawVolume
+    (μ : Measure X)
+    (C : Set X)
+    (J : X → ℝ≥0∞)
+    (hC : MeasurableSet C) :
+    weightedMeasure μ C J =
+      Chronos.DimensionNormalizedVolume.rawVolume μ C J := by
+
+  apply Measure.ext
+
+  intro A hA
+
+  rw [weightedMeasure_apply μ C A J hC hA]
+
+  change
+    (∫⁻ x in C ∩ A, J x ∂μ) =
+      ((μ.restrict C).withDensity J) A
+
+  rw [
+    MeasureTheory.withDensity_apply _ hA,
+    Measure.restrict_restrict hA,
+    Set.inter_comm A C
+  ]
+
+theorem normalized_weightedMeasure_eq
+    (μ : Measure X)
+    (C : Set X)
+    (J : X → ℝ≥0∞)
+    (hC : MeasurableSet C) :
+    Chronos.DimensionPhysicalNormalizationCore.normalizeMeasure
+        (weightedMeasure μ C J) =
+      Chronos.DimensionNormalizedVolume.normalizeMeasure
+        (Chronos.DimensionNormalizedVolume.rawVolume μ C J) := by
+
+  exact congrArg
+    Chronos.DimensionNormalizedVolume.normalizeMeasure
+    (weightedMeasure_eq_rawVolume μ C J hC)
+
+end Chronos.DimensionPhysicalMeasureBridge
+
+#print axioms Chronos.DimensionPhysicalMeasureBridge.weightedMeasure_eq_rawVolume
+#print axioms Chronos.DimensionPhysicalMeasureBridge.normalized_weightedMeasure_eq
+
+
+=== /Volumes/ResearchSSD/Research/chronos-d49c-r2.3crbci9m/DimensionReferenceProbabilityTransport.lean ===
+import DimensionReferenceVolume
+import DimensionNormalizedVolume
+
+open Set MeasureTheory
+open MeasureTheory.Measure
+open scoped ENNReal
+
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionReferenceDilation
+open Chronos.DimensionReferenceVolume
+open Chronos.DimensionNormalizedVolume
+
+noncomputable section
+
+set_option maxHeartbeats 3000000
+
+namespace Chronos.DimensionReferenceProbabilityTransport
+
+variable {E : Type*}
+variable [NormedAddCommGroup E]
+variable [NormedSpace ℝ E]
+variable [FiniteDimensional ℝ E]
+variable [MeasurableSpace E]
+variable [BorelSpace E]
+
+def referenceProbability
+    (μ : Measure (ℝ × E))
+    (c : ℝ) : Measure (ℝ × E) :=
+  normalizeMeasure (μ.restrict (speedDiamond c))
+
+theorem dilation_measurable
+    (c : ℝ) :
+    Measurable
+      (dilationLinear (E := E) c :
+        (ℝ × E) → (ℝ × E)) := by
+
+  exact
+    (dilationLinear (E := E) c).continuous_of_finiteDimensional.measurable
+
+theorem raw_reference_transport
+    (μ : Measure (ℝ × E))
+    [IsAddHaarMeasure μ]
+    (c : ℝ)
+    (hc : 0 < c) :
+
+    Measure.map
+      (dilationLinear (E := E) c⁻¹)
+      (μ.restrict (speedDiamond c)) =
+
+    ENNReal.ofReal
+      (c ^ Module.finrank ℝ E) •
+        μ.restrict (speedDiamond 1) := by
+
+  have hφ :=
+    dilation_measurable (E := E) c⁻¹
+
+  apply Measure.ext
+
+  intro A hA
+
+  rw [
+    Measure.map_apply hφ hA,
+    Measure.restrict_apply (hφ hA),
+    ← inverse_preimage (E := E) c hc,
+    ← Set.preimage_inter,
+    addHaar_preimage_linearMap μ
+      (inverse_det_ne_zero (E := E) c hc),
+    inverse_det_factor (E := E) c hc,
+    Measure.smul_apply,
+    Measure.restrict_apply hA,
+    smul_eq_mul
+  ]
+
+theorem reference_probability
+    (μ : Measure (ℝ × E))
+    [IsAddHaarMeasure μ]
+    (c : ℝ)
+    (hc : 0 < c) :
+    IsProbabilityMeasure
+      (referenceProbability μ c) := by
+
+  apply normalize_probability
+
+  · rw [Measure.restrict_apply_univ]
+    exact ne_of_gt
+      (reference_volume_positive μ c hc)
+
+  · rw [Measure.restrict_apply_univ]
+    exact ne_of_lt
+      (reference_volume_finite μ c hc)
+
+theorem normalized_reference_transport
+    (μ : Measure (ℝ × E))
+    [IsAddHaarMeasure μ]
+    (c : ℝ)
+    (hc : 0 < c) :
+
+    Measure.map
+      (dilationLinear (E := E) c⁻¹)
+      (referenceProbability μ c) =
+      referenceProbability μ 1 := by
+
+  let m : Measure (ℝ × E) :=
+    μ.restrict (speedDiamond 1)
+
+  let η : Measure (ℝ × E) :=
+    referenceProbability μ 1
+
+  let s : ℝ≥0∞ :=
+    ENNReal.ofReal
+      (c ^ Module.finrank ℝ E)
+
+  let t : ℝ≥0∞ :=
+    ((μ.restrict (speedDiamond c)) univ)⁻¹
+
+  have hm0 : m univ ≠ 0 := by
+
+    change
+      (μ.restrict (speedDiamond 1)) univ ≠ 0
+
+    rw [Measure.restrict_apply_univ]
+
+    exact ne_of_gt
+      (reference_volume_positive μ 1 zero_lt_one)
+
+  have hmT : m univ ≠ ⊤ := by
+
+    change
+      (μ.restrict (speedDiamond 1)) univ ≠ ⊤
+
+    rw [Measure.restrict_apply_univ]
+
+    exact ne_of_lt
+      (reference_volume_finite μ 1 zero_lt_one)
+
+  have hr : m univ • η = m :=
+    restore_normalization m hm0 hmT
+
+  have hη : IsProbabilityMeasure η :=
+    reference_probability μ 1 zero_lt_one
+
+  have hφ :=
+    dilation_measurable (E := E) c⁻¹
+
+  have hP :=
+    reference_probability μ c hc
+
+  have hmass :
+      Measure.map
+        (dilationLinear (E := E) c⁻¹)
+        (referenceProbability μ c) univ = 1 := by
+
+    rw [
+      Measure.map_apply hφ MeasurableSet.univ,
+      Set.preimage_univ
+    ]
+
+    exact isProbabilityMeasure_iff.mp hP
+
+  have hrepr :
+      Measure.map
+        (dilationLinear (E := E) c⁻¹)
+        (referenceProbability μ c) =
+        (t * (s * m univ)) • η := by
+
+    calc
+
+      Measure.map
+          (dilationLinear (E := E) c⁻¹)
+          (referenceProbability μ c) =
+        t • Measure.map
+          (dilationLinear (E := E) c⁻¹)
+          (μ.restrict (speedDiamond c)) := by
+
+            rw [
+              referenceProbability,
+              normalizeMeasure,
+              Measure.map_smul
+            ]
+
+      _ = t • (s • m) := by
+        rw [raw_reference_transport μ c hc]
+
+      _ = t • (s • (m univ • η)) := by
+        rw [hr]
+
+      _ = (t * (s * m univ)) • η := by
+        simp only [smul_smul, mul_assoc]
+
+  have hK : t * (s * m univ) = 1 := by
+
+    have h :=
+      congrArg
+        (fun ν : Measure (ℝ × E) => ν univ)
+        hrepr
+
+    change
+      Measure.map
+        (dilationLinear (E := E) c⁻¹)
+        (referenceProbability μ c) univ =
+        ((t * (s * m univ)) • η) univ at h
+
+    rw [
+      hmass,
+      Measure.smul_apply,
+      smul_eq_mul,
+      isProbabilityMeasure_iff.mp hη,
+      mul_one
+    ] at h
+
+    exact h.symm
+
+  rw [hrepr, hK, one_smul]
+
+end Chronos.DimensionReferenceProbabilityTransport
+
+#print axioms Chronos.DimensionReferenceProbabilityTransport.dilation_measurable
+#print axioms Chronos.DimensionReferenceProbabilityTransport.raw_reference_transport
+#print axioms Chronos.DimensionReferenceProbabilityTransport.reference_probability
+#print axioms Chronos.DimensionReferenceProbabilityTransport.normalized_reference_transport
+
+
+=== /Volumes/ResearchSSD/Research/chronos-d49d-r1.a65hvRXm/DimensionReferenceShellBridge.lean ===
+import DimensionReferenceProbabilityTransport
+import DimensionTwoSidedShell
+
+open Set MeasureTheory
+open MeasureTheory.Measure
+open scoped ENNReal
+
+open Chronos.MinkowskiDiamond
+open Chronos.MinkowskiProbability
+open Chronos.GeneralPhysicalVolume (unitTip)
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionPhysicalShell
+open Chronos.DimensionTwoSidedShell
+open Chronos.DimensionReferenceProbabilityTransport
+open Chronos.DimensionNormalizedVolume
+open Chronos.DimensionMoments
+
+noncomputable section
+
+set_option maxHeartbeats 3000000
+
+namespace Chronos.DimensionReferenceShellBridge
+
+variable {E : Type*}
+variable [NormedAddCommGroup E]
+variable [InnerProductSpace ℝ E]
+variable [FiniteDimensional ℝ E]
+variable [ProperSpace E]
+variable [MeasurableSpace E]
+variable [BorelSpace E]
+variable [Nontrivial E]
+
+theorem unit_reference_diamond :
+    (speedDiamond 1 : Set (ℝ × E)) =
+      (D : Set (ℝ × E)) := by
+
+  ext z
+
+  rw [speedDiamond_membership]
+
+  simp only [
+    D, diamond, precedes, unitTip,
+    mem_setOf_eq,
+    Prod.fst_zero, Prod.snd_zero,
+    sub_zero, zero_sub, norm_neg,
+    one_mul
+  ]
+
+  constructor
+
+  · rintro ⟨h0, h1, h2, h3⟩
+    exact ⟨h2, h3⟩
+
+  · rintro ⟨h2, h3⟩
+
+    refine ⟨?_, ?_, h2, h3⟩
+
+    · linarith [norm_nonneg z.2]
+    · linarith [norm_nonneg z.2]
+
+variable (μ : Measure E) [μ.IsAddHaarMeasure]
+
+theorem base_is_haar :
+    (base μ).IsAddHaarMeasure := by
+
+  change
+    ((volume : Measure ℝ).prod μ).IsAddHaarMeasure
+
+  infer_instance
+
+theorem reference_event_law :
+    referenceProbability (base μ) 1 =
+      Chronos.GeneralDirectedMotifs.eventLaw μ := by
+
+  rw [
+    referenceProbability,
+    unit_reference_diamond,
+    eventLaw_normalized,
+    normalizeMeasure,
+    normalization,
+    Measure.restrict_apply_univ
+  ]
+
+theorem reference_inner_shell_bound
+    (m : ℕ)
+    (hdim : Module.finrank ℝ E = m+1)
+    (ρ : ℝ)
+    (hρ0 : 0 ≤ ρ)
+    (hρ1 : ρ ≤ 1) :
+
+    (((referenceProbability (base μ) 1).prod
+        (referenceProbability (base μ) 1))
+      (pairTest 1 \ pairTest ρ)).toReal ≤
+
+      (1 - ρ^(m+1)) *
+        R ((m+2 : ℕ) : ℝ) := by
+
+  rw [reference_event_law μ]
+
+  exact physical_shell_R μ
+    m hdim ρ hρ0 hρ1
+
+theorem reference_outer_shell_bound
+    (m : ℕ)
+    (hdim : Module.finrank ℝ E = m+1)
+    (ρ : ℝ)
+    (hρ0 : 0 < ρ)
+    (hρ1 : ρ ≤ 1) :
+
+    (((referenceProbability (base μ) 1).prod
+        (referenceProbability (base μ) 1))
+      (pairTest ρ⁻¹ \ pairTest 1)).toReal ≤
+
+      ((1 - ρ^(m+1)) / ρ^(m+1)) *
+        R ((m+2 : ℕ) : ℝ) := by
+
+  rw [reference_event_law μ]
+
+  have h :=
+    expanded_shell μ ρ hρ0 hρ1
+
+  have hR :
+      0 ≤ R ((m+2 : ℕ) : ℝ) :=
+    (R_pos _ (by positivity)).le
+
+  rw [
+    comparability_mass μ m hdim,
+    ENNReal.toReal_ofReal hR,
+    hdim
+  ] at h
+
+  exact h
+
+end Chronos.DimensionReferenceShellBridge
+
+#print axioms Chronos.DimensionReferenceShellBridge.unit_reference_diamond
+#print axioms Chronos.DimensionReferenceShellBridge.base_is_haar
+#print axioms Chronos.DimensionReferenceShellBridge.reference_event_law
+#print axioms Chronos.DimensionReferenceShellBridge.reference_inner_shell_bound
+#print axioms Chronos.DimensionReferenceShellBridge.reference_outer_shell_bound
+
+
+=== /Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean ===
+import DimensionReferenceShellBridge
+import DimensionMetricIntegrated
+import DimensionMetricDiamond
+import Mathlib.Tactic
+
+noncomputable section
+
+open Set MeasureTheory
+
+namespace Chronos.DimensionCausalShellTransfer
+
+open Chronos.DimensionBridge
+open Chronos.GeneralDirectedMotifs
+open Chronos.PhysicalFourEvent
+open Chronos.DimensionPhysicalShell
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionReferenceDilation
+open Chronos.DimensionMetricDensity
+open Chronos.DimensionMetricCone
+open Chronos.DimensionMetricDiamond
+open Chronos.DimensionMetricIntegrated
+
+set_option maxHeartbeats 3000000
+
+variable {E : Type*}
+  [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E]
+
+theorem speed_before_unit
+    (p q : ℝ × E) :
+    speedBefore 1 p q ↔ Chronos.MinkowskiDiamond.precedes p q := by
+  change
+    (p.1 < q.1 ∧
+      ‖q.2-p.2‖ < 1*(q.1-p.1)) ↔
+      ‖q.2-p.2‖ < q.1-p.1
+  rw [one_mul]
+  constructor
+  · exact fun h => h.2
+  · intro h
+    refine ⟨?_,h⟩
+    have hn := norm_nonneg (q.2-p.2)
+    linarith
+
+theorem speed_before_pair
+    (c : ℝ) (p q : ℝ × E) :
+    speedBefore c p q ↔
+      p.1 < q.1 ∧ (p,q) ∈ pairTest c := by
+  constructor
+  · intro h
+    refine ⟨h.1, ?_⟩
+    change
+      ‖q.2-p.2‖ < c*|q.1-p.1|
+    rw [abs_of_pos (sub_pos.mpr h.1)]
+    exact h.2
+  · rintro ⟨ht,hs⟩
+    refine ⟨ht,?_⟩
+    change
+      ‖q.2-p.2‖ < c*|q.1-p.1| at hs
+    rw [abs_of_pos (sub_pos.mpr ht)] at hs
+    exact hs
+
+theorem scaled_speed_before
+    (c b : ℝ) (hc : 0 < c)
+    (p q : ℝ × E) :
+    speedBefore (c*b)
+      (spatialDilation c p)
+      (spatialDilation c q) ↔
+    speedBefore b p q := by
+  change
+    (p.1 < q.1 ∧
+      ‖c • q.2-c • p.2‖ <
+        (c*b)*(q.1-p.1)) ↔
+    (p.1 < q.1 ∧
+      ‖q.2-p.2‖ < b*(q.1-p.1))
+  rw [← smul_sub, norm_smul,
+      Real.norm_eq_abs, abs_of_pos hc, mul_assoc]
+  constructor
+  · rintro ⟨ht,h⟩
+    refine ⟨ht,?_⟩
+    by_contra! hn
+    have hh :=
+      mul_le_mul_of_nonneg_left hn hc.le
+    linarith
+  · rintro ⟨ht,h⟩
+    exact ⟨ht,mul_lt_mul_of_pos_left h hc⟩
+
+theorem pairTest_swap
+    (c : ℝ) (p q : ℝ × E) :
+    (q,p) ∈ pairTest c ↔
+      (p,q) ∈ pairTest c := by
+  change
+    ‖p.2-q.2‖ < c*|p.1-q.1| ↔
+      ‖q.2-p.2‖ < c*|q.1-p.1|
+  rw [norm_sub_rev p.2 q.2,
+      abs_sub_comm p.1 q.1]
+
+theorem shell_swap
+    (c b : ℝ) (p q : ℝ × E) :
+    (q,p) ∈ pairTest c \ pairTest b ↔
+      (p,q) ∈ pairTest c \ pairTest b := by
+  change
+    ((q,p) ∈ pairTest c ∧
+      (q,p) ∉ pairTest b) ↔
+    ((p,q) ∈ pairTest c ∧
+      (p,q) ∉ pairTest b)
+  rw [pairTest_swap c p q,
+      pairTest_swap b p q]
+
+def chartPullback
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (c : ℝ)
+    (p q : ℝ × Vec n) : Prop := by
+  classical
+  exact
+    if spatialDilation c p ∈ U ∧
+       spatialDilation c q ∈ U then
+      chartBefore U (metricTimelike G)
+        (spatialDilation c p)
+        (spatialDilation c q)
+    else Chronos.MinkowskiDiamond.precedes p q
+
+theorem pullback_on_chart
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (c : ℝ)
+    (p q : ℝ × Vec n)
+    (hp : spatialDilation c p ∈ U)
+    (hq : spatialDilation c q ∈ U) :
+    chartPullback U G c p q ↔
+      chartBefore U (metricTimelike G)
+        (spatialDilation c p)
+        (spatialDilation c q) := by
+  classical
+  rw [chartPullback, if_pos ⟨hp,hq⟩]
+
+theorem outer_shell_agreement
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a*‖w‖)
+    (p q : ℝ × Vec n)
+    (hgap :
+      (p,q) ∉ pairTest 1 \
+        pairTest (innerSpeed a / outerSpeed a)) :
+    chartPullback U G (outerSpeed a) p q ↔
+      Chronos.MinkowskiDiamond.precedes p q := by
+  classical
+  have hs := metric_speeds_positive a ha ha1
+  have hprod :
+      outerSpeed a *
+        (innerSpeed a / outerSpeed a) =
+        innerSpeed a := by
+    field_simp [ne_of_gt hs.2] <;> ring
+
+  by_cases hz :
+      spatialDilation (outerSpeed a) p ∈ U ∧
+      spatialDilation (outerSpeed a) q ∈ U
+  · rw [chartPullback, if_pos hz]
+    have hcmp :=
+      metric_endpoint_sandwich U G a ha ha1
+        hU hSymm hpert _ _ hz.1 hz.2
+    constructor
+    · intro h
+      have houter := hcmp.2 h
+      have hscaled :
+          speedBefore (outerSpeed a * 1)
+            (spatialDilation (outerSpeed a) p)
+            (spatialDilation (outerSpeed a) q) := by
+        simpa only [mul_one] using houter
+      exact
+        (speed_before_unit p q).1
+          ((scaled_speed_before
+            (outerSpeed a) 1 hs.2 p q).1 hscaled)
+    · intro h
+      have hflat := (speed_before_unit p q).2 h
+      have hpair := (speed_before_pair 1 p q).1 hflat
+      have hr :
+          (p,q) ∈
+            pairTest (innerSpeed a / outerSpeed a) := by
+        by_contra hn
+        exact hgap ⟨hpair.2,hn⟩
+      have hslow :=
+        (speed_before_pair
+          (innerSpeed a / outerSpeed a) p q).2
+          ⟨hpair.1,hr⟩
+      have hscaled :=
+        (scaled_speed_before
+          (outerSpeed a)
+          (innerSpeed a / outerSpeed a)
+          hs.2 p q).2 hslow
+      rw [hprod] at hscaled
+      exact hcmp.1 hscaled
+  · rw [chartPullback, if_neg hz]
+
+theorem inner_shell_agreement
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a*‖w‖)
+    (p q : ℝ × Vec n)
+    (hgap :
+      (p,q) ∉
+        pairTest (innerSpeed a / outerSpeed a)⁻¹ \
+          pairTest 1) :
+    chartPullback U G (innerSpeed a) p q ↔
+      Chronos.MinkowskiDiamond.precedes p q := by
+  classical
+  have hs := metric_speeds_positive a ha ha1
+  have hprod :
+      innerSpeed a *
+        (innerSpeed a / outerSpeed a)⁻¹ =
+        outerSpeed a := by
+    rw [inv_div]
+    field_simp [ne_of_gt hs.1] <;> ring
+
+  by_cases hz :
+      spatialDilation (innerSpeed a) p ∈ U ∧
+      spatialDilation (innerSpeed a) q ∈ U
+  · rw [chartPullback, if_pos hz]
+    have hcmp :=
+      metric_endpoint_sandwich U G a ha ha1
+        hU hSymm hpert _ _ hz.1 hz.2
+    constructor
+    · intro h
+      have hfast := hcmp.2 h
+      rw [← hprod] at hfast
+      have hscaled :=
+        (scaled_speed_before
+          (innerSpeed a)
+          (innerSpeed a / outerSpeed a)⁻¹
+          hs.1 p q).1 hfast
+      have hpair :=
+        (speed_before_pair
+          (innerSpeed a / outerSpeed a)⁻¹
+          p q).1 hscaled
+      have hr : (p,q) ∈ pairTest 1 := by
+        by_contra hn
+        exact hgap ⟨hpair.2,hn⟩
+      exact
+        (speed_before_unit p q).1
+          ((speed_before_pair 1 p q).2
+            ⟨hpair.1,hr⟩)
+    · intro h
+      have hflat := (speed_before_unit p q).2 h
+      have hscaled :=
+        (scaled_speed_before
+          (innerSpeed a) 1 hs.1 p q).2 hflat
+      apply hcmp.1
+      simpa only [mul_one] using hscaled
+  · rw [chartPullback, if_neg hz]
+
+end Chronos.DimensionCausalShellTransfer
+
+#print axioms Chronos.DimensionCausalShellTransfer.speed_before_unit
+#print axioms Chronos.DimensionCausalShellTransfer.speed_before_pair
+#print axioms Chronos.DimensionCausalShellTransfer.scaled_speed_before
+#print axioms Chronos.DimensionCausalShellTransfer.pairTest_swap
+#print axioms Chronos.DimensionCausalShellTransfer.shell_swap
+#print axioms Chronos.DimensionCausalShellTransfer.pullback_on_chart
+#print axioms Chronos.DimensionCausalShellTransfer.outer_shell_agreement
+#print axioms Chronos.DimensionCausalShellTransfer.inner_shell_agreement

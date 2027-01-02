@@ -1,0 +1,133 @@
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionPhysicalShell.lean:46:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionPhysicalShell.pairTest_measurable`:
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionPhysicalShell.lean:51:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionPhysicalShell.shuffle_preimage`:
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ
+  E] [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionPhysicalShell.lean:64:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionPhysicalShell.shuffle_preserving`:
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [BorelSpace E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionPhysicalShell.lean:84:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionPhysicalShell.eventLaw_normalized`:
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [BorelSpace E]
+  [Nontrivial E]
+  [μ.IsAddHaarMeasure]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ
+  E] [FiniteDimensional ℝ E] [ProperSpace E] [BorelSpace E] [Nontrivial E] [μ.IsAddHaarMeasure] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionPhysicalShell.lean:94:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SFinite (normalization μ • (base μ).restrict D)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionPhysicalShell.lean:95:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SFinite ((base μ).restrict D)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionPhysicalShell.lean:97:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SFinite (base μ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionPhysicalShell.lean:97:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SFinite (base μ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionPhysicalShell.lean:93:42: error: unsolved goals
+E : Type u_1
+inst✝⁷ : NormedAddCommGroup E
+inst✝⁶ : InnerProductSpace ℝ E
+inst✝⁵ : FiniteDimensional ℝ E
+inst✝⁴ : ProperSpace E
+inst✝³ : MeasurableSpace E
+inst✝² : BorelSpace E
+inst✝¹ : Nontrivial E
+μ : Measure E
+inst✝ : μ.IsAddHaarMeasure
+c : ℝ
+⊢ SFinite (base μ)
+
+E : Type u_1
+inst✝⁷ : NormedAddCommGroup E
+inst✝⁶ : InnerProductSpace ℝ E
+inst✝⁵ : FiniteDimensional ℝ E
+inst✝⁴ : ProperSpace E
+inst✝³ : MeasurableSpace E
+inst✝² : BorelSpace E
+inst✝¹ : Nontrivial E
+μ : Measure E
+inst✝ : μ.IsAddHaarMeasure
+c : ℝ
+⊢ SFinite (base μ)
+
+E : Type u_1
+inst✝⁷ : NormedAddCommGroup E
+inst✝⁶ : InnerProductSpace ℝ E
+inst✝⁵ : FiniteDimensional ℝ E
+inst✝⁴ : ProperSpace E
+inst✝³ : MeasurableSpace E
+inst✝² : BorelSpace E
+inst✝¹ : Nontrivial E
+μ : Measure E
+inst✝ : μ.IsAddHaarMeasure
+c : ℝ
+⊢ SFinite ((base μ).restrict D)
+
+E : Type u_1
+inst✝⁷ : NormedAddCommGroup E
+inst✝⁶ : InnerProductSpace ℝ E
+inst✝⁵ : FiniteDimensional ℝ E
+inst✝⁴ : ProperSpace E
+inst✝³ : MeasurableSpace E
+inst✝² : BorelSpace E
+inst✝¹ : Nontrivial E
+μ : Measure E
+inst✝ : μ.IsAddHaarMeasure
+c : ℝ
+⊢ SFinite (normalization μ • (base μ).restrict D)
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionPhysicalShell.lean:117:13: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+/Volumes/ResearchSSD/Research/chronos-d39.JcJAK9Wa/DimensionPhysicalShell.lean:119:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionPhysicalShell.pairTest_subset`:
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ
+  E] [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Chronos.DimensionPhysicalShell.pairTest_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPhysicalShell.shuffle_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPhysicalShell.shuffle_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPhysicalShell.eventLaw_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPhysicalShell.event_pair_formula' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Chronos.DimensionPhysicalShell.physical_pair_contraction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPhysicalShell.pairTest_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionPhysicalShell.physical_shell_real' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,172 @@
+HEAD:lean/Chronos/Analytic/DiagonalMomentAlgebra.lean:24:theorem diagonal_moment_value (n : ℕ) :
+HEAD:lean/Chronos/Analytic/DiagonalMomentAlgebra.lean:31:theorem diagonal_moment_zero :
+HEAD:lean/Chronos/Analytic/GeneralMomentDecomposition.lean:8:theorem moment_finite_decomposition (N : ℕ) :
+HEAD:lean/Chronos/Analytic/GeneralMomentExact.lean:8:theorem moment_integral_exact (N : ℕ) :
+HEAD:lean/Chronos/Analytic/GeneralMomentExact.lean:15:theorem moment_integral_recurrence (N : ℕ) :
+HEAD:lean/Chronos/Analytic/GeneralMomentExact.lean:24:theorem moment_integral_nonnegative (N : ℕ) :
+HEAD:lean/Chronos/Analytic/GeneralMomentExact.lean:31:theorem moment_integral_upper_bound (N : ℕ) :
+HEAD:lean/Chronos/Analytic/GeneralMomentExact.lean:38:theorem moment_integral_antitone :
+HEAD:lean/Chronos/Analytic/GeneralMomentIntegrability.lean:8:noncomputable def momentKernel
+HEAD:lean/Chronos/Analytic/GeneralMomentIntegrability.lean:13:noncomputable def momentIntegral (N : ℕ) : ℝ :=
+HEAD:lean/Chronos/Analytic/GeneralMomentIntegrability.lean:16:theorem momentKernel_zero :
+HEAD:lean/Chronos/Analytic/GeneralMomentIntegrability.lean:21:theorem momentKernel_intervalIntegrable (N : ℕ) :
+HEAD:lean/Chronos/Analytic/ProbabilityAssemblyAlgebra.lean:8:noncomputable def evaluatedSpacelikeMoment : ℝ :=
+HEAD:lean/Chronos/Analytic/ProbabilityAssemblyAlgebra.lean:12:noncomputable def evaluatedCommonFutureMoment : ℝ :=
+HEAD:lean/Chronos/Analytic/ProbabilityAssemblyAlgebra.lean:18:theorem evaluatedSpacelikeMoment_exact :
+HEAD:lean/Chronos/Analytic/ProbabilityAssemblyAlgebra.lean:23:theorem evaluatedCommonFutureMoment_exact :
+HEAD:lean/Chronos/Frontier/BoundaryNuclearityFromFiniteDetectorAlgebra.lean:28:    BulkDeformationPushforwardCompact_wstar Spacetime BoundaryState
+HEAD:lean/Chronos/Frontier/BulkToBoundaryNuclearitySoundness.lean:24:def BulkDeformationPushforwardCompact_wstar
+HEAD:lean/Chronos/Frontier/BulkToBoundaryNuclearitySoundness.lean:42:    BulkDeformationPushforwardCompact_wstar Spacetime BoundaryState
+HEAD:lean/Chronos/Frontier/CausalRecordEinsteinRosenSobolevBacktrackToolkit.lean:338:def momentumResidual
+HEAD:lean/Chronos/Frontier/ConcreteGravityCoerciveEstimateProofObligation.lean:91:noncomputable def dfmMkcExpandingFlatFLRWCStar
+HEAD:lean/Chronos/Frontier/ConcreteGravityCoerciveEstimateProofObligation.lean:171:noncomputable def dfmMkcPreparedAlphaCStarStar (HStar : ℝ) : ℝ :=
+HEAD:lean/Chronos/Frontier/ConcreteGravityCoerciveEstimateProofObligation.lean:178:theorem dfmMkcExpandingFlatFLRWCStar_le_preparedAlphaCStarStar
+HEAD:lean/Chronos/Frontier/ConcreteGravityCoerciveEstimateProofObligation.lean:270:noncomputable def dfmMkcHubbleFloorCStarStar (HStar : ℝ) : ℝ :=
+HEAD:lean/Chronos/Frontier/ConcreteGravityCoerciveEstimateProofObligation.lean:277:theorem dfmMkcExpandingFlatFLRWCStar_le_hubbleFloorCStarStar
+HEAD:lean/Chronos/Frontier/ConcretePredictiveDeficitMassLawOrConcreteLowParameterDeficitMassModel.lean:20:    admissiblePredictiveDeficitMassTarget concreteLowParameterDeficitMassModelTarget := by
+HEAD:lean/Chronos/Frontier/ConcretePredictiveDeficitMassLawOrConcreteLowParameterDeficitMassModel.lean:32:  admissible : admissiblePredictiveDeficitMassTarget target
+HEAD:lean/Chronos/Frontier/ConcretePredictiveDeficitMassLawOrConcreteLowParameterDeficitMassModel.lean:44:    admissiblePredictiveDeficitMassTarget
+HEAD:lean/Chronos/Frontier/DFMMKCChargeReducedRadialMomentumSourceBinding.lean:157:theorem dfmMkcChargeReducedRadialMomentumSourceIntervalBinding_surfaceSource_eq
+HEAD:lean/Chronos/Frontier/DFMMKCChargeReducedRadialMomentumSourceBinding.lean:185:theorem dfmMkcChargeReducedRadialMomentumSourceIntervalBinding_abs_source_eq
+HEAD:lean/Chronos/Frontier/DFMMKCChargeReducedRadialMomentumSourceBinding.lean:208:theorem dfmMkcChargeReducedMomentumPotentialRadialDerivative_eq_gradientSource
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeNonzeroModeConstraintElimination.lean:23:noncomputable def dfmMkcNewtonianGaugeNonzeroModeMomentumCombination
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeNonzeroModeConstraintElimination.lean:65:theorem dfmMkcNewtonianGauge_nonzeroMode_momentumConstraint
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeNonzeroModeConstraintElimination.lean:180:noncomputable def dfmMkcNewtonianGaugeNonzeroModeCosmicMomentumCombination
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeNonzeroModeConstraintElimination.lean:189:theorem dfmMkcNewtonianGauge_nonzeroMode_cosmicMomentumCombination_eq
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeSharpGateNorm.lean:11:noncomputable def dfmMkcNewtonianGaugeMomentumCombination
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeSharpGateNorm.lean:174:theorem dfmMkcNewtonianGauge_abs_momentumGateTerm_eq_boundSource
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeSharpGateNorm.lean:203:def DFMMKCNewtonianGaugeMomentumConstraintConvention.coupling
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeSharpGateNorm.lean:218:def DFMMKCRadialMomentumProjection.source
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeSharpGateNorm.lean:254:def DFMMKCNewtonianGaugeLinearizedMomentumConstraintLaw.toBinding
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeSharpGateNorm.lean:278:theorem dfmMkcNewtonianGauge_abs_momentumGateTerm_eq_fixedRadialSource
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeWeightedPerturbationEnergy.lean:226:theorem dfmMkcNewtonianGauge_radialMomentumDerivative_eq_fixedRadialSource
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeWeightedPerturbationEnergy.lean:239:theorem dfmMkcNewtonianGauge_radialMomentumProfile_surfaceValue
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeWeightedPerturbationEnergy.lean:285:theorem dfmMkcNewtonianGauge_radialMomentumRecovery_surfaceDerivative
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeWeightedPerturbationEnergy.lean:312:theorem dfmMkcNewtonianGauge_abs_momentumCombination_le_anchor_add_sourceControl
+HEAD:lean/Chronos/Frontier/DFMMKCNewtonianGaugeWeightedPerturbationEnergy.lean:390:theorem dfmMkcNewtonianGauge_abs_momentumGateTerm_le_anchor_add_sourceControl
+HEAD:lean/Chronos/Frontier/DFMMKCPerturbationRadialGradientEnergy.lean:34:theorem dfmMkcChargeReducedMomentumSource_abs_le_gradientEnergy
+HEAD:lean/Chronos/Frontier/DFMMKCPerturbationRadialGradientEnergy.lean:78:theorem dfmMkcChargeReducedMomentumPotentialRadialDerivative_abs_le_gradientEnergy
+HEAD:lean/Chronos/Frontier/DFMMKCPerturbationRadialGradientEnergy.lean:105:theorem dfmMkcChargeReducedRadialMomentumSource_surface_abs_le_gradientEnergy
+HEAD:lean/Chronos/Frontier/IndependentHoldoutValidationRunForConcretePredictiveDeficitMassModel.lean:41:    admissiblePredictiveDeficitMassTarget model.target
+HEAD:lean/Chronos/Frontier/NonFactorisationBridgeProofObstructionCertificate.lean:16:def NonFactorisationBridgeCounterexampleSearchHarnessTarget : Prop :=
+HEAD:lean/Chronos/Frontier/PredictiveDeficitMassLawOrLowParameterDeficitMassModel.lean:18:def admissiblePredictiveDeficitMassTarget
+HEAD:lean/Chronos/Frontier/PredictiveDeficitMassLawOrLowParameterDeficitMassModel.lean:26:theorem admissiblePredictiveDeficitMassTarget_has_boundary_guard
+HEAD:lean/Chronos/Frontier/PredictiveDeficitMassLawOrLowParameterDeficitMassModel.lean:28:    (h : admissiblePredictiveDeficitMassTarget M) :
+HEAD:lean/Chronos/Frontier/PredictiveDeficitMassLawOrLowParameterDeficitMassModel.lean:32:theorem admissiblePredictiveDeficitMassTarget_has_nonaccounting_constraint
+HEAD:lean/Chronos/Frontier/PredictiveDeficitMassLawOrLowParameterDeficitMassModel.lean:34:    (h : admissiblePredictiveDeficitMassTarget M) :
+HEAD:lean/Chronos/Frontier/PredictiveDeficitMassLawOrLowParameterDeficitMassModel.lean:38:theorem admissiblePredictiveDeficitMassTarget_has_holdout
+HEAD:lean/Chronos/Frontier/PredictiveDeficitMassLawOrLowParameterDeficitMassModel.lean:40:    (h : admissiblePredictiveDeficitMassTarget M) :
+HEAD:lean/Chronos/Frontier/PredictiveDeficitMassLawOrLowParameterDeficitMassModel.lean:46:      admissiblePredictiveDeficitMassTarget M := by
+HEAD:lean/Chronos/Frontier/R1ObstructionMeasureIdentitySurface.lean:9:def Cross (_gamma : Type u) (_L : Type v) : Nat :=
+HEAD:lean/Chronos/Frontier/R1PromotionProofObstructionCertificate.lean:21:def R1PromotionCounterexampleSearchHarnessTarget : Prop :=
+HEAD:lean/Chronos/Frontier/R2GeneralCrossRootIncidenceTarget.lean:29:def NonvacuousTarget
+HEAD:lean/Chronos/Frontier/R2PromotionProofObstructionCertificate.lean:14:def R2PromotionCounterexampleSearchHarnessTarget : Prop :=
+HEAD:lean/Chronos/Frontier/R3PromotionProofObstructionCertificate.lean:14:def R3PromotionCounterexampleSearchHarnessTarget : Prop :=
+HEAD:lean/ChronosUrfRr/Graph.lean:16:def beta1 (G : Graph) : Nat := 0
+HEAD:lean/DimensionStarAggregate.lean:20:theorem stars_score (c : Code) :
+HEAD:lean/DimensionStarAggregate.lean:36:theorem physical_stars_two :
+HEAD:lean/DimensionStarBound.lean:20:def starCount (r : Rel) : Nat :=
+HEAD:lean/DimensionStarBound.lean:30:def StarBounds (r : Rel) : Prop :=
+HEAD:lean/DimensionStarBound.lean:40:def starCheck (k : Nat) : Bool :=
+HEAD:lean/DimensionStarBound.lean:44:def starCheckBlock (b : Nat) : Bool :=
+HEAD:lean/DimensionStarBound.lean:48:theorem star_checked_block
+HEAD:lean/DimensionStarBound.lean:53:theorem encoded_star_bound
+HEAD:lean/DimensionStarBound.lean:75:def stars (k : Code) : ℝ :=
+HEAD:lean/DimensionStarBound.lean:78:def starLower (k : Code) : ℝ :=
+HEAD:lean/DimensionStarBound.lean:81:theorem pointwise_star_lower
+HEAD:lean/DimensionStarBound.lean:108:theorem expected_star_lower
+HEAD:lean/DimensionStarBound.lean:145:theorem two_star_lower
+HEAD:lean/DimensionStarBound.lean:157:theorem two_second_moment :
+HEAD:lean/DimensionStarBound.lean:162:theorem normalized_third_moment_two :
+HEAD:lean/DimensionStarBound.lean:178:theorem physical_third_moment_two
+HEAD:lean/DimensionStarExpectations.lean:35:theorem outstar_mark
+HEAD:lean/DimensionStarExpectations.lean:43:theorem instar_mark
+HEAD:lean/DimensionStarExpectations.lean:51:theorem inStar_measurable :
+HEAD:lean/DimensionStarExpectations.lean:59:theorem outstar_expectation_two
+HEAD:lean/DimensionStarExpectations.lean:82:theorem instar_expectation_two
+HEAD:lean/DimensionStarIntegrals.lean:26:def outStar (z : Quad E) : ℝ≥0∞ :=
+HEAD:lean/DimensionStarIntegrals.lean:31:def inStar (z : Quad E) : ℝ≥0∞ :=
+HEAD:lean/DimensionStarIntegrals.lean:41:theorem outStar_measurable :
+HEAD:lean/DimensionStarIntegrals.lean:49:theorem directed_outstar_two
+HEAD:lean/DimensionStarIntegrals.lean:88:theorem directed_instar_two
+HEAD:lean/ExplicitSpacelikeIntegral.lean:434:theorem spacelikeMoment_explicit_integral :
+HEAD:lean/GeneralTimeReversal.lean:535:theorem gamma_two (x : ℝ) (hx : 0 < x) :
+HEAD:lean/GeneralTimeReversal.lean:543:theorem gamma_three (x : ℝ) (hx : 0 < x) :
+HEAD:lean/GeneralTimeReversal.lean:692:theorem moment_step (x : ℝ) (hx : 1 ≤ x)
+HEAD:lean/GeneralTimeReversal.lean:739:theorem moment_ratio_nat (d : ℕ) (hd : 4 ≤ d) :
+HEAD:lean/GeneralTimeReversal.lean:787:def betaValue (a b : ℝ) : ℝ :=
+HEAD:lean/GeneralTimeReversal.lean:921:theorem gamma_sub_step (d : ℝ) (hd : 2 ≤ d) :
+HEAD:lean/GeneralTimeReversal.lean:943:theorem normalized_first_moment (d : ℝ) (hd : 2 ≤ d) :
+HEAD:lean/GeneralTimeReversal.lean:962:theorem normalized_second_moment (d : ℝ) (hd : 2 ≤ d) :
+HEAD:lean/GeneralTimeReversal.lean:1884:theorem raw_moment
+HEAD:lean/GeneralTimeReversal.lean:1928:theorem normalized_raw_moment
+HEAD:lean/GeneralTimeReversal.lean:2073:theorem future_power_moment
+HEAD:lean/GeneralTimeReversal.lean:2169:theorem future_first_moment
+HEAD:lean/GeneralTimeReversal.lean:2199:theorem future_second_moment
+HEAD:lean/Oblivion/Beta1.lean:10:def beta1 (G : Graph) : Nat :=
+HEAD:lean/Oblivion/Beta1.lean:13:lemma beta1_connected (h : Connected G) :
+HEAD:lean/Oblivion/CycloneSignedLift.lean:24:theorem beta1_signedLift_of_connected
+HEAD:lean/Oblivion/CycloneSignedLift.lean:35:theorem signedLift_beta1_changes
+HEAD:lean/Oblivion/CycloneTwoLift.lean:21:lemma beta1_differs :
+HEAD:lean/PhysicalAffineAngularAssembly.lean:181:theorem spacelikeMoment_physical_normalized :
+HEAD:lean/PhysicalComparableAssembly.lean:14:def physicalComparableMoment : ℝ≥0∞ :=
+HEAD:lean/PhysicalComparableAssembly.lean:156:theorem physical_comparable_past_future_moment :
+HEAD:lean/PhysicalElementaryMoments.lean:14:theorem physical_future_diagonal_moment
+HEAD:lean/PhysicalElementaryMotifs.lean:20:def starLeafEdges
+HEAD:lean/PhysicalElementaryMotifs.lean:28:def centeredStarEdges
+HEAD:lean/PhysicalElementaryMotifs.lean:35:def starIndicator
+HEAD:lean/PhysicalElementaryMotifs.lean:48:def starMass
+HEAD:lean/PhysicalElementaryMotifs.lean:56:theorem physical_star_indicator_measurable
+HEAD:lean/PhysicalElementaryMotifs.lean:80:theorem physical_star_leaf_integral
+HEAD:lean/PhysicalElementaryMotifs.lean:153:private theorem star_leaf_test
+HEAD:lean/PhysicalElementaryMotifs.lean:190:theorem physical_centered_star_factor
+HEAD:lean/PhysicalElementaryMotifs.lean:208:private theorem star_product_integral
+HEAD:lean/PhysicalElementaryMotifs.lean:232:theorem physical_centered_star_lintegral
+HEAD:lean/PhysicalElementaryMotifs.lean:340:theorem physical_centered_outstar_exact :
+HEAD:lean/PhysicalElementaryMotifs.lean:376:theorem physical_centered_instar_exact :
+HEAD:lean/PhysicalFinalScalar.lean:12:private theorem scalarMoment_0_1_stage_0 (b : ℝ) :
+HEAD:lean/PhysicalFinalScalar.lean:38:private theorem scalarMoment_0_1_stage_1 :
+HEAD:lean/PhysicalFinalScalar.lean:64:theorem scalarMoment_0_1 :
+HEAD:lean/PhysicalFinalScalar.lean:69:private theorem scalarMoment_0_2_stage_0 (b : ℝ) :
+HEAD:lean/PhysicalFinalScalar.lean:95:private theorem scalarMoment_0_2_stage_1 :
+HEAD:lean/PhysicalFinalScalar.lean:121:theorem scalarMoment_0_2 :
+HEAD:lean/PhysicalFinalScalar.lean:126:private theorem scalarMoment_0_3_stage_0 (b : ℝ) :
+HEAD:lean/PhysicalFinalScalar.lean:152:private theorem scalarMoment_0_3_stage_1 :
+HEAD:lean/PhysicalFinalScalar.lean:178:theorem scalarMoment_0_3 :
+HEAD:lean/PhysicalFinalScalar.lean:183:private theorem scalarMoment_1_1_stage_0 (b : ℝ) :
+HEAD:lean/PhysicalFinalScalar.lean:209:private theorem scalarMoment_1_1_stage_1 :
+HEAD:lean/PhysicalFinalScalar.lean:235:theorem scalarMoment_1_1 :
+HEAD:lean/PhysicalFinalScalar.lean:240:private theorem scalarMoment_1_2_stage_0 (b : ℝ) :
+HEAD:lean/PhysicalFinalScalar.lean:266:private theorem scalarMoment_1_2_stage_1 :
+HEAD:lean/PhysicalFinalScalar.lean:292:theorem scalarMoment_1_2 :
+HEAD:lean/PhysicalJointAssembly.lean:55:theorem spacelikeMoment_joint_null_integral :
+HEAD:lean/PhysicalMixedMoments.lean:20:def physicalPastFutureMoment
+HEAD:lean/PhysicalMixedMoments.lean:26:def mixedMomentPoly
+HEAD:lean/PhysicalMixedMoments.lean:32:theorem physical_mixed_null_moment
+HEAD:lean/PhysicalMomentsBase.lean:100:noncomputable def reducedMoment
+HEAD:lean/PhysicalMomentsBase.lean:105:theorem moment_zero :
+HEAD:lean/PhysicalMomentsBase.lean:115:theorem moment_one :
+HEAD:lean/PhysicalMomentsBase.lean:125:theorem moment_two :
+HEAD:lean/PhysicalMomentsBase.lean:485:theorem physical_moment_radial_reduction
+HEAD:lean/PhysicalMomentsBase.lean:1033:theorem physical_raw_moment
+HEAD:lean/PhysicalMomentsBase.lean:1059:theorem normalized_physical_moment
+HEAD:lean/PhysicalMomentsBase.lean:1294:theorem future_moment
+HEAD:lean/PhysicalMomentsBase.lean:1335:theorem future_first_moment
+HEAD:lean/PhysicalMomentsBase.lean:1348:theorem future_second_moment
+HEAD:lean/PhysicalNormalizedNullMoment.lean:176:theorem physical_comparable_null_moment :
+HEAD:lean/PhysicalOrderedDomain.lean:260:theorem spacelikeMoment_symmetric_dot :
+HEAD:lean/PhysicalOrderedDomain.lean:284:theorem spacelikeMoment_ordered_dot :
+HEAD:lean/PhysicalPastMomentClosure.lean:129:theorem physical_comparable_polynomial_moment :
+HEAD:lean/PhysicalRadialScaleClosure.lean:142:theorem spacelikeMoment_radial_fibers :
+HEAD:lean/PhysicalRadialScaleClosure.lean:275:theorem spacelikeMoment_global_scale_integrated :
+HEAD:lean/PhysicalTriangularAssembly.lean:544:theorem spacelikeMoment_eq_triangularPhysicalIntegral :
+HEAD:lean/PhysicalTriangularAssembly.lean:556:theorem spacelikeMoment_unconditional_exact :
+HEAD:lean/PrefixAnchorCertificate.lean:14:def anchorMaximumStar (n : Nat) (a : Fin 4) : Bool :=
+HEAD:lean/PrefixAnchorCertificate.lean:28:theorem anchor_maximum_star_certificate :
+HEAD:lean/PrefixAnchorCertificate.lean:49:theorem anchor_maximum_star_probability
+HEAD:lean/PrefixAnchorRealization.lean:33:theorem physical_anchor_maximum_star_certificate
+HEAD:lean/PrefixAnchorRealization.lean:84:theorem physical_anchor_maximum_star_observable
+HEAD:lean/PrefixSeparation.lean:7:def separationPastStar : Nat :=
+HEAD:lean/PrefixSeparation.lean:11:def separationFutureStar : Nat :=
+HEAD:lean/SpacelikeMomentReduction.lean:383:def spacelikeMoment : ℝ≥0∞ :=
+HEAD:lean/SpacelikeMomentReduction.lean:391:theorem spacelikeMoment_joint_reduction :

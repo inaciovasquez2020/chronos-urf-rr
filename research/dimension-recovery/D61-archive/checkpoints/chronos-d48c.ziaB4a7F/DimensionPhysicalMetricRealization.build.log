@@ -1,0 +1,8 @@
+/Volumes/ResearchSSD/Research/chronos-d48c.ziaB4a7F/DimensionPhysicalMetricRealization.lean:116:7: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+/Volumes/ResearchSSD/Research/chronos-d48c.ziaB4a7F/DimensionPhysicalMetricRealization.lean:131:20: warning: `mul_le_mul_right'` has been deprecated: Use `mul_le_mul_left` instead
+'Chronos.DimensionPhysicalMetricRealization.physical_probability_from_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPhysicalMetricRealization.actual_physical_mass_distortion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

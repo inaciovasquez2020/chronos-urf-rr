@@ -1,0 +1,64 @@
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:31:24: error: Function expected at
+  precedes
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  p
+
+Hint: The identifier `precedes` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:44:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionCausalShellTransfer.speed_before_pair`:
+  [InnerProductSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:87:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionCausalShellTransfer.pairTest_swap`:
+  [InnerProductSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:122:9: error(lean.unknownIdentifier): Unknown identifier `precedes`
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:137:6: warning: declaration uses `sorry`
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:124:8: warning: declaration uses `sorry`
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:155:6: error: Function expected at
+  precedes
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  p
+
+Hint: The identifier `precedes` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:167:8: warning: declaration uses `sorry`
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:221:6: error: Function expected at
+  precedes
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  p
+
+Hint: The identifier `precedes` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:234:8: warning: declaration uses `sorry`
+'Chronos.DimensionCausalShellTransfer.speed_before_unit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionCausalShellTransfer.speed_before_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalShellTransfer.scaled_speed_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalShellTransfer.pairTest_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalShellTransfer.shell_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalShellTransfer.pullback_on_chart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionCausalShellTransfer.outer_shell_agreement' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionCausalShellTransfer.inner_shell_agreement' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

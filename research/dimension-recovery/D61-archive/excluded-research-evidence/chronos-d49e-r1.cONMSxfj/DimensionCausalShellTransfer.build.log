@@ -1,0 +1,38 @@
+/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean:29:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionCausalShellTransfer.speed_before_unit`:
+  [InnerProductSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean:44:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionCausalShellTransfer.speed_before_pair`:
+  [InnerProductSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean:87:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionCausalShellTransfer.pairTest_swap`:
+  [InnerProductSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean:162:35: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean:162:35: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean:229:35: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean:229:35: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Chronos.DimensionCausalShellTransfer.speed_before_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalShellTransfer.speed_before_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalShellTransfer.scaled_speed_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalShellTransfer.pairTest_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalShellTransfer.shell_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalShellTransfer.pullback_on_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalShellTransfer.outer_shell_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalShellTransfer.inner_shell_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]

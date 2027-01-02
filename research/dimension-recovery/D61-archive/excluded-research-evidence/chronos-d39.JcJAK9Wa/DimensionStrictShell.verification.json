@@ -1,0 +1,53 @@
+{
+  "module": "DimensionStrictShell",
+  "build": "PASS",
+  "axiom_audits": {
+    "Chronos.DimensionStrictShell.strictPairs_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionStrictShell.distanceBoundary_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionStrictShell.distanceBoundary_null": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionStrictShell.pair_boundary_null": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionStrictShell.strict_pair_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionStrictShell.strictRegion_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionStrictShell.strict_time_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionStrictShell.strict_region_volume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionStrictShell.strict_diamond_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "theorem_count": 9,
+  "timeout_seconds": 300
+}

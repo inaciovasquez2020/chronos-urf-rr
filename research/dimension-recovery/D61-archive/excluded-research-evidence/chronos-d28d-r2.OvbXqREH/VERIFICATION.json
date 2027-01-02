@@ -1,0 +1,8 @@
+{
+  "build": "PASS",
+  "axiom_audits": 8,
+  "uniform_comparison": "LEAN_VERIFIED",
+  "algebraic_transfer": "LEAN_VERIFIED",
+  "geometric_bridge": "OPEN",
+  "repository_mutation": "NONE"
+}

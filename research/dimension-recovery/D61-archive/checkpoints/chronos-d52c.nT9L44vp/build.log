@@ -1,0 +1,24 @@
+def Chronos.DimensionCausalEndpoint.speedBefore.{u_1} : {E : Type u_1} →
+  [NormedAddCommGroup E] → ℝ → ℝ × E → ℝ × E → Prop :=
+fun {E} [NormedAddCommGroup E] c p q => p.1 < q.1 ∧ ‖q.2 - p.2‖ < c * (q.1 - p.1)
+def Chronos.DimensionCausalEndpoint.speedDiamond.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → ℝ → Set (ℝ × E) :=
+fun {E} [NormedAddCommGroup E] c => {z | speedBefore c (0, 0) z ∧ speedBefore c z (1, 0)}
+convex_ball.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (a : E) (r : ℝ) :
+  Convex ℝ (Metric.ball a r)
+Prod.norm_def.{u_2, u_3} {E : Type u_2} {F : Type u_3} [Norm E] [Norm F] (x : E × F) : ‖x‖ = max ‖x.1‖ ‖x.2‖
+Chronos.DimensionRobustShrinking.recover_robust_shrinking_chart_dimension4 (D : ℕ) (hD : 4 ≤ D) (U V : Set (ℝ × Vec 3))
+  (G : ℝ × Vec 3 → MetricMatrix 4) (a M : ℝ) (ha : 0 < a) (ha1 : a < 1) (hsmall : a ≤ 5 * p 4 / 3924) (hU : IsOpen U)
+  (hconvex : Convex ℝ U) (hp : (0, 0) ∈ U) (hq : (1, 0) ∈ U) (hcontain : speedDiamond (innerSpeed a) ⊆ U)
+  (hbounded : ∀ z ∈ U, ‖z‖ ≤ M) (hV : IsOpen V) (h0 : 0 ∈ V) (hG : ContinuousOn G V)
+  (hSymm : ∀ z ∈ V, Matrix.IsHermitian (G z)) (hRef : ∀ (w : Vec 4), matrixAction (G 0) w = referenceReflection w) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (r : ℝ),
+        0 < r →
+          r < ε → ∀ (y : ℝ), |y - originalMetricScore4 U fun z => G (r • z)| ≤ p 4 / 18 → recoverDimension D y = some 4
+'Chronos.DimensionCanonicalChart.speed_diamond_in_explicit_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionCanonicalChart.recover_canonical_shrinking_chart4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

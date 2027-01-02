@@ -1,0 +1,24 @@
+/Volumes/ResearchSSD/Research/chronos-d47c-r6.aA1OQ7vK/DimensionMetricMeasurability.lean:105:6: warning: 'exact continuous_inner ℝ' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Volumes/ResearchSSD/Research/chronos-d47c-r6.aA1OQ7vK/DimensionMetricMeasurability.lean:105:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Chronos.DimensionMetricMeasurability.matrix_action_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.velocity_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricMeasurability.quadratic_form_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.metric_density_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.metric_admissibility_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.metric_diamond_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricMeasurability.metric_diamond_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricMeasurability.open_joint_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]

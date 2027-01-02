@@ -1,0 +1,40 @@
+/Volumes/ResearchSSD/Research/chronos-d28d-r1.chrGG89o/DimensionRelativeTransfer.lean:58:6: error: Type mismatch
+  add_le_add_left hm ?m.129
+[Error pretty printing: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information]
+/Volumes/ResearchSSD/Research/chronos-d28d-r1.chrGG89o/DimensionRelativeTransfer.lean:63:13: warning: unused variable `hd`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Volumes/ResearchSSD/Research/chronos-d28d-r1.chrGG89o/DimensionRelativeTransfer.lean:65:5: warning: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Volumes/ResearchSSD/Research/chronos-d28d-r1.chrGG89o/DimensionRelativeTransfer.lean:73:5: warning: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Volumes/ResearchSSD/Research/chronos-d28d-r1.chrGG89o/DimensionRelativeTransfer.lean:74:5: warning: unused variable `hk`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Chronos.DimensionRelativeTransfer.physical_uniform_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionRelativeTransfer.physical_uniform_reciprocal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionRelativeTransfer.physical_uniform_comparison_weaker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionRelativeTransfer.physical_comparability_relative_transfer' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionRelativeTransfer.rational_distortion_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionRelativeTransfer.rational_curvature_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionRelativeTransfer.physical_one_tenth_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionRelativeTransfer.physical_scaled_error_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,57 @@
+{
+  "stage": "D47C-R5",
+  "phase": "full",
+  "build": "PASS",
+  "axiom_audit": "PASS",
+  "theorems": {
+    "Chronos.DimensionMetricMeasurability.matrix_action_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.velocity_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.quadratic_form_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.metric_density_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.metric_admissibility_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.metric_diamond_isOpen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.metric_diamond_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.open_joint_constraint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "audit_count": 8,
+  "cumulative_audits": 167,
+  "metric_diamond_measurability": "LEAN_VERIFIED",
+  "regularity_hypotheses": [
+    "IsOpen U",
+    "ContinuousOn G U"
+  ],
+  "normalized_physical_measure": "OPEN",
+  "global_dimension_identification": "OPEN"
+}

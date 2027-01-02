@@ -1,0 +1,14 @@
+DimensionReflection.lean: OK
+DimensionReflection.olean: OK
+predecessor.log: OK
+build.log: OK
+axiom-audit.json: OK
+measure-api.txt: OK
+VERIFICATION.json: OK
+lean-version.txt: OK
+head-before.txt: OK
+head-after.txt: OK
+status-before.txt: OK
+status-after.txt: OK
+local-only-before.txt: OK
+local-only-after.txt: OK

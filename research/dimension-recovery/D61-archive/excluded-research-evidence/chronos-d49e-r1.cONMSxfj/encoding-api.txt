@@ -1,0 +1,134 @@
+lean/FinitePushforward.lean:114:theorem encode_measurable
+lean/FinitePushforward.lean-115-    (r : Ω → Rel)
+lean/FinitePushforward.lean-116-    (hr : ∀ i j : ℕ,
+lean/FinitePushforward.lean-117-      MeasurableSet {x : Ω | r x i j = true}) :
+lean/FinitePushforward.lean-118-    Measurable (fun x => encode (r x)) := by
+lean/FinitePushforward.lean-119-  classical
+lean/FinitePushforward.lean-120-  have hd (i j : ℕ) :
+lean/FinitePushforward.lean-121-      Measurable
+lean/FinitePushforward.lean-122-        (fun x => directedDigit (r x) i j) := by
+lean/FinitePushforward.lean-123-    unfold directedDigit
+lean/FinitePushforward.lean-124-    exact Measurable.ite (hr i j) measurable_const
+lean/FinitePushforward.lean-125-      (Measurable.ite (hr j i)
+lean/FinitePushforward.lean-126-        measurable_const measurable_const)
+lean/FinitePushforward.lean-127-
+lean/FinitePushforward.lean-128-  let pack6 :
+lean/FinitePushforward.lean-129-      Fin 3 × Fin 3 × Fin 3 ×
+lean/FinitePushforward.lean-130-        Fin 3 × Fin 3 × Fin 3 → Code :=
+lean/FinitePushforward.lean-131-    fun t =>
+lean/FinitePushforward.lean-132-      ⟨pack
+lean/FinitePushforward.lean-133-        t.1
+lean/FinitePushforward.lean-134-        t.2.1
+lean/FinitePushforward.lean-135-        t.2.2.1
+lean/FinitePushforward.lean-136-        t.2.2.2.1
+lean/FinitePushforward.lean-137-        t.2.2.2.2.1
+lean/FinitePushforward.lean-138-        t.2.2.2.2.2,
+lean/FinitePushforward.lean-139-        (pack_spec
+lean/FinitePushforward.lean-140-          t.1
+lean/FinitePushforward.lean-141-          t.2.1
+lean/FinitePushforward.lean-142-          t.2.2.1
+lean/FinitePushforward.lean-143-          t.2.2.2.1
+lean/FinitePushforward.lean-144-          t.2.2.2.2.1
+lean/FinitePushforward.lean-145-          t.2.2.2.2.2).1⟩
+lean/FinitePushforward.lean-146-
+lean/FinitePushforward.lean-147-  have ht :
+lean/FinitePushforward.lean-148-      Measurable (fun x : Ω =>
+lean/FinitePushforward.lean-149-        (directedDigit (r x) 0 1,
+--
+lean/PhysicalFourEvent.lean:31:def slot (i : ℕ) : Fin 4 :=
+lean/PhysicalFourEvent.lean-32-  ⟨i % 4, Nat.mod_lt i (by decide)⟩
+lean/PhysicalFourEvent.lean-33-
+lean/PhysicalFourEvent.lean-34-theorem causal_irrefl (p : ℝ × E) :
+lean/PhysicalFourEvent.lean-35-    ¬ precedes p p := by
+lean/PhysicalFourEvent.lean-36-  simp [precedes]
+lean/PhysicalFourEvent.lean-37-
+lean/PhysicalFourEvent.lean-38-theorem causal_trans
+lean/PhysicalFourEvent.lean-39-    {p q r : ℝ × E}
+lean/PhysicalFourEvent.lean-40-    (h₁ : precedes p q)
+lean/PhysicalFourEvent.lean-41-    (h₂ : precedes q r) :
+lean/PhysicalFourEvent.lean-42-    precedes p r := by
+lean/PhysicalFourEvent.lean-43-  unfold precedes at *
+lean/PhysicalFourEvent.lean-44-  have he :
+lean/PhysicalFourEvent.lean-45-      r.2 - p.2 =
+lean/PhysicalFourEvent.lean-46-        (r.2 - q.2) + (q.2 - p.2) := by
+lean/PhysicalFourEvent.lean-47-    abel
+lean/PhysicalFourEvent.lean-48-  have hn :
+lean/PhysicalFourEvent.lean-49-      ‖r.2 - p.2‖ ≤
+lean/PhysicalFourEvent.lean-50-        ‖r.2 - q.2‖ + ‖q.2 - p.2‖ := by
+lean/PhysicalFourEvent.lean-51-    rw [he]
+lean/PhysicalFourEvent.lean-52-    exact norm_add_le _ _
+lean/PhysicalFourEvent.lean-53-  linarith
+lean/PhysicalFourEvent.lean-54-
+lean/PhysicalFourEvent.lean:55:def physicalRel (x : Sample E) : Rel := by
+lean/PhysicalFourEvent.lean-56-  classical
+lean/PhysicalFourEvent.lean-57-  exact fun i j =>
+lean/PhysicalFourEvent.lean-58-    decide (precedes (x (slot i)) (x (slot j)))
+lean/PhysicalFourEvent.lean-59-
+lean/PhysicalFourEvent.lean-60-theorem physicalRel_diagonal
+lean/PhysicalFourEvent.lean-61-    (x : Sample E) (i : ℕ) :
+lean/PhysicalFourEvent.lean-62-    physicalRel x i i = false := by
+lean/PhysicalFourEvent.lean-63-  classical
+lean/PhysicalFourEvent.lean-64-  simp [physicalRel, precedes]
+lean/PhysicalFourEvent.lean-65-
+lean/PhysicalFourEvent.lean-66-theorem physicalRel_asymmetric
+lean/PhysicalFourEvent.lean-67-    (x : Sample E) (i j : ℕ)
+lean/PhysicalFourEvent.lean-68-    (h : physicalRel x i j = true) :
+lean/PhysicalFourEvent.lean-69-    physicalRel x j i = false := by
+lean/PhysicalFourEvent.lean-70-  classical
+lean/PhysicalFourEvent.lean-71-  have h₁ :
+lean/PhysicalFourEvent.lean-72-      precedes (x (slot i)) (x (slot j)) := by
+lean/PhysicalFourEvent.lean-73-    simpa [physicalRel] using h
+lean/PhysicalFourEvent.lean-74-  have h₂ :
+lean/PhysicalFourEvent.lean-75-      ¬ precedes (x (slot j)) (x (slot i)) := by
+lean/PhysicalFourEvent.lean-76-    intro hq
+lean/PhysicalFourEvent.lean-77-    exact causal_irrefl _
+lean/PhysicalFourEvent.lean-78-      (causal_trans h₁ hq)
+lean/PhysicalFourEvent.lean-79-  simp [physicalRel, h₂]
+lean/PhysicalFourEvent.lean-80-
+lean/PhysicalFourEvent.lean-81-theorem physicalRel_transitive
+lean/PhysicalFourEvent.lean-82-    (x : Sample E) (i j k : ℕ)
+lean/PhysicalFourEvent.lean-83-    (hij : physicalRel x i j = true)
+lean/PhysicalFourEvent.lean-84-    (hjk : physicalRel x j k = true) :
+lean/PhysicalFourEvent.lean-85-    physicalRel x i k = true := by
+lean/PhysicalFourEvent.lean-86-  classical
+lean/PhysicalFourEvent.lean-87-  have h₁ :
+lean/PhysicalFourEvent.lean-88-      precedes (x (slot i)) (x (slot j)) := by
+lean/PhysicalFourEvent.lean-89-    simpa [physicalRel] using hij
+lean/PhysicalFourEvent.lean-90-  have h₂ :
+--
+lean/PhysicalFourEvent.lean:96:theorem physicalRel_measurable
+lean/PhysicalFourEvent.lean-97-    (i j : ℕ) :
+lean/PhysicalFourEvent.lean-98-    MeasurableSet
+lean/PhysicalFourEvent.lean-99-      {x : Sample E | physicalRel x i j = true} := by
+lean/PhysicalFourEvent.lean-100-  classical
+lean/PhysicalFourEvent.lean-101-  have hi :
+lean/PhysicalFourEvent.lean-102-      Measurable
+lean/PhysicalFourEvent.lean-103-        (fun x : Sample E => x (slot i)) :=
+lean/PhysicalFourEvent.lean-104-    measurable_pi_apply _
+lean/PhysicalFourEvent.lean-105-  have hj :
+lean/PhysicalFourEvent.lean-106-      Measurable
+lean/PhysicalFourEvent.lean-107-        (fun x : Sample E => x (slot j)) :=
+lean/PhysicalFourEvent.lean-108-    measurable_pi_apply _
+lean/PhysicalFourEvent.lean-109-
+lean/PhysicalFourEvent.lean-110-  have hs :
+lean/PhysicalFourEvent.lean-111-      MeasurableSet
+lean/PhysicalFourEvent.lean-112-        {x : Sample E |
+lean/PhysicalFourEvent.lean-113-          precedes (x (slot i)) (x (slot j))} := by
+lean/PhysicalFourEvent.lean-114-    unfold precedes
+lean/PhysicalFourEvent.lean-115-    exact measurableSet_lt
+lean/PhysicalFourEvent.lean-116-      (hj.snd.sub hi.snd).norm
+lean/PhysicalFourEvent.lean-117-      (hj.fst.sub hi.fst)
+lean/PhysicalFourEvent.lean-118-
+lean/PhysicalFourEvent.lean-119-  simpa [physicalRel] using hs
+lean/PhysicalFourEvent.lean-120-
+lean/PhysicalFourEvent.lean-121-def physicalCode (x : Sample E) : Code :=
+lean/PhysicalFourEvent.lean-122-  encode (physicalRel x)
+lean/PhysicalFourEvent.lean-123-
+lean/PhysicalFourEvent.lean-124-theorem physicalCode_decode
+lean/PhysicalFourEvent.lean-125-    (x : Sample E) (i j : ℕ)
+lean/PhysicalFourEvent.lean-126-    (hi : i < 4) (hj : j < 4) :
+lean/PhysicalFourEvent.lean-127-    decode (physicalCode x).val i j =
+lean/PhysicalFourEvent.lean-128-      physicalRel x i j := by
+lean/PhysicalFourEvent.lean-129-  unfold physicalCode
+lean/PhysicalFourEvent.lean-130-  exact decode_encode
+lean/PhysicalFourEvent.lean-131-    (physicalRel x)

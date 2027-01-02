@@ -1,0 +1,34 @@
+{
+  "stage": "D47C-R5",
+  "phase": "generic",
+  "build": "PASS",
+  "axiom_audit": "PASS",
+  "theorems": {
+    "Chronos.DimensionMetricMeasurability.matrix_action_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.velocity_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.quadratic_form_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.metric_density_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionMetricMeasurability.open_joint_constraint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "audit_count": 5
+}

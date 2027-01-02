@@ -1,0 +1,5 @@
+MeasureTheory.Measure.IsAddHaarMeasure.{u_3} {G : Type u_3} [AddGroup G] [TopologicalSpace G] [MeasurableSpace G]
+  (μ : Measure G) : Prop
+MeasureTheory.Measure.addHaar_preimage_linearMap.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] {f : E →ₗ[ℝ] E}
+  (hf : LinearMap.det f ≠ 0) (s : Set E) : μ (⇑f ⁻¹' s) = ENNReal.ofReal |(LinearMap.det f)⁻¹| * μ s

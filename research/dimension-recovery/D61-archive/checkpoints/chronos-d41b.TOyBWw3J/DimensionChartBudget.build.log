@@ -1,0 +1,5 @@
+'Chronos.DimensionChartBudget.two_chart_score_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionChartBudget.bracket_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionChartBudget.decreasing_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionChartBudget.geometric_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionChartBudget.integrated_chart_error' depends on axioms: [propext, Classical.choice, Quot.sound]

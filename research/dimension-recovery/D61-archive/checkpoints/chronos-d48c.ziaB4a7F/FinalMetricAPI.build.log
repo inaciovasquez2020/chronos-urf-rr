@@ -1,0 +1,95 @@
+@Chronos.DimensionMetricDiamond.metric_diamond_sandwich : ∀ {n : ℕ} (U : Set (ℝ × Chronos.DimensionMetricDensity.Vec n))
+  (G : ℝ × Chronos.DimensionMetricDensity.Vec n → Chronos.DimensionMetricDensity.MetricMatrix (n + 1)) (a : ℝ),
+  0 ≤ a →
+    a < 1 →
+      Convex ℝ U →
+        (0, 0) ∈ U →
+          (1, 0) ∈ U →
+            Chronos.DimensionCausalEndpoint.speedDiamond (Chronos.DimensionMetricCone.innerSpeed a) ⊆ U →
+              (∀ z ∈ U, Matrix.IsHermitian (G z)) →
+                (∀ z ∈ U,
+                    ∀ (w : Chronos.DimensionMetricDensity.Vec (n + 1)),
+                      ‖Chronos.DimensionMetricDensity.matrixAction (G z) w -
+                            Chronos.DimensionMetricDensity.referenceReflection w‖ ≤
+                        a * ‖w‖) →
+                  Chronos.DimensionCausalEndpoint.speedDiamond (Chronos.DimensionMetricCone.innerSpeed a) ⊆
+                      Chronos.DimensionCausalEndpoint.chartDiamond U (Chronos.DimensionMetricDiamond.metricTimelike G) ∧
+                    Chronos.DimensionCausalEndpoint.chartDiamond U (Chronos.DimensionMetricDiamond.metricTimelike G) ⊆
+                      Chronos.DimensionCausalEndpoint.speedDiamond (Chronos.DimensionMetricCone.outerSpeed a)
+Chronos.DimensionMetricIntegrated.metric_speeds_positive : ∀ (a : ℝ),
+  0 ≤ a → a < 1 → 0 < Chronos.DimensionMetricCone.innerSpeed a ∧ 0 < Chronos.DimensionMetricCone.outerSpeed a
+@Chronos.DimensionMetricIntegrated.integrated_envelope_distortion : ∀ {n : ℕ}
+  (μ : Measure (ℝ × Chronos.DimensionMetricDensity.Vec n)) [μ.IsAddHaarMeasure],
+  1 ≤ n →
+    ∀ (U : Set (ℝ × Chronos.DimensionMetricDensity.Vec n))
+      (G : ℝ × Chronos.DimensionMetricDensity.Vec n → Chronos.DimensionMetricDensity.MetricMatrix (n + 1)) (a : ℝ),
+      0 ≤ a →
+        a < 1 →
+          Convex ℝ U →
+            (0, 0) ∈ U →
+              (1, 0) ∈ U →
+                Chronos.DimensionCausalEndpoint.speedDiamond (Chronos.DimensionMetricCone.innerSpeed a) ⊆ U →
+                  (∀ z ∈ U, Matrix.IsHermitian (G z)) →
+                    (∀ z ∈ U,
+                        ∀ (w : Chronos.DimensionMetricDensity.Vec (n + 1)),
+                          ‖Chronos.DimensionMetricDensity.matrixAction (G z) w -
+                                Chronos.DimensionMetricDensity.referenceReflection w‖ ≤
+                            a * ‖w‖) →
+                      ∃ k,
+                        1 ≤ k ∧
+                          k ^ 2 = 1 / Chronos.DimensionMetricVolumeBudget.distortion a ^ (3 * (n + 1) - 2) ∧
+                            ENNReal.ofReal (Chronos.DimensionMetricIntegrated.upperDensity (n + 1) a) *
+                                  μ
+                                    (Chronos.DimensionCausalEndpoint.chartDiamond U
+                                      (Chronos.DimensionMetricDiamond.metricTimelike G)) /
+                                (ENNReal.ofReal (Chronos.DimensionMetricIntegrated.lowerDensity (n + 1) a) *
+                                  μ
+                                    (Chronos.DimensionCausalEndpoint.speedDiamond
+                                      (Chronos.DimensionMetricCone.innerSpeed a))) ≤
+                              ENNReal.ofReal k
+@Chronos.DimensionPhysicalMeasure.metric_physical_measure_bounds : ∀ {n : ℕ}
+  (μ : Measure (ℝ × Chronos.DimensionMetricDensity.Vec n)) (U : Set (ℝ × Chronos.DimensionMetricDensity.Vec n))
+  (G : ℝ × Chronos.DimensionMetricDensity.Vec n → Chronos.DimensionMetricDensity.MetricMatrix (n + 1)) (a : ℝ),
+  0 ≤ a →
+    a < 1 →
+      IsOpen U →
+        ContinuousOn G U →
+          (∀ z ∈ U, Matrix.IsHermitian (G z)) →
+            (∀ z ∈ U,
+                ∀ (w : Chronos.DimensionMetricDensity.Vec (n + 1)),
+                  ‖Chronos.DimensionMetricDensity.matrixAction (G z) w -
+                        Chronos.DimensionMetricDensity.referenceReflection w‖ ≤
+                    a * ‖w‖) →
+              ENNReal.ofReal (Chronos.DimensionMetricIntegrated.lowerDensity (n + 1) a) *
+                    μ
+                      (Chronos.DimensionCausalEndpoint.chartDiamond U
+                        (Chronos.DimensionMetricDiamond.metricTimelike G)) ≤
+                  (Chronos.DimensionPhysicalMeasure.metricMeasure μ U G) univ ∧
+                (Chronos.DimensionPhysicalMeasure.metricMeasure μ U G) univ ≤
+                  ENNReal.ofReal (Chronos.DimensionMetricIntegrated.upperDensity (n + 1) a) *
+                    μ (Chronos.DimensionCausalEndpoint.chartDiamond U (Chronos.DimensionMetricDiamond.metricTimelike G))
+@Chronos.DimensionNormalizedPhysicalMeasure.physical_probability_from_sandwich : ∀ {n : ℕ}
+  (μ : Measure (ℝ × Chronos.DimensionMetricDensity.Vec n)) [μ.IsAddHaarMeasure]
+  (U : Set (ℝ × Chronos.DimensionMetricDensity.Vec n))
+  (G : ℝ × Chronos.DimensionMetricDensity.Vec n → Chronos.DimensionMetricDensity.MetricMatrix (n + 1)) (a l h : ℝ),
+  0 ≤ a →
+    a < 1 →
+      0 < l →
+        0 < h →
+          IsOpen U →
+            ContinuousOn G U →
+              (∀ z ∈ U, Matrix.IsHermitian (G z)) →
+                (∀ z ∈ U,
+                    ∀ (w : Chronos.DimensionMetricDensity.Vec (n + 1)),
+                      ‖Chronos.DimensionMetricDensity.matrixAction (G z) w -
+                            Chronos.DimensionMetricDensity.referenceReflection w‖ ≤
+                        a * ‖w‖) →
+                  Chronos.DimensionCausalEndpoint.speedDiamond l ⊆
+                      Chronos.DimensionCausalEndpoint.chartDiamond U (Chronos.DimensionMetricDiamond.metricTimelike G) →
+                    Chronos.DimensionCausalEndpoint.chartDiamond U (Chronos.DimensionMetricDiamond.metricTimelike G) ⊆
+                        Chronos.DimensionCausalEndpoint.speedDiamond h →
+                      IsProbabilityMeasure (Chronos.DimensionNormalizedPhysicalMeasure.physicalProbability μ U G) ∧
+                        (Chronos.DimensionNormalizedPhysicalMeasure.physicalProbability μ U G)
+                            (Chronos.DimensionCausalEndpoint.chartDiamond U
+                              (Chronos.DimensionMetricDiamond.metricTimelike G)) =
+                          1

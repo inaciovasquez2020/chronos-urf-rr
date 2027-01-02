@@ -1,0 +1,43 @@
+ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc.{u_1} {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {X : Ω → ℝ}
+  [IsProbabilityMeasure μ] {a b : ℝ} (hm : AEMeasurable X μ) (hb : ∀ᵐ (ω : Ω) ∂μ, X ω ∈ Icc a b) :
+  HasSubgaussianMGF (fun ω => X ω - ∫ (x : Ω), X x ∂μ) ((‖b - a‖₊ / 2) ^ 2) μ
+ProbabilityTheory.iIndepFun_pi.{u_14, u_15, u_16} {ι : Type u_14} [Fintype ι] {Ω : ι → Type u_15}
+  {mΩ : (i : ι) → MeasurableSpace (Ω i)} {μ : (i : ι) → Measure (Ω i)} [∀ (i : ι), IsProbabilityMeasure (μ i)]
+  {𝓧 : ι → Type u_16} [(i : ι) → MeasurableSpace (𝓧 i)] {X : (i : ι) → Ω i → 𝓧 i}
+  (mX : ∀ (i : ι), AEMeasurable (X i) (μ i)) : iIndepFun (fun i ω => X i (ω i)) (Measure.pi μ)
+ProbabilityTheory.HasSubgaussianMGF.of_map.{u_1, u_2} {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {c : ℝ≥0} {Ω' : Type u_2}
+  {mΩ' : MeasurableSpace Ω'} {μ : Measure Ω'} {Y : Ω' → Ω} {X : Ω → ℝ} (hY : AEMeasurable Y μ)
+  (h : HasSubgaussianMGF X c (Measure.map Y μ)) : HasSubgaussianMGF (X ∘ Y) c μ
+ProbabilityTheory.HasSubgaussianMGF.sum_of_iIndepFun.{u_1, u_2} {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
+  {ι : Type u_2} {X : ι → Ω → ℝ} (h_indep : iIndepFun X μ) {c : ι → ℝ≥0} {s : Finset ι}
+  (h_subG : ∀ i ∈ s, HasSubgaussianMGF (X i) (c i) μ) : HasSubgaussianMGF (fun ω => ∑ i ∈ s, X i ω) (∑ i ∈ s, c i) μ
+ProbabilityTheory.HasSubgaussianMGF.measure_ge_le.{u_1} {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
+  {X : Ω → ℝ} {c : ℝ≥0} (h : HasSubgaussianMGF X c μ) {ε : ℝ} (hε : 0 ≤ ε) :
+  μ.real {ω | ε ≤ X ω} ≤ Real.exp (-ε ^ 2 / (2 * ↑c))
+MeasureTheory.measurePreserving_eval.{u_1, u_3} {ι : Type u_1} {α : ι → Type u_3} [Fintype ι]
+  [(i : ι) → MeasurableSpace (α i)] (μ : (i : ι) → Measure (α i)) [∀ (i : ι), IsProbabilityMeasure (μ i)] (i : ι) :
+  MeasurePreserving (Function.eval i) (Measure.pi μ) (μ i)
+MeasureTheory.measureReal_union_le.{u_1} {α : Type u_1} {x✝ : MeasurableSpace α} {μ : Measure α} (s₁ s₂ : Set α) :
+  μ.real (s₁ ∪ s₂) ≤ μ.real s₁ + μ.real s₂
+Chronos.DimensionScoreBounds.front_range (k : Code) : 0 ≤ front k ∧ front k ≤ 1
+Chronos.DimensionDiamondOpenness.chart_before_open.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (U : Set (ℝ × E)) (T : ℝ × E → ℝ → E → Prop) (hO : IsOpen (admissibilityRegion U T)) :
+  IsOpen {r | chartBefore U T r.1 r.2}
+/Volumes/ResearchSSD/Research/chronos-d53a.xZ4uVlhy/DimensionPhysicalConfidence.lean:212:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Volumes/ResearchSSD/Research/chronos-d53a.xZ4uVlhy/DimensionPhysicalConfidence.lean:178:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Volumes/ResearchSSD/Research/chronos-d53a.xZ4uVlhy/DimensionPhysicalConfidence.lean:212:34: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Chronos.DimensionPhysicalConfidence.bounded_iid_block_mean_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPhysicalConfidence.curved_block_score_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPhysicalConfidence.curved_dimension4_failure_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

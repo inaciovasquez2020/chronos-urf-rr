@@ -1,0 +1,17 @@
+def Chronos.DimensionPhysicalMeasure.metricMeasure : {n : ℕ} →
+  Measure (ℝ × Vec n) → Set (ℝ × Vec n) → (ℝ × Vec n → MetricMatrix (n + 1)) → Measure (ℝ × Vec n) :=
+fun {n} μ U G => weightedMeasure μ (chartDiamond U (metricTimelike G)) fun z => ENNReal.ofReal (metricDensity (G z))
+def Chronos.DimensionPhysicalMeasureCore.weightedMeasure.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → Measure X → Set X → (X → ℝ≥0∞) → Measure X :=
+fun {X} [MeasurableSpace X] μ C ρ => μ.withDensity (C.indicator ρ)
+def Chronos.DimensionPhysicalNormalizationCore.normalizeMeasure.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → Measure X → Measure X :=
+fun {X} [MeasurableSpace X] ν => (ν univ)⁻¹ • ν
+def Chronos.DimensionNormalizedPhysicalMeasure.physicalProbability : {n : ℕ} →
+  Measure (ℝ × Vec n) → Set (ℝ × Vec n) → (ℝ × Vec n → MetricMatrix (n + 1)) → Measure (ℝ × Vec n) :=
+fun {n} μ U G => normalizeMeasure (metricMeasure μ U G)
+'Chronos.DimensionProbabilityScale.normalize_measure_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionProbabilityScale.metric_measure_scale_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionProbabilityScale.physical_probability_scale_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

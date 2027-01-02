@@ -1,0 +1,9 @@
+'Chronos.DimensionMetricScoreInstantiation.spatial_dilation_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricScoreInstantiation.metric_chart_pullback_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricScoreInstantiation.actual_metric_score_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

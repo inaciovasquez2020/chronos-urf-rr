@@ -1,0 +1,48 @@
+{
+  "module": "DimensionCausalEndpoint",
+  "build": "PASS",
+  "axiom_audits": {
+    "Chronos.DimensionCausalEndpoint.strict_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionCausalEndpoint.chartBefore_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionCausalEndpoint.inner_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionCausalEndpoint.outer_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionCausalEndpoint.endpoint_sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionCausalEndpoint.speedDiamond_membership": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionCausalEndpoint.speedDiamond_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionCausalEndpoint.diamond_sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "theorem_count": 8,
+  "timeout_seconds": 300
+}

@@ -1,0 +1,14 @@
+/Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricDensity.lean:91:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricDensity.lean:116:13: warning: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Chronos.DimensionMetricDensity.referenceReflection_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricDensity.action_norm_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricDensity.matrix_action_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricDensity.eigenvalue_absolute_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricDensity.determinant_absolute_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricDensity.metric_density_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricDensity.exact_density_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricDensity.metric_density_field_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

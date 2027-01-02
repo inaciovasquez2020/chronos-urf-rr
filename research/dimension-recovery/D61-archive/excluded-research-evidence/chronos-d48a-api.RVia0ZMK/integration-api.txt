@@ -1,0 +1,589 @@
+=== AUTHENTICATED CHRONOS INTERFACES ===
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d42b.4Hf7zdLv/DimensionVolumeRatio.lean
+11: theorem factor_ratio_bound
+12:     (lo hi α β : ℝ≥0∞)
+13:     (hlo0 : lo ≠ 0)
+14:     (hloT : lo ≠ ⊤)
+15:     (a b : ℝ)
+16:     (ha : 0 ≤ a)
+17:     (hD : hi/lo ≤ ENNReal.ofReal a)
+18:     (hV : β/α ≤ ENNReal.ofReal b) :
+19:     (hi*β)/(lo*α) ≤ ENNReal.ofReal (a*b) := by
+
+27: theorem geometric_ratio_cap
+28:     (d : ℕ) (hd : 2 ≤ d)
+29:     (ρ k a b : ℝ)
+30:     (hρ : 0 < ρ)
+31:     (hk : 1 ≤ k)
+32:     (ha : 0 ≤ a)
+33:     (hb : 0 ≤ b)
+34:     (hk2 : k^2 = 1/ρ^(3*d-2))
+35:     (ha2 : a^2 ≤ 1/ρ^d)
+36:     (hbnd : b ≤ 1/ρ^(d-1)) :
+37:     a*b ≤ k := by
+
+77: theorem dimension_density_ratio_budget
+78:     (d : ℕ) (hd : 2 ≤ d)
+79:     (ρ k a b : ℝ)
+80:     (hρ : 0 < ρ)
+81:     (hk : 1 ≤ k)
+82:     (ha : 0 ≤ a)
+83:     (hb : 0 ≤ b)
+84:     (hk2 : k^2 = 1/ρ^(3*d-2))
+85:     (ha2 : a^2 ≤ 1/ρ^d)
+86:     (hbnd : b ≤ 1/ρ^(d-1))
+87:     (lo hi α β : ℝ≥0∞)
+88:     (hlo0 : lo ≠ 0)
+89:     (hloT : lo ≠ ⊤)
+90:     (hD : hi/lo ≤ ENNReal.ofReal a)
+91:     (hV : β/α ≤ ENNReal.ofReal b) :
+92:     (hi*β)/(lo*α) ≤ ENNReal.ofReal k := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricDensity.lean
+151: def metricDensity {d : ℕ}
+152:     (A : MetricMatrix d) : ℝ :=
+153:   Real.sqrt |A.det|
+154: 
+
+155: theorem metric_density_band
+156:     {d : ℕ} {A : MetricMatrix d}
+157:     (hA : A.IsHermitian)
+158:     (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+159:     (hpert : ∀ v : Vec d,
+160:       ‖matrixAction A v - referenceReflection v‖ ≤
+161:         a * ‖v‖) :
+162:     Real.sqrt ((1-a)^d) ≤ metricDensity A ∧
+163:     metricDensity A ≤ Real.sqrt ((1+a)^d) := by
+
+170: theorem exact_density_ratio
+171:     (d : ℕ) (a : ℝ)
+172:     (ha : 0 ≤ a) (ha1 : a < 1) :
+173:     (Real.sqrt ((1+a)^d) /
+174:       Real.sqrt ((1-a)^d))^2 =
+175:       1/(((1-a)/(1+a))^d) := by
+
+185: theorem metric_density_field_bounds
+186:     {X : Type*} [MeasurableSpace X]
+187:     (μ : Measure X)
+188:     (C : Set X)
+189:     (d : ℕ)
+190:     (G : X → MetricMatrix d)
+191:     (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+192:     (hSymm : ∀ x, (G x).IsHermitian)
+193:     (hpert : ∀ x (v : Vec d),
+194:       ‖matrixAction (G x) v -
+195:         referenceReflection v‖ ≤ a*‖v‖) :
+196:     (fun _ : X =>
+197:       ENNReal.ofReal (Real.sqrt ((1-a)^d)))
+198:         ≤ᵐ[μ.restrict C]
+199:       (fun x => ENNReal.ofReal (metricDensity (G x)))
+200:     ∧
+201:     (fun x => ENNReal.ofReal (metricDensity (G x)))
+202:         ≤ᵐ[μ.restrict C]
+203:       (fun _ : X =>
+204:         ENNReal.ofReal (Real.sqrt ((1+a)^d))) := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d44b-r1.2jvj4NW1/DimensionMetricDiamond.lean
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d46a.wohpQI7N/DimensionGeometricVolume.lean
+38: theorem reference_volume_comparison
+39:     (l h r : ℝ)
+40:     (hl : 0 < l) (hh : 0 < h)
+41:     (hr : 0 ≤ r)
+42:     (hbudget :
+43:       h ^ Module.finrank ℝ E ≤
+44:         r * l ^ Module.finrank ℝ E) :
+45:     μ (speedDiamond h) ≤
+46:       ENNReal.ofReal r * μ (speedDiamond l) := by
+
+54: theorem curved_volume_positive
+55:     (C : Set (ℝ × E))
+56:     (l : ℝ) (hl : 0 < l)
+57:     (hinner : speedDiamond l ⊆ C) :
+58:     0 < μ C := by
+
+63: theorem curved_volume_finite
+64:     (C : Set (ℝ × E))
+65:     (h : ℝ) (hh : 0 < h)
+66:     (houter : C ⊆ speedDiamond h) :
+67:     μ C < ⊤ := by
+
+72: theorem curved_volume_comparison
+73:     (C : Set (ℝ × E))
+74:     (l h r : ℝ)
+75:     (hl : 0 < l) (hh : 0 < h)
+76:     (hr : 0 ≤ r)
+77:     (hinner : speedDiamond l ⊆ C)
+78:     (houter : C ⊆ speedDiamond h)
+79:     (hbudget :
+80:       h ^ Module.finrank ℝ E ≤
+81:         r * l ^ Module.finrank ℝ E) :
+82:     0 < μ C ∧
+83:       μ C < ⊤ ∧
+84:       μ (speedDiamond l) ≤ μ C ∧
+85:       μ C ≤ ENNReal.ofReal r *
+86:         μ (speedDiamond l) := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d46b.mHrisqOe/DimensionMetricVolumeBudget.lean
+19: def distortion (a : ℝ) : ℝ :=
+20:   (1 - a) / (1 + a)
+21: 
+
+22: theorem distortion_positive
+23:     (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) :
+24:     0 < distortion a := by
+
+30: theorem distortion_le_one
+31:     (a : ℝ) (ha : 0 ≤ a) :
+32:     distortion a ≤ 1 := by
+
+49: theorem metric_power_budget
+50:     (a l h : ℝ)
+51:     (ha : 0 ≤ a) (ha1 : a < 1)
+52:     (hh : 0 < h)
+53:     (hratio : l / h = distortion a)
+54:     (n : ℕ) :
+55:     h ^ n ≤
+56:       (1 / (distortion a) ^ n) * l ^ n := by
+
+73: theorem metric_curved_volume_budget
+74:     (C : Set (ℝ × E))
+75:     (a l h : ℝ)
+76:     (ha : 0 ≤ a) (ha1 : a < 1)
+77:     (hl : 0 < l) (hh : 0 < h)
+78:     (hratio : l / h = distortion a)
+79:     (hinner : speedDiamond l ⊆ C)
+80:     (houter : C ⊆ speedDiamond h) :
+81:     0 < μ C ∧
+82:       μ C < ⊤ ∧
+83:       μ (speedDiamond l) ≤ μ C ∧
+84:       μ C ≤
+85:         ENNReal.ofReal
+86:           (1 / (distortion a) ^ Module.finrank ℝ E) *
+87:         μ (speedDiamond l) := by
+
+98: theorem metric_curved_volume_ratio
+99:     (C : Set (ℝ × E))
+100:     (a l h : ℝ)
+101:     (ha : 0 ≤ a) (ha1 : a < 1)
+102:     (hl : 0 < l) (hh : 0 < h)
+103:     (hratio : l / h = distortion a)
+104:     (hinner : speedDiamond l ⊆ C)
+105:     (houter : C ⊆ speedDiamond h) :
+106:     μ C / μ (speedDiamond l) ≤
+107:       ENNReal.ofReal
+108:         (1 / (distortion a) ^ Module.finrank ℝ E) := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d46c-b.rKNNj5Xk/DimensionMetricIntegrated.lean
+25: def lowerDensity (d : ℕ) (a : ℝ) : ℝ :=
+26:   Real.sqrt ((1-a)^d)
+27: 
+
+28: def upperDensity (d : ℕ) (a : ℝ) : ℝ :=
+29:   Real.sqrt ((1+a)^d)
+30: 
+
+42: theorem lower_density_positive
+43:     (d : ℕ) (a : ℝ) (ha1 : a < 1) :
+44:     0 < lowerDensity d a := by
+
+49: theorem density_envelope_ratio
+50:     (d : ℕ) (a : ℝ)
+51:     (ha : 0 ≤ a) (ha1 : a < 1) :
+52:     ENNReal.ofReal (upperDensity d a) /
+53:       ENNReal.ofReal (lowerDensity d a) =
+54:     ENNReal.ofReal
+55:       (upperDensity d a / lowerDensity d a) := by
+
+60: theorem metric_field_density_envelope
+61:     {n : ℕ}
+62:     (U : Set (ℝ × Vec n))
+63:     (G : ℝ × Vec n → MetricMatrix (n+1))
+64:     (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+65:     (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+66:     (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+67:       ‖matrixAction (G z) w -
+68:         referenceReflection w‖ ≤ a * ‖w‖) :
+69:     ∀ z ∈ U,
+70:       lowerDensity (n+1) a ≤ metricDensity (G z) ∧
+71:       metricDensity (G z) ≤ upperDensity (n+1) a := by
+
+83: theorem metric_coordinate_ratio
+84:     (U : Set (ℝ × Vec n))
+85:     (G : ℝ × Vec n → MetricMatrix (n+1))
+86:     (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+87:     (hU : Convex ℝ U)
+88:     (hp : (0,0) ∈ U)
+89:     (hq : (1,0) ∈ U)
+90:     (hcontain : speedDiamond (innerSpeed a) ⊆ U)
+91:     (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+92:     (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+93:       ‖matrixAction (G z) w -
+94:         referenceReflection w‖ ≤ a * ‖w‖) :
+95:     μ (chartDiamond U (metricTimelike G)) /
+96:       μ (speedDiamond (innerSpeed a)) ≤
+97:     ENNReal.ofReal (1 / (distortion a)^n) := by
+
+116: theorem integrated_envelope_distortion
+117:     (hn : 1 ≤ n)
+118:     (U : Set (ℝ × Vec n))
+119:     (G : ℝ × Vec n → MetricMatrix (n+1))
+120:     (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+121:     (hU : Convex ℝ U)
+122:     (hp : (0,0) ∈ U)
+123:     (hq : (1,0) ∈ U)
+124:     (hcontain : speedDiamond (innerSpeed a) ⊆ U)
+125:     (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+126:     (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+127:       ‖matrixAction (G z) w -
+128:         referenceReflection w‖ ≤ a * ‖w‖) :
+129:     ∃ k : ℝ,
+130:       1 ≤ k ∧
+131:       k^2 = 1 / (distortion a)^(3*(n+1)-2) ∧
+132:       (ENNReal.ofReal (upperDensity (n+1) a) *
+133:         μ (chartDiamond U (metricTimelike G))) /
+134:       (ENNReal.ofReal (lowerDensity (n+1) a) *
+135:         μ (speedDiamond (innerSpeed a))) ≤
+136:       ENNReal.ofReal k := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d47a-r1.KJvCSrT8/DimensionEndpointStability.lean
+121: theorem chart_diamond_subset_chart
+122:     (U : Set (ℝ × E))
+123:     (T : (ℝ × E) → ℝ → E → Prop) :
+124:     chartDiamond U T ⊆ U := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-d47c-r6.aA1OQ7vK/DimensionMetricMeasurability.lean
+111: theorem metric_density_continuous (d : ℕ) :
+112:     Continuous
+113:       (fun A : MetricMatrix d =>
+114:         metricDensity A) := by
+
+246: theorem metric_diamond_measurable
+247:     {n : ℕ}
+248:     (U : Set (ℝ × Vec n))
+249:     (G : ℝ × Vec n → MetricMatrix (n+1))
+250:     (hU : IsOpen U)
+251:     (hG : ContinuousOn G U) :
+252:     MeasurableSet
+253:       (chartDiamond U (metricTimelike G)) :=
+254:   (metric_diamond_isOpen U G hU hG).measurableSet
+255: 
+256: end
+257: end Chronos.DimensionMetricMeasurability
+258: 
+259: #print axioms Chronos.DimensionMetricMeasurability.matrix_action_continuous
+260: #print axioms Chronos.DimensionMetricMeasurability.velocity_continuous
+261: #print axioms Chronos.DimensionMetricMeasurability.quadratic_form_continuous
+262: #print axioms Chronos.DimensionMetricMeasurability.metric_density_continuous
+263: #print axioms Chronos.DimensionMetricMeasurability.metric_admissibility_open
+264: #print axioms Chronos.DimensionMetricMeasurability.metric_diamond_isOpen
+265: #print axioms Chronos.DimensionMetricMeasurability.metric_diamond_measurable
+266: 
+267: #print axioms Chronos.DimensionMetricMeasurability.open_joint_constraint
+
+=== PINNED MATHLIB INTEGRATION API ===
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/BorelSpace/Real.lean
+237: theorem measurable_ofReal : Measurable ENNReal.ofReal :=
+238:   ENNReal.continuous_ofReal.measurable
+239: 
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/AEEqFun.lean
+910: theorem lintegral_mono {f g : α →ₘ[μ] ℝ≥0∞} : f ≤ g → lintegral f ≤ lintegral g :=
+911:   induction_on₂ f g fun _f _ _g _ hfg => lintegral_mono_ae hfg
+912: 
+913: section Abs
+914: 
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConvergenceInMeasure.lean
+161: theorem indicator {F : Type*} [PseudoEMetricSpace F] [Zero F] {f : ι → α → F} {g : α → F}
+162:     (hg : TendstoInMeasure μ f l g) (s : Set α) :
+163:     TendstoInMeasure μ (fun i => s.indicator (f i)) l (s.indicator g) := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/LocallyIntegrable.lean
+365: theorem LocallyIntegrable.indicator {f : X → ε''} (hf : LocallyIntegrable f μ) {s : Set X}
+366:     (hs : MeasurableSet s) : LocallyIntegrable (s.indicator f) μ := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSeminorm/Indicator.lean
+132: lemma MemLp.indicator {f : α → ε} (hs : MeasurableSet s) (hf : MemLp f p μ) :
+133:     MemLp (s.indicator f) p μ :=
+134:   ⟨hf.aestronglyMeasurable.indicator hs, lt_of_le_of_lt (eLpNorm_indicator_le f) (by finiteness)⟩
+135: 
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/SimpleFunc.lean
+164: theorem measurableSet_preimage (f : α →ₛ β) (s) : MeasurableSet (f ⁻¹' s) :=
+165:   measurableSet_cut (fun _ b => b ∈ s) f fun b => MeasurableSet.const (b ∈ s)
+166: 
+167: /-- A simple function is measurable -/
+168: @[fun_prop]
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/SimpleFunc.lean
+478: theorem smul_apply [SMul K β] (k : K) (f : α →ₛ β) (a : α) : (k • f) a = k • f a :=
+479:   rfl
+480: 
+481: instance hasNatSMul [AddMonoid β] : SMul ℕ (α →ₛ β) := inferInstance
+482: 
+483: @[to_additive existing hasNatSMul]
+484: instance hasNatPow [Monoid β] : Pow (α →ₛ β) ℕ :=
+485:   ⟨fun f n => f.map (· ^ n)⟩
+486: 
+487: @[simp]
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/SimpleFunc.lean
+771: theorem restrict_apply (f : α →ₛ β) {s : Set α} (hs : MeasurableSet s) (a) :
+772:     restrict f s a = indicator s f a := by simp only [f.coe_restrict hs]
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/SimpleFunc.lean
+1097: theorem lintegral_mono {f g : α →ₛ ℝ≥0∞} (hfg : f ≤ g) (hμν : μ ≤ ν) :
+1098:     f.lintegral μ ≤ g.lintegral ν :=
+1099:   (lintegral_mono_fun hfg).trans (lintegral_mono_measure hμν)
+1100: 
+1101: /-- `SimpleFunc.lintegral` depends only on the measures of `f ⁻¹' {y}`. -/
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/SpecialFunctions/Basic.lean
+93: theorem measurable_ofReal : Measurable ((↑) : ℝ → ℂ) :=
+94:   continuous_ofReal.measurable
+95: 
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/SpecialFunctions/RCLike.lean
+63: theorem RCLike.measurable_ofReal : Measurable ((↑) : ℝ → 𝕜) :=
+64:   RCLike.continuous_ofReal.measurable
+65: 
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/StronglyMeasurable/AEStronglyMeasurable.lean
+518: protected theorem indicator [Zero β] (hfm : AEStronglyMeasurable f μ) {s : Set α}
+519:     (hs : MeasurableSet s) : AEStronglyMeasurable (s.indicator f) μ :=
+520:   (aestronglyMeasurable_indicator_iff hs).mpr hfm.restrict
+521: 
+522: @[fun_prop]
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Group/FundamentalDomain.lean
+198: theorem restrict_restrict (h : IsFundamentalDomain G s μ) (g : G) (t : Set α) :
+199:     (μ.restrict t).restrict (g • s) = μ.restrict (g • s ∩ t) :=
+200:   restrict_restrict₀ ((h.nullMeasurableSet_smul g).mono restrict_le_self)
+201: 
+202: @[to_additive]
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean
+352: theorem lintegral_const_mul (r : ℝ≥0∞) {f : α → ℝ≥0∞} (hf : Measurable f) :
+353:     ∫⁻ a, r * f a ∂μ = r * ∫⁻ a, f a ∂μ :=
+354:   calc
+355:     ∫⁻ a, r * f a ∂μ = ∫⁻ a, ⨆ n, (const α r * eapprox f n) a ∂μ := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Lebesgue/Basic.lean
+84: theorem lintegral_mono ⦃f g : α → ℝ≥0∞⦄ (hfg : f ≤ g) : ∫⁻ a, f a ∂μ ≤ ∫⁻ a, g a ∂μ :=
+85:   lintegral_mono' (le_refl μ) hfg
+86: 
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Lebesgue/Basic.lean
+110: theorem lintegral_const (c : ℝ≥0∞) : ∫⁻ _, c ∂μ = c * μ univ := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Lebesgue/Basic.lean
+217: theorem lintegral_mono_ae {f g : α → ℝ≥0∞} (h : ∀ᵐ a ∂μ, f a ≤ g a) :
+218:     ∫⁻ a, f a ∂μ ≤ ∫⁻ a, g a ∂μ := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Lebesgue/Basic.lean
+493: theorem lintegral_indicator {s : Set α} (hs : MeasurableSet s) (f : α → ℝ≥0∞) :
+494:     ∫⁻ a, s.indicator f a ∂μ = ∫⁻ a in s, f a ∂μ := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Lebesgue/Basic.lean
+524: theorem lintegral_indicator_const {s : Set α} (hs : MeasurableSet s) (c : ℝ≥0∞) :
+525:     ∫⁻ a, s.indicator (fun _ => c) a ∂μ = c * μ s :=
+526:   lintegral_indicator_const₀ hs.nullMeasurableSet c
+527: 
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/MeasurableSpace/Basic.lean
+288: theorem measurableSet_preimage {t : Set β} (hf : Measurable f) (ht : MeasurableSet t) :
+289:     MeasurableSet (f ⁻¹' t) :=
+290:   hf ht
+291: 
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean
+640: theorem Set.measurable_restrict (s : Set δ) : Measurable (s.restrict (π := X)) :=
+641:   measurable_pi_lambda _ fun _ ↦ measurable_pi_apply _
+642: 
+643: @[fun_prop]
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean
+649: theorem Finset.measurable_restrict (s : Finset δ) : Measurable (s.restrict (π := X)) :=
+650:   measurable_pi_lambda _ fun _ ↦ measurable_pi_apply _
+651: 
+652: @[fun_prop]
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean
+96: theorem measurableSet_preimage (hf : MeasurableEmbedding f) {s : Set β} :
+97:     MeasurableSet (f ⁻¹' s) ↔ MeasurableSet (s ∩ range f) := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean
+325: theorem measurableSet_preimage (e : α ≃ᵐ β) {s : Set β} :
+326:     MeasurableSet (e ⁻¹' s) ↔ MeasurableSet s :=
+327:   ⟨fun h => by simpa only [symm_preimage_preimage] using e.symm.measurable h, fun h =>
+328:     e.measurable h⟩
+329: 
+330: @[simp]
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/FiniteMeasure.lean
+282: theorem smul_apply [IsScalarTower R ℝ≥0 ℝ≥0] (c : R) (μ : FiniteMeasure Ω) (s : Set Ω) :
+283:     (c • μ) s = c • μ s := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/FiniteMeasure.lean
+300: theorem restrict_apply (μ : FiniteMeasure Ω) (A : Set Ω) {s : Set Ω} (s_mble : MeasurableSet s) :
+301:     (μ.restrict A) s = μ (s ∩ A) := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/MeasureSpace.lean
+878: theorem smul_apply {_m : MeasurableSpace α} (c : R) (μ : Measure α) (s : Set α) :
+879:     (c • μ) s = c • μ s :=
+880:   rfl
+881: 
+882: instance instSMulCommClass [SMulCommClass R R' ℝ≥0∞] {_ : MeasurableSpace α} :
+883:     SMulCommClass R R' (Measure α) :=
+884:   ⟨fun _ _ _ => ext fun _ _ => smul_comm _ _ _⟩
+885: 
+886: instance instIsScalarTower [SMul R R'] [IsScalarTower R R' ℝ≥0∞] {_ : MeasurableSpace α} :
+887:     IsScalarTower R R' (Measure α) :=
+888:   ⟨fun _ _ _ => ext fun _ _ => smul_assoc _ _ _⟩
+889: 
+890: instance instIsCentralScalar [SMul Rᵐᵒᵖ ℝ≥0∞] [IsCentralScalar R ℝ≥0∞] {_ : MeasurableSpace α} :
+891:     IsCentralScalar R (Measure α) :=
+892:   ⟨fun _ _ => ext fun _ _ => op_smul_eq_smul _ _⟩
+893: 
+894: end SMul
+895: 
+896: instance instMulAction [Monoid R] [MulAction R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
+897:     {_ : MeasurableSpace α} : MulAction R (Measure α) :=
+898:   Injective.mulAction _ toOuterMeasure_injective smul_toOuterMeasure
+899: 
+900: instance instAddCommMonoid {_ : MeasurableSpace α} : AddCommMonoid (Measure α) :=
+901:   toOuterMeasure_injective.addCommMonoid toOuterMeasure zero_toOuterMeasure add_toOuterMeasure
+902:     fun _ _ => smul_toOuterMeasure _ _
+903: 
+904: /-- Coercion to function as an additive monoid homomorphism. -/
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Restrict.lean
+74: theorem restrict_apply (ht : MeasurableSet t) : μ.restrict s t = μ (t ∩ s) :=
+75:   restrict_apply₀ ht.nullMeasurableSet
+76: 
+77: /-- Restriction of a measure to a subset is monotone both in set and in measure. -/
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Restrict.lean
+163: theorem restrict_apply_univ (s : Set α) : μ.restrict s univ = μ s := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Restrict.lean
+200: theorem restrict_restrict (hs : MeasurableSet s) : (μ.restrict t).restrict s = μ.restrict (s ∩ t) :=
+201:   restrict_restrict₀ hs.nullMeasurableSet
+202: 
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean
+70: lemma isProbabilityMeasure_iff : IsProbabilityMeasure μ ↔ μ univ = 1 :=
+71:   ⟨fun _ ↦ measure_univ, IsProbabilityMeasure.mk⟩
+72: 
+73: instance (priority := 100) (μ : Measure α) [IsProbabilityMeasure μ] :
+74:     IsZeroOrProbabilityMeasure μ :=
+75:   ⟨Or.inr measure_univ⟩
+76: 
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/WithDensity.lean
+45: theorem withDensity_apply (f : α → ℝ≥0∞) {s : Set α} (hs : MeasurableSet s) :
+46:     μ.withDensity f s = ∫⁻ a in s, f a ∂μ :=
+47:   Measure.ofMeasurable_apply s hs
+48: 
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/WithDensity.lean
+73: theorem withDensity_apply' [SFinite μ] (f : α → ℝ≥0∞) (s : Set α) :
+74:     μ.withDensity f s = ∫⁻ a in s, f a ∂μ := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/WithDensity.lean
+283: theorem withDensity_apply_eq_zero {f : α → ℝ≥0∞} {s : Set α} (hf : Measurable f) :
+284:     μ.withDensity f s = 0 ↔ μ ({ x | f x ≠ 0 } ∩ s) = 0 :=
+285:   withDensity_apply_eq_zero' <| hf.aemeasurable
+286: 
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/OuterMeasure/Operations.lean
+93: theorem smul_apply (c : R) (m : OuterMeasure α) (s : Set α) : (c • m) s = c • m s :=
+94:   rfl
+95: 
+96: instance instSMulCommClass [SMulCommClass R R' ℝ≥0∞] : SMulCommClass R R' (OuterMeasure α) :=
+97:   ⟨fun _ _ _ => ext fun _ => smul_comm _ _ _⟩
+98: 
+99: instance instIsScalarTower [SMul R R'] [IsScalarTower R R' ℝ≥0∞] :
+100:     IsScalarTower R R' (OuterMeasure α) :=
+101:   ⟨fun _ _ _ => ext fun _ => smul_assoc _ _ _⟩
+102: 
+103: instance instIsCentralScalar [SMul Rᵐᵒᵖ ℝ≥0∞] [IsCentralScalar R ℝ≥0∞] :
+104:     IsCentralScalar R (OuterMeasure α) :=
+105:   ⟨fun _ _ => ext fun _ => op_smul_eq_smul _ _⟩
+106: 
+107: end SMul
+108: 
+109: instance instMulAction {R : Type*} [Monoid R] [MulAction R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞] :
+110:     MulAction R (OuterMeasure α) :=
+111:   Injective.mulAction _ coe_fn_injective coe_smul
+112: 
+113: instance addCommMonoid : AddCommMonoid (OuterMeasure α) :=
+114:   Injective.addCommMonoid (show OuterMeasure α → Set α → ℝ≥0∞ from _) coe_fn_injective rfl
+115:     (fun _ _ => rfl) fun _ _ => rfl
+116: 
+117: /-- `(⇑)` as an `AddMonoidHom`. -/
+118: @[simps]
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/MeasureTheory/OuterMeasure/Operations.lean
+301: theorem restrict_apply (s t : Set α) (m : OuterMeasure α) : restrict s m t = m (t ∩ s) := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/Topology/ContinuousOn.lean
+102: theorem continuousOn_iff_continuous_restrict :
+103:     ContinuousOn f s ↔ Continuous (s.restrict f) := by
+
+
+SOURCE: /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate/.lake/packages/mathlib/Mathlib/Topology/Sheaves/Presheaf.lean
+132: theorem restrict_restrict
+133:     {F : X.Presheaf C} {U V W : Opens X} (e₁ : U ≤ V) (e₂ : V ≤ W) (x : ToType (F.obj (op W))) :
+134:     x |_ V |_ U = x |_ U := by
+
+
+=== API SCAN SUMMARY ===
+FOUND: ['continuousOn_iff_continuous_restrict', 'indicator', 'isProbabilityMeasure_iff', 'lintegral_const', 'lintegral_const_mul', 'lintegral_indicator', 'lintegral_indicator_const', 'lintegral_mono', 'lintegral_mono_ae', 'measurableSet_preimage', 'measurable_ofReal', 'measurable_restrict', 'restrict_apply', 'restrict_apply_univ', 'restrict_restrict', 'smul_apply', 'withDensity_apply', "withDensity_apply'", 'withDensity_apply_eq_zero']
+NOT_FOUND: ['MeasurableOn', 'measurableOn', 'measurableOn_iff', 'measurable_indicator']
+API_DISCOVERY := COMPLETE

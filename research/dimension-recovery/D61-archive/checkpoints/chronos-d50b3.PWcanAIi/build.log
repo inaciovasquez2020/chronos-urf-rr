@@ -1,0 +1,11 @@
+/Volumes/ResearchSSD/Research/chronos-d50b3.PWcanAIi/DimensionSharpTransfer.lean:53:35: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Volumes/ResearchSSD/Research/chronos-d50b3.PWcanAIi/DimensionSharpTransfer.lean:53:35: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Chronos.DimensionSharpTransfer.sharp_scalar_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionSharpTransfer.four_score_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionSharpTransfer.physical_dominated_score_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

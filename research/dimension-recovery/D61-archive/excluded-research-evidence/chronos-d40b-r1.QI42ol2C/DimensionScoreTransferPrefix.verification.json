@@ -1,0 +1,22 @@
+{
+  "module": "DimensionScoreTransferPrefix",
+  "build": "PASS",
+  "axiom_audits": {
+    "Chronos.DimensionScoreTransfer.prefix_le_extension": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionScoreTransfer.front_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionScoreTransfer.finite_score_integrable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "theorem_count": 3,
+  "timeout_seconds": 300
+}

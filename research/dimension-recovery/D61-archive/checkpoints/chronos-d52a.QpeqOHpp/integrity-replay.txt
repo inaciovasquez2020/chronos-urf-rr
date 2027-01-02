@@ -1,0 +1,15 @@
+./DimensionShrinkingChart.olean: OK
+./diff-before.txt: OK
+./branch-before.txt: OK
+./status-after.txt: OK
+./lean-path.txt: OK
+./head-before.txt: OK
+./head-after.txt: OK
+./DimensionShrinkingChart.lean: OK
+./status-before.txt: OK
+./lean-version.txt: OK
+./branch-after.txt: OK
+./predecessor.log: OK
+./diff-after.txt: OK
+./predecessor-after.log: OK
+./build.log: OK

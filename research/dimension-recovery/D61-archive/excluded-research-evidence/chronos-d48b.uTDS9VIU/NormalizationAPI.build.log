@@ -1,0 +1,15 @@
+@ENNReal.mul_lt_top : ∀ {a b : ℝ≥0∞}, a < ∞ → b < ∞ → a * b < ∞
+@ENNReal.div_mul_cancel : ∀ {a b : ℝ≥0∞}, a ≠ 0 → a ≠ ∞ → b / a * a = b
+@ENNReal.ofReal_pos : ∀ {p : ℝ}, 0 < ENNReal.ofReal p ↔ 0 < p
+@Measure.smul_apply : ∀ {α : Type u_1} {R : Type u_2} [inst : SMul R ℝ≥0∞] [inst_1 : IsScalarTower R ℝ≥0∞ ℝ≥0∞]
+  {_m : MeasurableSpace α} (c : R) (μ : Measure α) (s : Set α), (c • μ) s = c • μ s
+@isProbabilityMeasure_iff : ∀ {α : Type u_1} {m0 : MeasurableSpace α} {μ : Measure α},
+  IsProbabilityMeasure μ ↔ μ univ = 1
+@mul_ne_zero : ∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀},
+  a ≠ 0 → b ≠ 0 → a * b ≠ 0
+Chronos.DimensionGeometricVolume.curved_volume_positive.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure (ℝ × E)) [μ.IsAddHaarMeasure]
+  (C : Set (ℝ × E)) (l : ℝ) (hl : 0 < l) (hinner : Chronos.DimensionCausalEndpoint.speedDiamond l ⊆ C) : 0 < μ C
+Chronos.DimensionGeometricVolume.curved_volume_finite.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure (ℝ × E)) [μ.IsAddHaarMeasure]
+  (C : Set (ℝ × E)) (h : ℝ) (hh : 0 < h) (houter : C ⊆ Chronos.DimensionCausalEndpoint.speedDiamond h) : μ C < ∞

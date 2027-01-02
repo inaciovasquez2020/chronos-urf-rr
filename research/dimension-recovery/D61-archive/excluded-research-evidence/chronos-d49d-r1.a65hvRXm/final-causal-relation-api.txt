@@ -1,0 +1,261 @@
+SOURCE: DimensionCausalEndpoint
+14:def speedBefore
+15-    (c : ℝ) (p q : ℝ × E) : Prop :=
+16-  p.1 < q.1 ∧
+17-    ‖q.2 - p.2‖ < c * (q.1 - p.1)
+18-
+19-def graphPoint
+20-    (p q : ℝ × E)
+21-    (f : ℝ → E) (t : ℝ) : ℝ × E :=
+22-  ((1-t)*p.1 + t*q.1, f t)
+23-
+24:def chartBefore
+25-    (U : Set (ℝ × E))
+26-    (T : (ℝ × E) → ℝ → E → Prop)
+27-    (p q : ℝ × E) : Prop :=
+28-  p.1 < q.1 ∧
+29-    ∃ f v : ℝ → E,
+30-      f 0 = p.2 ∧
+31-      f 1 = q.2 ∧
+32-      ContinuousOn v (Icc 0 1) ∧
+33-      (∀ t ∈ Icc (0 : ℝ) 1,
+34-        HasDerivWithinAt f (v t) (Icc 0 1) t) ∧
+35-      (∀ t ∈ Icc (0 : ℝ) 1,
+36-        graphPoint p q f t ∈ U ∧
+37-        T (graphPoint p q f t)
+38-          (q.1-p.1) (v t))
+39-
+40-theorem strict_endpoint
+41-    (f v : ℝ → E) (C : ℝ)
+42-    (hv : ContinuousOn v (Icc 0 1))
+43-    (hd : ∀ t ∈ Icc (0 : ℝ) 1,
+44-      HasDerivWithinAt f (v t) (Icc 0 1) t)
+--
+58:theorem chartBefore_endpoints
+59-    (U : Set (ℝ × E))
+60-    (T : (ℝ × E) → ℝ → E → Prop)
+61-    (p q : ℝ × E)
+62-    (h : chartBefore U T p q) :
+63-    p ∈ U ∧ q ∈ U := by
+64-  rcases h with
+65-    ⟨_, f, v, hf0, hf1, _, _, hp⟩
+66-  constructor
+67-  · have h0 := (hp 0 (by norm_num)).1
+68-    simpa [graphPoint, hf0] using h0
+69-  · have h1 := (hp 1 (by norm_num)).1
+70-    simpa [graphPoint, hf1] using h1
+71-
+72-theorem inner_endpoint
+73-    (U : Set (ℝ × E))
+74-    (T : (ℝ × E) → ℝ → E → Prop)
+75-    (c : ℝ)
+76-    (hU : Convex ℝ U)
+77-    (hinner : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+78-      0 < t → ‖v‖ < c*t → T z t v)
+SOURCE: DimensionScoreTransfer
+import DimensionTwoSidedShell
+import DimensionMarginals
+import PhysicalExpectation
+import Mathlib.Tactic
+
+noncomputable section
+
+open MeasureTheory Set
+open scoped ENNReal BigOperators
+
+namespace Chronos.DimensionScoreTransfer
+
+open Chronos.DimensionBridge
+open Chronos.DimensionFinite
+open Chronos.DimensionEncoding
+open Chronos.DimensionMarginals
+open Chronos.PhysicalFourEvent
+open Chronos.PhysicalExpectation
+open Chronos.GeneralDirectedMotifs
+
+theorem prefix_le_extension (r : Rel) :
+    prefixCount r ≤ extensionCount r := by
+  unfold prefixCount extensionCount
+  have he :
+      orders.filter (fun p => compatible r p && r p.a p.b) =
+        (orders.filter (compatible r)).filter
+          (fun p => r p.a p.b) := by
+    simp [List.filter_filter,Bool.and_comm]
+  rw [he]
+  exact List.length_filter_le _ _
+
+theorem front_bounds (k : Code) :
+    0 ≤ front k ∧ front k ≤ 1 := by
+  unfold front
+  constructor
+  · positivity
+  · by_cases he : extensionCount (decode k.val) = 0
+    · simp [he]
+    · have hp :
+          0 < (extensionCount (decode k.val) : ℝ) := by
+        exact_mod_cast Nat.pos_of_ne_zero he
+      apply (div_le_iff₀ hp).2
+      rw [one_mul]
+      exact_mod_cast prefix_le_extension (decode k.val)
+
+theorem finite_score_integrable
+    {Ω : Type*} [MeasurableSpace Ω]
+    (m : Measure Ω) [IsFiniteMeasure m]
+SOURCE: RELATION AND SCORE INTERFACES
+lean/DimensionIntegrated.lean:17:abbrev Rel := Nat → Nat → Bool
+lean/DimensionIntegrated.lean-18-
+lean/DimensionIntegrated.lean-19-structure Perm4 where
+lean/DimensionIntegrated.lean-20-  a : Nat
+lean/DimensionIntegrated.lean-21-  b : Nat
+lean/DimensionIntegrated.lean-22-  c : Nat
+lean/DimensionIntegrated.lean-23-  d : Nat
+lean/DimensionIntegrated.lean-24-  deriving DecidableEq
+lean/DimensionIntegrated.lean-25-
+lean/DimensionIntegrated.lean-26-def vertices : List Nat := [0, 1, 2, 3]
+lean/DimensionIntegrated.lean-27-
+lean/DimensionIntegrated.lean-28-def pairs : List (Nat × Nat) :=
+lean/DimensionIntegrated.lean-29-  [(0,1), (0,2), (0,3), (1,2), (1,3), (2,3)]
+lean/DimensionIntegrated.lean-30-
+lean/DimensionIntegrated.lean-31-def orders : List Perm4 :=
+lean/DimensionIntegrated.lean-32-  [⟨0,1,2,3⟩, ⟨0,1,3,2⟩,
+--
+lean/FourEventEncoding.lean:11:def directedDigit (r : Rel) (i j : ℕ) : Fin 3 :=
+lean/FourEventEncoding.lean-12-  if r i j then 1 else
+lean/FourEventEncoding.lean-13-    if r j i then 2 else 0
+lean/FourEventEncoding.lean-14-
+lean/FourEventEncoding.lean-15-def pack (a b c d e f : Fin 3) : ℕ :=
+lean/FourEventEncoding.lean-16-  a.val + 3*b.val + 9*c.val +
+lean/FourEventEncoding.lean-17-    27*d.val + 81*e.val + 243*f.val
+lean/FourEventEncoding.lean-18-
+lean/FourEventEncoding.lean-19-theorem pack_spec :
+lean/FourEventEncoding.lean-20-    ∀ a b c d e f : Fin 3,
+lean/FourEventEncoding.lean-21-      pack a b c d e f < 729 ∧
+lean/FourEventEncoding.lean-22-      digit (pack a b c d e f) 0 1 = a.val ∧
+lean/FourEventEncoding.lean-23-      digit (pack a b c d e f) 0 2 = b.val ∧
+lean/FourEventEncoding.lean-24-      digit (pack a b c d e f) 0 3 = c.val ∧
+lean/FourEventEncoding.lean-25-      digit (pack a b c d e f) 1 2 = d.val ∧
+lean/FourEventEncoding.lean-26-      digit (pack a b c d e f) 1 3 = e.val ∧
+--
+lean/FourEventEncoding.lean:30:def encode (r : Rel) : Fin 729 :=
+lean/FourEventEncoding.lean-31-  ⟨pack
+lean/FourEventEncoding.lean-32-      (directedDigit r 0 1)
+lean/FourEventEncoding.lean-33-      (directedDigit r 0 2)
+lean/FourEventEncoding.lean-34-      (directedDigit r 0 3)
+lean/FourEventEncoding.lean-35-      (directedDigit r 1 2)
+lean/FourEventEncoding.lean-36-      (directedDigit r 1 3)
+lean/FourEventEncoding.lean-37-      (directedDigit r 2 3),
+lean/FourEventEncoding.lean-38-    (pack_spec
+lean/FourEventEncoding.lean-39-      (directedDigit r 0 1)
+lean/FourEventEncoding.lean-40-      (directedDigit r 0 2)
+lean/FourEventEncoding.lean-41-      (directedDigit r 0 3)
+lean/FourEventEncoding.lean-42-      (directedDigit r 1 2)
+lean/FourEventEncoding.lean-43-      (directedDigit r 1 3)
+lean/FourEventEncoding.lean-44-      (directedDigit r 2 3)).1⟩
+lean/FourEventEncoding.lean-45-
+--
+lean/PhysicalExpectation.lean:68:theorem physical_expectation
+lean/PhysicalExpectation.lean-69-    (μ : Measure E) [μ.IsAddHaarMeasure]
+lean/PhysicalExpectation.lean-70-    (f : Code → ℝ) :
+lean/PhysicalExpectation.lean-71-    (∫ x : Sample E, f (physicalCode x) ∂sampleLaw μ) =
+lean/PhysicalExpectation.lean-72-      ∑ k : Code, (physicalFiniteLaw μ).weight k * f k := by
+lean/PhysicalExpectation.lean-73-  letI : IsProbabilityMeasure (sampleLaw μ) :=
+lean/PhysicalExpectation.lean-74-    sampleLaw_probability μ
+lean/PhysicalExpectation.lean-75-  exact finite_expectation_transport
+lean/PhysicalExpectation.lean-76-    (sampleLaw μ) physicalCode
+lean/PhysicalExpectation.lean-77-    physicalCode_measurable f
+lean/PhysicalExpectation.lean-78-
+lean/PhysicalExpectation.lean-79-#print axioms finite_expectation_transport
+lean/PhysicalExpectation.lean-80-#print axioms pushforward_expectation
+lean/PhysicalExpectation.lean-81-#print axioms physical_expectation
+lean/PhysicalExpectation.lean-82-
+lean/PhysicalExpectation.lean-83-end
+--
+lean/PhysicalFourEvent.lean:55:def physicalRel (x : Sample E) : Rel := by
+lean/PhysicalFourEvent.lean-56-  classical
+lean/PhysicalFourEvent.lean-57-  exact fun i j =>
+lean/PhysicalFourEvent.lean-58-    decide (precedes (x (slot i)) (x (slot j)))
+lean/PhysicalFourEvent.lean-59-
+lean/PhysicalFourEvent.lean-60-theorem physicalRel_diagonal
+lean/PhysicalFourEvent.lean-61-    (x : Sample E) (i : ℕ) :
+lean/PhysicalFourEvent.lean-62-    physicalRel x i i = false := by
+lean/PhysicalFourEvent.lean-63-  classical
+lean/PhysicalFourEvent.lean-64-  simp [physicalRel, precedes]
+lean/PhysicalFourEvent.lean-65-
+lean/PhysicalFourEvent.lean-66-theorem physicalRel_asymmetric
+lean/PhysicalFourEvent.lean-67-    (x : Sample E) (i j : ℕ)
+lean/PhysicalFourEvent.lean-68-    (h : physicalRel x i j = true) :
+lean/PhysicalFourEvent.lean-69-    physicalRel x j i = false := by
+lean/PhysicalFourEvent.lean-70-  classical
+--
+lean/PhysicalFourEvent.lean:96:theorem physicalRel_measurable
+lean/PhysicalFourEvent.lean-97-    (i j : ℕ) :
+lean/PhysicalFourEvent.lean-98-    MeasurableSet
+lean/PhysicalFourEvent.lean-99-      {x : Sample E | physicalRel x i j = true} := by
+lean/PhysicalFourEvent.lean-100-  classical
+lean/PhysicalFourEvent.lean-101-  have hi :
+lean/PhysicalFourEvent.lean-102-      Measurable
+lean/PhysicalFourEvent.lean-103-        (fun x : Sample E => x (slot i)) :=
+lean/PhysicalFourEvent.lean-104-    measurable_pi_apply _
+lean/PhysicalFourEvent.lean-105-  have hj :
+lean/PhysicalFourEvent.lean-106-      Measurable
+lean/PhysicalFourEvent.lean-107-        (fun x : Sample E => x (slot j)) :=
+lean/PhysicalFourEvent.lean-108-    measurable_pi_apply _
+lean/PhysicalFourEvent.lean-109-
+lean/PhysicalFourEvent.lean-110-  have hs :
+lean/PhysicalFourEvent.lean-111-      MeasurableSet
+--
+lean/PhysicalFourEvent.lean:121:def physicalCode (x : Sample E) : Code :=
+lean/PhysicalFourEvent.lean-122-  encode (physicalRel x)
+lean/PhysicalFourEvent.lean-123-
+lean/PhysicalFourEvent.lean-124-theorem physicalCode_decode
+lean/PhysicalFourEvent.lean-125-    (x : Sample E) (i j : ℕ)
+lean/PhysicalFourEvent.lean-126-    (hi : i < 4) (hj : j < 4) :
+lean/PhysicalFourEvent.lean-127-    decode (physicalCode x).val i j =
+lean/PhysicalFourEvent.lean-128-      physicalRel x i j := by
+lean/PhysicalFourEvent.lean-129-  unfold physicalCode
+lean/PhysicalFourEvent.lean-130-  exact decode_encode
+lean/PhysicalFourEvent.lean-131-    (physicalRel x)
+lean/PhysicalFourEvent.lean-132-    (fun i _ => physicalRel_diagonal x i)
+lean/PhysicalFourEvent.lean-133-    (fun i j _ _ =>
+lean/PhysicalFourEvent.lean-134-      physicalRel_asymmetric x i j)
+lean/PhysicalFourEvent.lean-135-    i j hi hj
+lean/PhysicalFourEvent.lean-136-
+--
+lean/PhysicalFourEvent.lean:149:theorem physicalCode_measurable :
+lean/PhysicalFourEvent.lean-150-    Measurable (physicalCode (E := E)) := by
+lean/PhysicalFourEvent.lean-151-  unfold physicalCode
+lean/PhysicalFourEvent.lean-152-  exact encode_measurable
+lean/PhysicalFourEvent.lean-153-    (physicalRel (E := E))
+lean/PhysicalFourEvent.lean-154-    (physicalRel_measurable (E := E))
+lean/PhysicalFourEvent.lean-155-
+lean/PhysicalFourEvent.lean:156:def sampleLaw (μ : Measure E) :
+lean/PhysicalFourEvent.lean-157-    Measure (Sample E) :=
+lean/PhysicalFourEvent.lean-158-  Measure.pi
+lean/PhysicalFourEvent.lean-159-    (fun _ : Fin 4 => eventLaw μ)
+lean/PhysicalFourEvent.lean-160-
+lean/PhysicalFourEvent.lean-161-theorem sampleLaw_probability
+lean/PhysicalFourEvent.lean-162-    (μ : Measure E) [μ.IsAddHaarMeasure] :
+lean/PhysicalFourEvent.lean-163-    IsProbabilityMeasure (sampleLaw μ) := by
+lean/PhysicalFourEvent.lean-164-  letI : IsProbabilityMeasure (eventLaw μ) :=
+lean/PhysicalFourEvent.lean-165-    eventLaw_probability μ
+lean/PhysicalFourEvent.lean-166-  constructor
+lean/PhysicalFourEvent.lean-167-  unfold sampleLaw
+lean/PhysicalFourEvent.lean-168-  rw [Measure.pi_univ]
+lean/PhysicalFourEvent.lean-169-  simp
+lean/PhysicalFourEvent.lean-170-
+lean/PhysicalFourEvent.lean:171:def physicalFiniteLaw
+lean/PhysicalFourEvent.lean-172-    (μ : Measure E) [μ.IsAddHaarMeasure] :
+lean/PhysicalFourEvent.lean-173-    Law := by
+lean/PhysicalFourEvent.lean-174-  letI : IsProbabilityMeasure (sampleLaw μ) :=
+lean/PhysicalFourEvent.lean-175-    sampleLaw_probability μ
+lean/PhysicalFourEvent.lean-176-  exact pushforwardLaw
+lean/PhysicalFourEvent.lean-177-    (sampleLaw μ)
+lean/PhysicalFourEvent.lean-178-    (physicalCode (E := E))
+lean/PhysicalFourEvent.lean-179-    physicalCode_measurable
+lean/PhysicalFourEvent.lean-180-    physicalCode_valid
+lean/PhysicalFourEvent.lean-181-
+lean/PhysicalFourEvent.lean-182-theorem physicalFiniteLaw_weight
+lean/PhysicalFourEvent.lean-183-    (μ : Measure E) [μ.IsAddHaarMeasure]
+lean/PhysicalFourEvent.lean-184-    (k : Code) :
+lean/PhysicalFourEvent.lean-185-    (physicalFiniteLaw μ).weight k =
+lean/PhysicalFourEvent.lean-186-      ((sampleLaw μ)

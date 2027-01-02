@@ -1,0 +1,13 @@
+{
+  "D42A_R1": "LEAN_VERIFIED",
+  "first_repair_independently_verified": true,
+  "theorem_statements_changed": false,
+  "new_assumptions": false,
+  "finite_measure_normalization": "LEAN_VERIFIED",
+  "normalized_density_sandwich": "LEAN_VERIFIED",
+  "normalized_chart_domination": "LEAN_VERIFIED",
+  "new_unique_axiom_audits": 7,
+  "cumulative_D37_through_D42A": 84,
+  "D42B": "NOT_RUN",
+  "curved_metric_realization": "OPEN"
+}

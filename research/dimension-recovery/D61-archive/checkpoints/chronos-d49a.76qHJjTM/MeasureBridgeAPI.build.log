@@ -1,0 +1,41 @@
+def Chronos.DimensionNormalizedVolume.rawVolume.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → Measure X → Set X → (X → ℝ≥0∞) → Measure X :=
+fun {X} [MeasurableSpace X] μ C J => (μ.restrict C).withDensity J
+def Chronos.DimensionNormalizedVolume.volumeRatio.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → Measure X → Set X → Set X → ℝ≥0∞ → ℝ≥0∞ → ℝ≥0∞ :=
+fun {X} [MeasurableSpace X] μ A B lo hi => hi * (μ.restrict B) univ / (lo * (μ.restrict A) univ)
+def Chronos.DimensionNormalizedVolume.normalizeMeasure.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → Measure X → Measure X :=
+fun {X} [MeasurableSpace X] m => (m univ)⁻¹ • m
+def Chronos.DimensionPhysicalNormalizationCore.normalizeMeasure.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → Measure X → Measure X :=
+fun {X} [MeasurableSpace X] ν => (ν univ)⁻¹ • ν
+@Chronos.DimensionNormalizedVolume.normalized_density_sandwich : ∀ {X : Type u_1} [inst : MeasurableSpace X]
+  (μ : Measure X) (A C B : Set X),
+  A ⊆ C →
+    C ⊆ B →
+      ∀ (J : X → ℝ≥0∞) (lo hi : ℝ≥0∞),
+        lo ≠ 0 →
+          hi ≠ ∞ →
+            (μ.restrict A) univ ≠ 0 →
+              (μ.restrict B) univ ≠ ∞ →
+                (fun x => lo) ≤ᶠ[ae (μ.restrict C)] J →
+                  (J ≤ᶠ[ae (μ.restrict C)] fun x => hi) →
+                    (Chronos.DimensionNormalizedVolume.rawVolume μ C J) univ ≠ 0 ∧
+                      (Chronos.DimensionNormalizedVolume.rawVolume μ C J) univ ≠ ∞ ∧
+                        Chronos.DimensionNormalizedVolume.normalizeMeasure
+                              (Chronos.DimensionNormalizedVolume.rawVolume μ C J) ≤
+                            Chronos.DimensionNormalizedVolume.volumeRatio μ A B lo hi •
+                              Chronos.DimensionNormalizedVolume.normalizeMeasure (μ.restrict B) ∧
+                          Chronos.DimensionNormalizedVolume.normalizeMeasure (μ.restrict A) ≤
+                            Chronos.DimensionNormalizedVolume.volumeRatio μ A B lo hi •
+                              Chronos.DimensionNormalizedVolume.normalizeMeasure
+                                (Chronos.DimensionNormalizedVolume.rawVolume μ C J)
+@Measure.ext : ∀ {α : Type u_1} [inst : MeasurableSpace α] {μ₁ μ₂ : Measure α},
+  (∀ (s : Set α), MeasurableSet s → μ₁ s = μ₂ s) → μ₁ = μ₂
+@ae_restrict_mem : ∀ {α : Type u_1} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α},
+  MeasurableSet s → ∀ᵐ (x : α) ∂μ.restrict s, x ∈ s
+@Measure.restrict_restrict : ∀ {α : Type u_1} {m0 : MeasurableSpace α} {μ : Measure α} {s t : Set α},
+  MeasurableSet s → (μ.restrict t).restrict s = μ.restrict (s ∩ t)
+@withDensity_apply : ∀ {α : Type u_1} {m0 : MeasurableSpace α} {μ : Measure α} (f : α → ℝ≥0∞) {s : Set α},
+  MeasurableSet s → (μ.withDensity f) s = ∫⁻ (a : α) in s, f a ∂μ

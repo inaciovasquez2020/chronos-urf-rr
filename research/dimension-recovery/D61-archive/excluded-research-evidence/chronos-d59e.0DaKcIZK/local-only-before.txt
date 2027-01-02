@@ -1,0 +1,46 @@
+800b5ba6 tools: document governed agent write contract
+66d0e564 tools: route agent writes through mutate
+c7e09da4 tools: expose rat mutate entrypoint
+33ae1cc5 tools: add provenance-governed agent mutation primitive
+7692798c gfe: verify axial 220 provenance binding
+68c98674 gfe: bind axial 220 certificate provenance
+f0cb3c4f tools: expose certificate claim provenance
+f6ea49ce tools: support certificate claim provenance roots
+0889990d tools: add dependency-governed research agent toolkit
+997eadef frontier: make semantic carrier counterexample universe-polymorphic
+e3a810c7 gfe: certify leading massless-shadow Fredholm obstruction
+8de69088 gfe: prove axial integrated local-energy decay
+d5d08831 gfe: certify exact axial Liouville trapping geometry
+01471709 gfe: certify symbolic axial trapping and Morawetz geometry
+b9c8dd34 docs: record beta13 volume Hamiltonian boundary
+248bca3a theorem: prove derived connection partial lower symmetry
+00777b8f theorem: prove concrete memory observable positivity
+b607a754 theorem: construct domain-bearing nonzero RW response
+9b36c1e1 theorem: derive continuous soft-record visibility
+bf958595 theorem: derive continuous soft-record one diagonal
+7be454ae theorem: derive continuous soft-record zero diagonal
+7b03e1a8 theorem: derive continuous soft-record coherence
+48c662e3 feat: add continuous Gaussian hard-soft joint state
+a562ea60 theorem: derive Gaussian soft-record branch overlap
+ef9170f6 theorem: add normalized Gaussian soft-record state
+5887a0b5 artifacts: add dCS cell 79 to 78.5 interval receipt
+d142abb8 Refine semantic carrier classification
+af76ebad lean: add finite soft-memory backreaction endpoint
+62817e4a lean: simplify potential insertion nonzero proof
+5b764fa0 lean: simplify bounded potential nonzero proof
+61b40f45 lean: add bounded Regge-Wheeler potential response
+6cc3c78e lean: add conditional Regge-Wheeler deviation interface
+2acf3e02 lean: add finite hard-soft emission channel
+f0c913bb lean: add Regge-Wheeler Quznor energy bridge
+6fb1dba7 lean: repair compact divergence contract
+82f723cf lean: prove Green flux product rule
+bc00c27f lean: reduce Green flux to compact divergence
+38b4037e lean: prove scalar principal-wave integration by parts
+43adcc40 lean: define concrete reduced Hs energy
+ab9d8924 lean: register Sobolev energy backtrack toolkit
+3cfdb306 lean: add Sobolev energy backtrack toolkit
+3b004342 lean: register Einstein-mesh-SIDFH analytic interface
+46a434b8 lean: define Einstein-mesh-SIDFH analytic development interface
+cc6761d5 lean: reduce Einstein-Rosen route to global development
+4518743a lean: register restricted Einstein-Rosen theorem
+bfe5974e lean: formalize restricted Einstein-Rosen non-realization

@@ -1,0 +1,12 @@
+{
+  "reflection_difference_comparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reflection_overlap_comparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

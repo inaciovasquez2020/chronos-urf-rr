@@ -1,0 +1,13 @@
+{
+  "D40A": "LEAN_VERIFIED",
+  "D40B_R1": "LEAN_VERIFIED",
+  "first_repair_independently_verified": true,
+  "theorem_statements_changed": false,
+  "new_assumptions": false,
+  "contracted_shell": "LEAN_VERIFIED",
+  "expanded_shell": "LEAN_VERIFIED",
+  "four_event_score_stability": "LEAN_VERIFIED",
+  "D40_unique_axiom_audits": 21,
+  "cumulative_D37_through_D40": 64,
+  "curved_metric_realization": "OPEN"
+}

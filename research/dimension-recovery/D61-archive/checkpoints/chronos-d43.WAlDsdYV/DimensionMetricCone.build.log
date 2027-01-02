@@ -1,0 +1,13 @@
+/Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricCone.lean:47:33: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricCone.lean:47:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Chronos.DimensionMetricCone.inner_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricCone.outer_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricCone.cone_speed_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricCone.euclidean_norm_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricCone.reference_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricCone.quadratic_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricCone.matrix_tangent_cone_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]

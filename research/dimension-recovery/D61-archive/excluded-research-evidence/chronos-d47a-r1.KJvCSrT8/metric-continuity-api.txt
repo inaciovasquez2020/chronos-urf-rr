@@ -1,0 +1,8 @@
+.lake/packages/mathlib/Mathlib/Topology/Instances/Matrix.lean:205:theorem Continuous.matrix_det [Fintype n] [DecidableEq n] [CommRing R] [IsTopologicalRing R]
+.lake/packages/mathlib/Mathlib/Topology/Algebra/Group/Matrix.lean:35:@[continuity, fun_prop] protected lemma continuous_det :
+.lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean:482:theorem coe_toContinuousLinearEquivOfDetNeZero (f : E →L[𝕜] E) (hf : f.det ≠ 0) :
+.lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean:488:theorem toContinuousLinearEquivOfDetNeZero_apply (f : E →L[𝕜] E) (hf : f.det ≠ 0) (x : E) :
+.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Completion.lean:70:protected theorem continuous_inner :
+.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Continuous.lean:63:theorem continuous_inner : Continuous fun p : E × E => ⟪p.1, p.2⟫ :=
+.lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Module/Defs.lean:312:lemma continuous_inner : Continuous (fun x : E × E => ⟪x.1, x.2⟫_A) := by
+.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/FiniteDimension.lean:163:theorem ContinuousLinearMap.continuous_det : Continuous fun f : E →L[𝕜] E => f.det := by

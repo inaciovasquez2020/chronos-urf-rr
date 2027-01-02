@@ -1,0 +1,19 @@
+{
+  "stage": "D47B-R1",
+  "isolated_build": "PASS",
+  "axiom_audit": "PASS",
+  "theorems": {
+    "Chronos.DimensionDiamondOpenness.uniform_open_admissibility": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionDiamondOpenness.shifted_data_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "full_D47B": "INCOMPLETE",
+  "second_repair": "NOT_RUN"
+}

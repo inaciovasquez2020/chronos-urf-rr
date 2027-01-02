@@ -1,0 +1,8 @@
+Try this:
+  [apply] exact measurePreserving_pi (fun x => P) (fun x => Q) fun i => hF
+'Chronos.DimensionIntrinsicTransport.intrinsic_block_score_agrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionIntrinsicTransport.independent_block_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,10 @@
+'Chronos.DimensionMetricVolumeBudget.distortion_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricVolumeBudget.distortion_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricVolumeBudget.speed_power_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricVolumeBudget.metric_power_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionMetricVolumeBudget.metric_curved_volume_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMetricVolumeBudget.metric_curved_volume_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

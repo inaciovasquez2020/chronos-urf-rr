@@ -1,0 +1,778 @@
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib
+
+set_option maxHeartbeats 2000000
+
+namespace Chronos.DimensionCausalEndpoint
+
+open Set
+
+variable {E : Type*}
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+
+def speedBefore
+    (c : ℝ) (p q : ℝ × E) : Prop :=
+  p.1 < q.1 ∧
+    ‖q.2 - p.2‖ < c * (q.1 - p.1)
+
+def graphPoint
+    (p q : ℝ × E)
+    (f : ℝ → E) (t : ℝ) : ℝ × E :=
+  ((1-t)*p.1 + t*q.1, f t)
+
+def chartBefore
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (p q : ℝ × E) : Prop :=
+  p.1 < q.1 ∧
+    ∃ f v : ℝ → E,
+      f 0 = p.2 ∧
+      f 1 = q.2 ∧
+      ContinuousOn v (Icc 0 1) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1,
+        HasDerivWithinAt f (v t) (Icc 0 1) t) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1,
+        graphPoint p q f t ∈ U ∧
+        T (graphPoint p q f t)
+          (q.1-p.1) (v t))
+
+theorem strict_endpoint
+    (f v : ℝ → E) (C : ℝ)
+    (hv : ContinuousOn v (Icc 0 1))
+    (hd : ∀ t ∈ Icc (0 : ℝ) 1,
+      HasDerivWithinAt f (v t) (Icc 0 1) t)
+    (hb : ∀ t ∈ Icc (0 : ℝ) 1,
+      ‖v t‖ < C) :
+    ‖f 1 - f 0‖ < C := by
+  have hne : (Icc (0 : ℝ) 1).Nonempty := by
+    exact ⟨0, by norm_num⟩
+  obtain ⟨t, ht, hm⟩ :=
+    isCompact_Icc.exists_isMaxOn hne hv.norm
+  have hle : ‖f 1 - f 0‖ ≤ ‖v t‖ := by
+    apply norm_image_sub_le_of_norm_deriv_le_segment_01' hd
+    intro x hx
+    exact hm (Ico_subset_Icc_self hx)
+  exact hle.trans_lt (hb t ht)
+
+theorem chartBefore_endpoints
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (p q : ℝ × E)
+    (h : chartBefore U T p q) :
+    p ∈ U ∧ q ∈ U := by
+  rcases h with
+    ⟨_, f, v, hf0, hf1, _, _, hp⟩
+  constructor
+  · have h0 := (hp 0 (by norm_num)).1
+    simpa [graphPoint, hf0] using h0
+  · have h1 := (hp 1 (by norm_num)).1
+    simpa [graphPoint, hf1] using h1
+
+theorem inner_endpoint
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (c : ℝ)
+    (hU : Convex ℝ U)
+    (hinner : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+      0 < t → ‖v‖ < c*t → T z t v)
+    (p q : ℝ × E)
+    (hp : p ∈ U) (hq : q ∈ U)
+    (h : speedBefore c p q) :
+    chartBefore U T p q := by
+  rcases h with ⟨htime, hspeed⟩
+  let f : ℝ → E := fun t =>
+    p.2 + t • (q.2-p.2)
+  let v : ℝ → E := fun _ => q.2-p.2
+  refine ⟨htime, f, v, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [f]
+  · simp [f]
+  · exact continuous_const.continuousOn
+  · intro t ht
+    have hd :=
+      ((hasDerivAt_id t).smul_const
+        (q.2-p.2)).const_add p.2
+    simpa [f, v] using hd.hasDerivWithinAt
+  · intro t ht
+    have hs :
+        (1-t) • p + t • q ∈ U :=
+      hU hp hq
+        (sub_nonneg.mpr ht.2)
+        ht.1 (by ring)
+    have he :
+        graphPoint p q f t =
+          (1-t) • p + t • q := by
+      apply Prod.ext
+      · rfl
+      · change
+          p.2 + t • (q.2-p.2) =
+            (1-t) • p.2 + t • q.2
+        rw [smul_sub, sub_smul, one_smul]
+        abel
+    have hz : graphPoint p q f t ∈ U := by
+      rw [he]
+      exact hs
+    exact ⟨hz,
+      hinner _ hz _ _
+        (sub_pos.mpr htime) hspeed⟩
+
+theorem outer_endpoint
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (c : ℝ)
+    (houter : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+      0 < t → T z t v → ‖v‖ < c*t)
+    (p q : ℝ × E)
+    (h : chartBefore U T p q) :
+    speedBefore c p q := by
+  rcases h with
+    ⟨htime, f, v, hf0, hf1, hv, hd, hp⟩
+  refine ⟨htime, ?_⟩
+  have hb : ∀ t ∈ Icc (0 : ℝ) 1,
+      ‖v t‖ < c*(q.1-p.1) := by
+    intro t ht
+    exact houter _ (hp t ht).1 _ _
+      (sub_pos.mpr htime) (hp t ht).2
+  have he := strict_endpoint f v _ hv hd hb
+  simpa only [hf0, hf1] using he
+
+theorem endpoint_sandwich
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (lo hi : ℝ)
+    (hU : Convex ℝ U)
+    (hinner : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+      0 < t → ‖v‖ < lo*t → T z t v)
+    (houter : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+      0 < t → T z t v → ‖v‖ < hi*t)
+    (p q : ℝ × E)
+    (hp : p ∈ U) (hq : q ∈ U) :
+    (speedBefore lo p q → chartBefore U T p q) ∧
+    (chartBefore U T p q → speedBefore hi p q) := by
+  exact ⟨
+    inner_endpoint U T lo hU hinner p q hp hq,
+    outer_endpoint U T hi houter p q⟩
+
+def speedDiamond (c : ℝ) : Set (ℝ × E) :=
+  {z |
+    speedBefore c (0,0) z ∧
+    speedBefore c z (1,0)}
+
+def chartDiamond
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop) :
+    Set (ℝ × E) :=
+  {z |
+    chartBefore U T (0,0) z ∧
+    chartBefore U T z (1,0)}
+
+theorem speedDiamond_membership
+    (c : ℝ) (z : ℝ × E) :
+    z ∈ speedDiamond c ↔
+      0 < z.1 ∧ z.1 < 1 ∧
+      ‖z.2‖ < c*z.1 ∧
+      ‖z.2‖ < c*(1-z.1) := by
+  change
+    speedBefore c (0,0) z ∧
+      speedBefore c z (1,0) ↔ _
+  simp only [speedBefore, sub_zero, zero_sub, norm_neg]
+  tauto
+
+theorem speedDiamond_mono
+    {a b : ℝ} (hab : a ≤ b) :
+    (speedDiamond a : Set (ℝ × E)) ⊆
+      speedDiamond b := by
+  intro z hz
+  rcases (speedDiamond_membership a z).mp hz with
+    ⟨h0, h1, ha, hb⟩
+  apply (speedDiamond_membership b z).mpr
+  exact ⟨h0, h1,
+    ha.trans_le
+      (mul_le_mul_of_nonneg_right hab h0.le),
+    hb.trans_le
+      (mul_le_mul_of_nonneg_right hab
+        (sub_nonneg.mpr h1.le))⟩
+
+theorem diamond_sandwich
+    (U : Set (ℝ × E))
+    (T : (ℝ × E) → ℝ → E → Prop)
+    (lo hi : ℝ)
+    (hU : Convex ℝ U)
+    (hp : (0,0) ∈ U)
+    (hq : (1,0) ∈ U)
+    (hcontain : speedDiamond lo ⊆ U)
+    (hinner : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+      0 < t → ‖v‖ < lo*t → T z t v)
+    (houter : ∀ z ∈ U, ∀ t : ℝ, ∀ v : E,
+      0 < t → T z t v → ‖v‖ < hi*t) :
+    speedDiamond lo ⊆ chartDiamond U T ∧
+    chartDiamond U T ⊆ speedDiamond hi := by
+  constructor
+  · intro z hz
+    have h : z ∈ U := hcontain hz
+    change
+      speedBefore lo (0,0) z ∧
+        speedBefore lo z (1,0) at hz
+    change
+      chartBefore U T (0,0) z ∧
+        chartBefore U T z (1,0)
+    exact ⟨
+      inner_endpoint U T lo hU hinner
+        (0,0) z hp h hz.1,
+      inner_endpoint U T lo hU hinner
+        z (1,0) h hq hz.2⟩
+  · intro z hz
+    change
+      chartBefore U T (0,0) z ∧
+        chartBefore U T z (1,0) at hz
+    change
+      speedBefore hi (0,0) z ∧
+        speedBefore hi z (1,0)
+    exact ⟨
+      outer_endpoint U T hi houter (0,0) z hz.1,
+      outer_endpoint U T hi houter z (1,0) hz.2⟩
+
+#print axioms strict_endpoint
+#print axioms chartBefore_endpoints
+#print axioms inner_endpoint
+#print axioms outer_endpoint
+#print axioms endpoint_sandwich
+#print axioms speedDiamond_membership
+#print axioms speedDiamond_mono
+#print axioms diamond_sandwich
+
+end Chronos.DimensionCausalEndpoint
+import DimensionCausalEndpoint
+import DimensionMetricDensity
+import DimensionMetricCone
+
+set_option maxHeartbeats 2000000
+
+namespace Chronos.DimensionMetricDiamond
+
+open Set
+open Chronos.DimensionMetricDensity
+open Chronos.DimensionMetricCone
+open Chronos.DimensionCausalEndpoint
+
+def velocity {n : ℕ}
+    (t : ℝ) (v : Vec n) : Vec (n+1) :=
+  WithLp.toLp 2 (Fin.cases t (fun i => v i))
+
+theorem velocity_time
+    {n : ℕ} (t : ℝ) (v : Vec n) :
+    velocity t v 0 = t := by
+  rfl
+
+theorem velocity_radius
+    {n : ℕ} (t : ℝ) (v : Vec n) :
+    spatialRadius (velocity t v) = ‖v‖ := by
+  unfold spatialRadius
+  have he :
+      (∑ i : Fin n, (velocity t v i.succ)^2) =
+        ‖v‖^2 := by
+    rw [EuclideanSpace.real_norm_sq_eq]
+    rfl
+  rw [he, Real.sqrt_sq (norm_nonneg _)]
+
+def metricTimelike
+    {n : ℕ}
+    (G : (ℝ × Vec n) → MetricMatrix (n+1))
+    (z : ℝ × Vec n) (t : ℝ) (v : Vec n) : Prop :=
+  quadraticForm (G z) (velocity t v) < 0
+
+theorem matrix_velocity_sandwich
+    {n : ℕ}
+    (A : MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hA : A.IsHermitian)
+    (hpert : ∀ w : Vec (n+1),
+      ‖matrixAction A w - referenceReflection w‖ ≤
+        a * ‖w‖)
+    (t : ℝ) (v : Vec n)
+    (ht : 0 < t) :
+    (‖v‖ < innerSpeed a*t →
+      quadraticForm A (velocity t v) < 0) ∧
+    (quadraticForm A (velocity t v) < 0 →
+      ‖v‖ < outerSpeed a*t) := by
+  have ht' : 0 < velocity t v 0 := by
+    simpa only [velocity_time] using ht
+  have hc :
+      (spatialRadius (velocity t v) <
+          innerSpeed a * velocity t v 0 →
+        quadraticForm A (velocity t v) < 0) ∧
+      (quadraticForm A (velocity t v) < 0 →
+        spatialRadius (velocity t v) <
+          outerSpeed a * velocity t v 0) := by
+    apply matrix_tangent_cone_sandwich <;> assumption
+  simpa only [velocity_radius, velocity_time] using hc
+
+theorem metric_endpoint_sandwich
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : (ℝ × Vec n) → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w - referenceReflection w‖ ≤
+        a * ‖w‖)
+    (p q : ℝ × Vec n)
+    (hp : p ∈ U) (hq : q ∈ U) :
+    (speedBefore (innerSpeed a) p q →
+      chartBefore U (metricTimelike G) p q) ∧
+    (chartBefore U (metricTimelike G) p q →
+      speedBefore (outerSpeed a) p q) := by
+  apply endpoint_sandwich U (metricTimelike G)
+    (innerSpeed a) (outerSpeed a) hU
+  · intro z hz t v ht hv
+    exact
+      (matrix_velocity_sandwich (G z) a ha ha1
+        (hSymm z hz) (hpert z hz) t v ht).1 hv
+  · intro z hz t v ht hv
+    exact
+      (matrix_velocity_sandwich (G z) a ha ha1
+        (hSymm z hz) (hpert z hz) t v ht).2 hv
+  · exact hp
+  · exact hq
+
+theorem metric_diamond_sandwich
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : (ℝ × Vec n) → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hp : (0,0) ∈ U)
+    (hq : (1,0) ∈ U)
+    (hcontain : speedDiamond (innerSpeed a) ⊆ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w - referenceReflection w‖ ≤
+        a * ‖w‖) :
+    speedDiamond (innerSpeed a) ⊆
+      chartDiamond U (metricTimelike G) ∧
+    chartDiamond U (metricTimelike G) ⊆
+      speedDiamond (outerSpeed a) := by
+  apply diamond_sandwich U (metricTimelike G)
+    (innerSpeed a) (outerSpeed a)
+    hU hp hq hcontain
+  · intro z hz t v ht hv
+    exact
+      (matrix_velocity_sandwich (G z) a ha ha1
+        (hSymm z hz) (hpert z hz) t v ht).1 hv
+  · intro z hz t v ht hv
+    exact
+      (matrix_velocity_sandwich (G z) a ha ha1
+        (hSymm z hz) (hpert z hz) t v ht).2 hv
+
+#print axioms velocity_time
+#print axioms velocity_radius
+#print axioms matrix_velocity_sandwich
+#print axioms metric_endpoint_sandwich
+#print axioms metric_diamond_sandwich
+
+end Chronos.DimensionMetricDiamond
+import DimensionMetricDensity
+import Mathlib.Tactic
+
+open scoped BigOperators InnerProductSpace
+
+namespace Chronos.DimensionMetricCone
+
+open Chronos.DimensionMetricDensity
+
+noncomputable section
+
+def innerSpeed (a : ℝ) : ℝ :=
+  Real.sqrt ((1-a)/(1+a))
+
+def outerSpeed (a : ℝ) : ℝ :=
+  Real.sqrt ((1+a)/(1-a))
+
+theorem inner_cone
+    (a t r g : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (ht : 0 < t) (hr0 : 0 ≤ r)
+    (hclose : |g-(r^2-t^2)| ≤ a*(r^2+t^2))
+    (hr : r < innerSpeed a*t) :
+    g < 0 := by
+
+  have hp : 0 < 1+a := by linarith
+  have hm : 0 < 1-a := by linarith
+
+  have hspeed :
+      (innerSpeed a)^2 = (1-a)/(1+a) := by
+    unfold innerSpeed
+    exact Real.sq_sqrt (div_nonneg hm.le hp.le)
+
+  have hd := mul_pos
+    (sub_pos.mpr hr)
+    (by linarith only [hr, hr0] :
+      0 < innerSpeed a*t+r)
+
+  have hs : r^2 < (innerSpeed a*t)^2 := by
+    nlinarith only [hd]
+
+  have hh := mul_lt_mul_of_pos_left hs hp
+  rw [mul_pow, hspeed] at hh
+
+  have he :
+      (1+a)*((1-a)/(1+a)*t^2) = (1-a)*t^2 := by
+    field_simp [ne_of_gt hp] <;> ring
+
+  rw [he] at hh
+
+  have hu := (abs_le.mp hclose).2
+
+  nlinarith only [hu, hh]
+
+theorem outer_cone
+    (a t r g : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (ht : 0 < t) (hr0 : 0 ≤ r)
+    (hclose : |g-(r^2-t^2)| ≤ a*(r^2+t^2))
+    (hg : g < 0) :
+    r < outerSpeed a*t := by
+
+  have hp : 0 < 1+a := by linarith
+  have hm : 0 < 1-a := by linarith
+
+  have hspeed :
+      (outerSpeed a)^2 = (1+a)/(1-a) := by
+    unfold outerSpeed
+    exact Real.sq_sqrt (div_nonneg hp.le hm.le)
+
+  have hl := (abs_le.mp hclose).1
+
+  have hineq : (1-a)*r^2 < (1+a)*t^2 := by
+    nlinarith only [hl, hg]
+
+  have hs :
+      r^2 < ((1+a)*t^2)/(1-a) :=
+    (lt_div_iff₀ hm).2 (by nlinarith only [hineq])
+
+  have he :
+      ((1+a)*t^2)/(1-a) = (outerSpeed a*t)^2 := by
+    rw [mul_pow, hspeed]
+    ring
+
+  rw [he] at hs
+
+  have hrt : 0 ≤ outerSpeed a*t :=
+    mul_nonneg (Real.sqrt_nonneg _) ht.le
+
+  by_contra! hn
+
+  have hmul := mul_le_mul hn hn hrt hr0
+
+  nlinarith only [hmul, hs]
+
+theorem cone_speed_ratio
+    (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) :
+    innerSpeed a / outerSpeed a =
+      (1-a)/(1+a) := by
+
+  have hp : 0 < 1+a := by linarith
+  have hm : 0 < 1-a := by linarith
+
+  have hout : 0 < outerSpeed a := by
+    unfold outerSpeed
+    exact Real.sqrt_pos.2 (div_pos hp hm)
+
+  have hprod : innerSpeed a * outerSpeed a = 1 := by
+    unfold innerSpeed outerSpeed
+
+    rw [← Real.sqrt_mul (div_nonneg hm.le hp.le)]
+
+    have he :
+        (1-a)/(1+a) * ((1+a)/(1-a)) = 1 := by
+      field_simp [ne_of_gt hp, ne_of_gt hm]
+
+    rw [he, Real.sqrt_one]
+
+  have hq :
+      innerSpeed a / outerSpeed a =
+        (innerSpeed a)^2 := by
+
+    apply (div_eq_iff (ne_of_gt hout)).2
+
+    calc
+      innerSpeed a =
+          innerSpeed a * 1 := by ring
+      _ = innerSpeed a *
+          (innerSpeed a * outerSpeed a) := by
+        rw [hprod]
+      _ = _ := by ring
+
+  rw [hq, innerSpeed,
+    Real.sq_sqrt (div_nonneg hm.le hp.le)]
+
+def spatialRadius {n : ℕ}
+    (v : Vec (n+1)) : ℝ :=
+  Real.sqrt (∑ i : Fin n, (v i.succ)^2)
+
+theorem euclidean_norm_decomposition
+    {n : ℕ} (v : Vec (n+1)) :
+    ‖v‖^2 = (v 0)^2 + (spatialRadius v)^2 := by
+
+  have hs :
+      0 ≤ ∑ i : Fin n, (v i.succ)^2 :=
+    Finset.sum_nonneg fun i hi => sq_nonneg _
+
+  rw [EuclideanSpace.real_norm_sq_eq,
+    Fin.sum_univ_succ, spatialRadius,
+    Real.sq_sqrt hs]
+
+theorem reference_quadratic
+    {n : ℕ} (v : Vec (n+1)) :
+    ⟪v, referenceReflection v⟫_ℝ =
+      (spatialRadius v)^2 - (v 0)^2 := by
+
+  rw [PiLp.inner_apply, Fin.sum_univ_succ]
+
+  have hzero :
+      ⟪v 0, (referenceReflection v) 0⟫_ℝ =
+        -(v 0)^2 := by
+
+    change ⟪v 0, -v 0⟫_ℝ = -(v 0)^2
+
+    rw [inner_neg_right, real_inner_self_eq_norm_sq,
+      Real.norm_eq_abs, sq_abs]
+
+  have hsum :
+      (∑ i : Fin n,
+        ⟪v i.succ, (referenceReflection v) i.succ⟫_ℝ) =
+      ∑ i : Fin n, (v i.succ)^2 := by
+
+    apply Finset.sum_congr rfl
+    intro i hi
+
+    change
+      ⟪v i.succ,
+        if i.succ.val = 0 then -v i.succ
+        else v i.succ⟫_ℝ =
+      (v i.succ)^2
+
+    simp only [Fin.val_succ, Nat.succ_ne_zero,
+      if_false, real_inner_self_eq_norm_sq,
+      Real.norm_eq_abs, sq_abs]
+
+  have hs :
+      0 ≤ ∑ i : Fin n, (v i.succ)^2 :=
+    Finset.sum_nonneg fun i hi => sq_nonneg _
+
+  rw [hzero, hsum, spatialRadius, Real.sq_sqrt hs]
+
+  ring
+
+def quadraticForm
+    {d : ℕ} (A : MetricMatrix d)
+    (v : Vec d) : ℝ :=
+  ⟪v, matrixAction A v⟫_ℝ
+
+theorem quadratic_perturbation
+    {d : ℕ}
+    (A : MetricMatrix d)
+    (a : ℝ)
+    (hpert : ∀ v : Vec d,
+      ‖matrixAction A v - referenceReflection v‖ ≤
+        a*‖v‖)
+    (v : Vec d) :
+    |quadraticForm A v -
+      ⟪v, referenceReflection v⟫_ℝ| ≤ a*‖v‖^2 := by
+
+  unfold quadraticForm
+
+  rw [← inner_sub_right]
+
+  calc
+    |⟪v, matrixAction A v -
+        referenceReflection v⟫_ℝ| ≤
+      ‖v‖ * ‖matrixAction A v - referenceReflection v‖ :=
+      abs_real_inner_le_norm _ _
+    _ ≤ ‖v‖ * (a*‖v‖) :=
+      mul_le_mul_of_nonneg_left (hpert v) (norm_nonneg v)
+    _ = _ := by ring
+
+theorem matrix_tangent_cone_sandwich
+    {n : ℕ}
+    (A : MetricMatrix (n+1))
+    (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+    (hpert : ∀ v : Vec (n+1),
+      ‖matrixAction A v - referenceReflection v‖ ≤
+        a*‖v‖)
+    (v : Vec (n+1))
+    (ht : 0 < v 0) :
+    (spatialRadius v < innerSpeed a*(v 0) →
+      quadraticForm A v < 0)
+    ∧
+    (quadraticForm A v < 0 →
+      spatialRadius v < outerSpeed a*(v 0)) := by
+
+  have h := quadratic_perturbation A a hpert v
+
+  rw [reference_quadratic, euclidean_norm_decomposition]
+    at h
+
+  have hr : 0 ≤ spatialRadius v := Real.sqrt_nonneg _
+
+  have hclose :
+      |quadraticForm A v -
+        ((spatialRadius v)^2-(v 0)^2)| ≤
+        a*((spatialRadius v)^2+(v 0)^2) := by
+
+    simpa only [add_comm ((v 0)^2) ((spatialRadius v)^2)]
+      using h
+
+  exact ⟨
+    inner_cone a (v 0) (spatialRadius v)
+      (quadraticForm A v) ha ha1 ht hr hclose,
+    outer_cone a (v 0) (spatialRadius v)
+      (quadraticForm A v) ha ha1 ht hr hclose⟩
+
+end
+end Chronos.DimensionMetricCone
+
+#print axioms Chronos.DimensionMetricCone.inner_cone
+#print axioms Chronos.DimensionMetricCone.outer_cone
+#print axioms Chronos.DimensionMetricCone.cone_speed_ratio
+#print axioms Chronos.DimensionMetricCone.euclidean_norm_decomposition
+#print axioms Chronos.DimensionMetricCone.reference_quadratic
+#print axioms Chronos.DimensionMetricCone.quadratic_perturbation
+#print axioms Chronos.DimensionMetricCone.matrix_tangent_cone_sandwich
+import DimensionNormalizedVolume
+import Mathlib.Tactic
+
+open MeasureTheory
+open scoped ENNReal
+
+namespace Chronos.DimensionVolumeRatio
+
+noncomputable section
+
+theorem factor_ratio_bound
+    (lo hi α β : ℝ≥0∞)
+    (hlo0 : lo ≠ 0)
+    (hloT : lo ≠ ⊤)
+    (a b : ℝ)
+    (ha : 0 ≤ a)
+    (hD : hi/lo ≤ ENNReal.ofReal a)
+    (hV : β/α ≤ ENNReal.ofReal b) :
+    (hi*β)/(lo*α) ≤ ENNReal.ofReal (a*b) := by
+
+  rw [ENNReal.mul_div_mul_comm
+      (Or.inl hlo0) (Or.inl hloT),
+    ENNReal.ofReal_mul ha]
+
+  exact mul_le_mul' hD hV
+
+theorem geometric_ratio_cap
+    (d : ℕ) (hd : 2 ≤ d)
+    (ρ k a b : ℝ)
+    (hρ : 0 < ρ)
+    (hk : 1 ≤ k)
+    (ha : 0 ≤ a)
+    (hb : 0 ≤ b)
+    (hk2 : k^2 = 1/ρ^(3*d-2))
+    (ha2 : a^2 ≤ 1/ρ^d)
+    (hbnd : b ≤ 1/ρ^(d-1)) :
+    a*b ≤ k := by
+
+  have hb2 : b^2 ≤ (1/ρ^(d-1))^2 := by
+    simpa only [pow_two] using
+      (mul_le_mul hbnd hbnd hb
+        (by positivity : 0 ≤ 1/ρ^(d-1)))
+
+  have hs :
+      a^2*b^2 ≤
+        (1/ρ^d)*(1/ρ^(d-1))^2 :=
+    mul_le_mul ha2 hb2 (sq_nonneg b)
+      (by positivity)
+
+  have he : d+(d-1)*2 = 3*d-2 := by omega
+
+  have heq :
+      ρ^d*(ρ^(d-1))^2 = ρ^(3*d-2) := by
+    rw [← pow_mul, ← pow_add, he]
+
+  have hf :
+      (1/ρ^d)*(1/ρ^(d-1))^2 =
+        1/ρ^(3*d-2) := by
+    rw [div_pow, one_pow,
+      div_mul_div_comm, one_mul, heq]
+
+  have hsq : (a*b)^2 ≤ k^2 := by
+    rw [mul_pow, hk2]
+    exact hs.trans_eq hf
+
+  by_contra! hn
+
+  have hpos1 : 0 < a*b-k := sub_pos.mpr hn
+
+  have hpos2 : 0 < a*b+k := by
+    linarith only [hn, hk]
+
+  have hc := mul_pos hpos1 hpos2
+
+  nlinarith only [hc, hsq]
+
+theorem dimension_density_ratio_budget
+    (d : ℕ) (hd : 2 ≤ d)
+    (ρ k a b : ℝ)
+    (hρ : 0 < ρ)
+    (hk : 1 ≤ k)
+    (ha : 0 ≤ a)
+    (hb : 0 ≤ b)
+    (hk2 : k^2 = 1/ρ^(3*d-2))
+    (ha2 : a^2 ≤ 1/ρ^d)
+    (hbnd : b ≤ 1/ρ^(d-1))
+    (lo hi α β : ℝ≥0∞)
+    (hlo0 : lo ≠ 0)
+    (hloT : lo ≠ ⊤)
+    (hD : hi/lo ≤ ENNReal.ofReal a)
+    (hV : β/α ≤ ENNReal.ofReal b) :
+    (hi*β)/(lo*α) ≤ ENNReal.ofReal k := by
+
+  have hf := factor_ratio_bound
+    lo hi α β hlo0 hloT a b ha hD hV
+
+  have hc := geometric_ratio_cap
+    d hd ρ k a b hρ hk ha hb hk2 ha2 hbnd
+
+  exact hf.trans (ENNReal.ofReal_le_ofReal hc)
+
+theorem comparison_constant
+    (d : ℕ) (ρ : ℝ)
+    (hρ0 : 0 < ρ)
+    (hρ1 : ρ ≤ 1) :
+    ∃ k : ℝ, 1 ≤ k ∧
+      k^2 = 1/ρ^(3*d-2) := by
+
+  have hp : ρ^(3*d-2) ≤ 1 := by
+    simpa using
+      Chronos.DimensionChartBudget.decreasing_power
+        ρ hρ0.le hρ1 0 (3*d-2) (Nat.zero_le _)
+
+  have hr : (1:ℝ) ≤ 1/ρ^(3*d-2) := by
+    apply (le_div_iff₀ (pow_pos hρ0 _)).2
+    simpa only [one_mul] using hp
+
+  refine ⟨Real.sqrt (1/ρ^(3*d-2)), ?_, ?_⟩
+
+  · calc
+      (1:ℝ) = Real.sqrt 1 := by simp
+      _ ≤ Real.sqrt (1/ρ^(3*d-2)) :=
+        Real.sqrt_le_sqrt hr
+
+  · exact Real.sq_sqrt (by positivity)
+
+end
+end Chronos.DimensionVolumeRatio
+
+#print axioms Chronos.DimensionVolumeRatio.factor_ratio_bound
+#print axioms Chronos.DimensionVolumeRatio.geometric_ratio_cap
+#print axioms Chronos.DimensionVolumeRatio.dimension_density_ratio_budget
+#print axioms Chronos.DimensionVolumeRatio.comparison_constant

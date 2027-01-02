@@ -1,0 +1,23 @@
+/Volumes/ResearchSSD/Research/chronos-d36a.9G98leFz/DimensionEuclideanTransport.lean:30:2: error: Type mismatch
+  WithLp.volume_preserving_ofLp
+has type
+  ∀ (U : Type ?u.3398.5) (V : Type ?u.3398.4) [inst : NormedAddCommGroup U] [inst_1 : InnerProductSpace ℝ U]
+    [inst_2 : MeasurableSpace U] [inst_3 : BorelSpace U] [inst_4 : FiniteDimensional ℝ U]
+    [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] [inst_7 : MeasurableSpace V]
+    [inst_8 : BorelSpace V] [inst_9 : FiniteDimensional ℝ V], MeasurePreserving WithLp.ofLp volume volume
+but is expected to have type
+  MeasurePreserving (coordinates n) volume (volume.prod volume)
+'Chronos.DimensionEuclideanTransport.coordinates_preserving' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionEuclideanTransport.coordinates_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionEuclideanTransport.central_axial_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionEuclideanTransport.euclideanOverlap_volume' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionEuclideanTransport.euclideanOverlap_antitone' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

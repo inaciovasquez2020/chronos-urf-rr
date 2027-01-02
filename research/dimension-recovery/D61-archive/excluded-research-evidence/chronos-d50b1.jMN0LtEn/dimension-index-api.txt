@@ -1,0 +1,114 @@
+lean/DimensionPhysicalTail.lean:21:abbrev Spatial (d : ℕ) :=
+lean/DimensionPhysicalTail.lean:24:def law (d : ℕ) : Law :=
+lean/DimensionPhysicalTail.lean:25:  physicalFiniteLaw (volume : Measure (Spatial d))
+lean/DimensionPhysicalTail.lean:27:def p (d : ℕ) : ℝ :=
+lean/DimensionPhysicalTail.lean:31:    Module.finrank ℝ (Spatial d) = d-1 := by
+lean/DimensionPhysicalTail.lean:34:theorem physical_relation
+lean/DimensionPhysicalTail.lean:40:      Module.finrank ℝ (Spatial d) =
+lean/DimensionPhysicalTail.lean:46:    (volume : Measure (Spatial d)) (d-2) hdim
+lean/DimensionPhysicalTail.lean:52:theorem physical_disjoint
+lean/DimensionPhysicalTail.lean:58:      Module.finrank ℝ (Spatial d) =
+lean/DimensionPhysicalTail.lean:64:    (volume : Measure (Spatial d)) (d-2) hdim
+lean/DimensionPhysicalTail.lean:70:theorem physical_forks
+lean/DimensionPhysicalTail.lean:76:      Module.finrank ℝ (Spatial d) =
+lean/DimensionPhysicalTail.lean:82:    (volume : Measure (Spatial d)) (d-2) hdim
+lean/DimensionPhysicalTail.lean:88:theorem physical_envelope
+lean/DimensionPhysicalTail.lean:99:    (physical_finite_time_symmetric
+lean/DimensionPhysicalTail.lean:100:      (volume : Measure (Spatial d)))
+lean/DimensionPhysicalTail.lean:102:    (physical_relation d hd)
+lean/DimensionPhysicalTail.lean:103:    (physical_disjoint d hd)
+lean/DimensionPhysicalTail.lean:104:    (physical_forks d hd)
+lean/DimensionPhysicalTail.lean:106:theorem physical_four_exact :
+lean/DimensionPhysicalTail.lean:110:  exact Chronos.PhysicalIdentification.unified_physical_finite_law_exact
+lean/DimensionPhysicalTail.lean:112:theorem physical_three_bounds :
+lean/DimensionPhysicalTail.lean:116:  have h := physical_envelope 3 (by decide)
+lean/DimensionPhysicalTail.lean:120:theorem physical_four_upper :
+lean/DimensionPhysicalTail.lean:123:  rw [physical_four_exact]
+lean/DimensionPhysicalTail.lean:126:theorem physical_r_tail_bound
+lean/DimensionPhysicalTail.lean:146:theorem physical_tail_separation
+lean/DimensionPhysicalTail.lean:155:  have hr := physical_r_tail_bound d hd
+lean/DimensionPhysicalTail.lean:156:  have hr' := physical_r_tail_bound (d+1) hn
+lean/DimensionPhysicalTail.lean:169:  have hb := physical_envelope d (by omega)
+lean/DimensionPhysicalTail.lean:170:  have hb' := physical_envelope (d+1) (by omega)
+lean/DimensionPhysicalTail.lean:183:theorem physical_contraction_ge_three
+lean/DimensionPhysicalTail.lean:188:  · have h := physical_tail_separation d ht
+lean/DimensionPhysicalTail.lean:194:    linarith [physical_three_bounds.1,
+lean/DimensionPhysicalTail.lean:195:      physical_four_upper]
+lean/DimensionPhysicalTail.lean:197:theorem physical_positive_ge_three
+lean/DimensionPhysicalTail.lean:202:  · have h := (physical_tail_separation d ht).2
+lean/DimensionPhysicalTail.lean:207:    linarith [physical_three_bounds.1]
+lean/DimensionPhysicalTail.lean:209:theorem physical_strict_ge_three
+lean/DimensionPhysicalTail.lean:213:  have hc := physical_contraction_ge_three d hd
+lean/DimensionPhysicalTail.lean:214:  have hp := physical_positive_ge_three d hd
+lean/DimensionPhysicalTail.lean:217:theorem physical_dimension_identification_ge_three
+lean/DimensionPhysicalTail.lean:234:          simpa using physical_strict_ge_three a ha
+lean/DimensionPhysicalTail.lean:237:            physical_strict_ge_three (a+n+1) (by omega)
+lean/DimensionPhysicalTail.lean:262:#print axioms Chronos.DimensionPhysicalTail.physical_relation
+lean/DimensionPhysicalTail.lean:263:#print axioms Chronos.DimensionPhysicalTail.physical_disjoint
+lean/DimensionPhysicalTail.lean:264:#print axioms Chronos.DimensionPhysicalTail.physical_forks
+lean/DimensionPhysicalTail.lean:265:#print axioms Chronos.DimensionPhysicalTail.physical_envelope
+lean/DimensionPhysicalTail.lean:266:#print axioms Chronos.DimensionPhysicalTail.physical_four_exact
+lean/DimensionPhysicalTail.lean:267:#print axioms Chronos.DimensionPhysicalTail.physical_three_bounds
+lean/DimensionPhysicalTail.lean:268:#print axioms Chronos.DimensionPhysicalTail.physical_four_upper
+lean/DimensionPhysicalTail.lean:269:#print axioms Chronos.DimensionPhysicalTail.physical_r_tail_bound
+lean/DimensionPhysicalTail.lean:270:#print axioms Chronos.DimensionPhysicalTail.physical_tail_separation
+lean/DimensionPhysicalTail.lean:271:#print axioms Chronos.DimensionPhysicalTail.physical_contraction_ge_three
+lean/DimensionPhysicalTail.lean:272:#print axioms Chronos.DimensionPhysicalTail.physical_positive_ge_three
+lean/DimensionPhysicalTail.lean:273:#print axioms Chronos.DimensionPhysicalTail.physical_strict_ge_three
+lean/DimensionPhysicalTail.lean:274:#print axioms Chronos.DimensionPhysicalTail.physical_dimension_identification_ge_three
+lean/PhysicalFourEvent.lean:55:def physicalRel (x : Sample E) : Rel := by
+lean/PhysicalFourEvent.lean:60:theorem physicalRel_diagonal
+lean/PhysicalFourEvent.lean:62:    physicalRel x i i = false := by
+lean/PhysicalFourEvent.lean:64:  simp [physicalRel, precedes]
+lean/PhysicalFourEvent.lean:66:theorem physicalRel_asymmetric
+lean/PhysicalFourEvent.lean:68:    (h : physicalRel x i j = true) :
+lean/PhysicalFourEvent.lean:69:    physicalRel x j i = false := by
+lean/PhysicalFourEvent.lean:73:    simpa [physicalRel] using h
+lean/PhysicalFourEvent.lean:79:  simp [physicalRel, h₂]
+lean/PhysicalFourEvent.lean:81:theorem physicalRel_transitive
+lean/PhysicalFourEvent.lean:83:    (hij : physicalRel x i j = true)
+lean/PhysicalFourEvent.lean:84:    (hjk : physicalRel x j k = true) :
+lean/PhysicalFourEvent.lean:85:    physicalRel x i k = true := by
+lean/PhysicalFourEvent.lean:89:    simpa [physicalRel] using hij
+lean/PhysicalFourEvent.lean:92:    simpa [physicalRel] using hjk
+lean/PhysicalFourEvent.lean:93:  simpa [physicalRel] using
+lean/PhysicalFourEvent.lean:96:theorem physicalRel_measurable
+lean/PhysicalFourEvent.lean:99:      {x : Sample E | physicalRel x i j = true} := by
+lean/PhysicalFourEvent.lean:119:  simpa [physicalRel] using hs
+lean/PhysicalFourEvent.lean:121:def physicalCode (x : Sample E) : Code :=
+lean/PhysicalFourEvent.lean:122:  encode (physicalRel x)
+lean/PhysicalFourEvent.lean:124:theorem physicalCode_decode
+lean/PhysicalFourEvent.lean:127:    decode (physicalCode x).val i j =
+lean/PhysicalFourEvent.lean:128:      physicalRel x i j := by
+lean/PhysicalFourEvent.lean:129:  unfold physicalCode
+lean/PhysicalFourEvent.lean:131:    (physicalRel x)
+lean/PhysicalFourEvent.lean:132:    (fun i _ => physicalRel_diagonal x i)
+lean/PhysicalFourEvent.lean:134:      physicalRel_asymmetric x i j)
+lean/PhysicalFourEvent.lean:137:theorem physicalCode_valid
+lean/PhysicalFourEvent.lean:139:    valid (decode (physicalCode x).val) = true := by
+lean/PhysicalFourEvent.lean:140:  unfold physicalCode
+lean/PhysicalFourEvent.lean:142:    (physicalRel x)
+lean/PhysicalFourEvent.lean:143:    (fun i _ => physicalRel_diagonal x i)
+lean/PhysicalFourEvent.lean:145:      physicalRel_asymmetric x i j)
+lean/PhysicalFourEvent.lean:147:      physicalRel_transitive x i j k)
+lean/PhysicalFourEvent.lean:149:theorem physicalCode_measurable :
+lean/PhysicalFourEvent.lean:150:    Measurable (physicalCode (E := E)) := by
+lean/PhysicalFourEvent.lean:151:  unfold physicalCode
+lean/PhysicalFourEvent.lean:153:    (physicalRel (E := E))
+lean/PhysicalFourEvent.lean:154:    (physicalRel_measurable (E := E))
+lean/PhysicalFourEvent.lean:171:def physicalFiniteLaw
+lean/PhysicalFourEvent.lean:178:    (physicalCode (E := E))
+lean/PhysicalFourEvent.lean:179:    physicalCode_measurable
+lean/PhysicalFourEvent.lean:180:    physicalCode_valid
+lean/PhysicalFourEvent.lean:182:theorem physicalFiniteLaw_weight
+lean/PhysicalFourEvent.lean:185:    (physicalFiniteLaw μ).weight k =
+lean/PhysicalFourEvent.lean:187:        (physicalCode ⁻¹' {k})).toReal := rfl
+lean/PhysicalFourEvent.lean:191:#print axioms physicalRel_diagonal
+lean/PhysicalFourEvent.lean:192:#print axioms physicalRel_asymmetric
+lean/PhysicalFourEvent.lean:193:#print axioms physicalRel_transitive
+lean/PhysicalFourEvent.lean:194:#print axioms physicalRel_measurable
+lean/PhysicalFourEvent.lean:195:#print axioms physicalCode_decode
+lean/PhysicalFourEvent.lean:196:#print axioms physicalCode_valid
+lean/PhysicalFourEvent.lean:197:#print axioms physicalCode_measurable
+lean/PhysicalFourEvent.lean:199:#print axioms physicalFiniteLaw
+lean/PhysicalFourEvent.lean:200:#print axioms physicalFiniteLaw_weight

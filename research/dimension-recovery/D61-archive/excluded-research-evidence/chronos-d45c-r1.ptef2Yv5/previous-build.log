@@ -1,0 +1,19 @@
+/Volumes/ResearchSSD/Research/chronos-d45c.0iqc94cC/DimensionReferenceVolume.lean:62:27: error: invalid binder annotation, type is not a class instance
+  ?m.10
+
+Note: Use the command `set_option checkBinderAnnotations false` to disable the check
+/Volumes/ResearchSSD/Research/chronos-d45c.0iqc94cC/DimensionReferenceVolume.lean:82:27: error: invalid binder annotation, type is not a class instance
+  ?m.10
+
+Note: Use the command `set_option checkBinderAnnotations false` to disable the check
+/Volumes/ResearchSSD/Research/chronos-d45c.0iqc94cC/DimensionReferenceVolume.lean:90:27: error: invalid binder annotation, type is not a class instance
+  ?m.10
+
+Note: Use the command `set_option checkBinderAnnotations false` to disable the check
+'Chronos.DimensionReferenceVolume.inverse_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceVolume.inverse_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceVolume.inverse_det_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceVolume.reference_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+/Volumes/ResearchSSD/Research/chronos-d45c.0iqc94cC/DimensionReferenceVolume.lean:123:14: error(lean.unknownIdentifier): Unknown constant `Chronos.DimensionReferenceVolume.exact_reference_volume`
+/Volumes/ResearchSSD/Research/chronos-d45c.0iqc94cC/DimensionReferenceVolume.lean:124:14: error(lean.unknownIdentifier): Unknown constant `Chronos.DimensionReferenceVolume.reference_volume_positive`
+/Volumes/ResearchSSD/Research/chronos-d45c.0iqc94cC/DimensionReferenceVolume.lean:125:14: error(lean.unknownIdentifier): Unknown constant `Chronos.DimensionReferenceVolume.reference_volume_finite`

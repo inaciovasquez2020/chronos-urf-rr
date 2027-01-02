@@ -1,0 +1,1215 @@
+
+=== /Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/DimensionPhysicalTail.lean ===
+import DimensionContraction
+import DimensionPhysicalReversal
+import DimensionAggregateMoments
+import FinalExactClosure
+import Mathlib.Tactic
+
+open MeasureTheory
+open scoped BigOperators
+
+namespace Chronos.DimensionPhysicalTail
+
+open Chronos.DimensionBridge
+open Chronos.DimensionMoments
+open Chronos.PhysicalFourEvent
+open Chronos.DimensionPhysicalReversal
+open Chronos.DimensionAggregateMoments
+open Chronos.DimensionContraction
+
+noncomputable section
+
+abbrev Spatial (d : ℕ) :=
+  EuclideanSpace ℝ (Fin (d-1))
+
+def law (d : ℕ) : Law :=
+  physicalFiniteLaw (volume : Measure (Spatial d))
+
+def p (d : ℕ) : ℝ :=
+  expectation (law d) front
+
+theorem spatial_rank (d : ℕ) :
+    Module.finrank ℝ (Spatial d) = d-1 := by
+  exact finrank_euclideanSpace_fin
+
+theorem physical_relation
+    (d : ℕ) (hd : 2 ≤ d) :
+    expectation (law d) relCount =
+      6 * R (d : ℝ) := by
+
+  have hdim :
+      Module.finrank ℝ (Spatial d) =
+        d-2+1 := by
+    rw [spatial_rank]
+    omega
+
+  have h := relation_identity
+    (volume : Measure (Spatial d)) (d-2) hdim
+
+  have he : d-2+2 = d := by omega
+  rw [he] at h
+  exact h
+
+theorem physical_disjoint
+    (d : ℕ) (hd : 2 ≤ d) :
+    expectation (law d) disjoint =
+      3 * (R (d : ℝ))^2 := by
+
+  have hdim :
+      Module.finrank ℝ (Spatial d) =
+        d-2+1 := by
+    rw [spatial_rank]
+    omega
+
+  have h := disjoint_identity
+    (volume : Measure (Spatial d)) (d-2) hdim
+
+  have he : d-2+2 = d := by omega
+  rw [he] at h
+  exact h
+
+theorem physical_forks
+    (d : ℕ) (hd : 2 ≤ d) :
+    expectation (law d) forks =
+      24 * M (d : ℝ) := by
+
+  have hdim :
+      Module.finrank ℝ (Spatial d) =
+        d-2+1 := by
+    rw [spatial_rank]
+    omega
+
+  have h := fork_identity
+    (volume : Measure (Spatial d)) (d-2) hdim
+
+  have he : d-2+2 = d := by omega
+  rw [he] at h
+  exact h
+
+theorem physical_envelope
+    (d : ℕ) (hd : 2 ≤ d) :
+    R (d : ℝ) - R (d : ℝ)^2 -
+      2 * M (d : ℝ) ≤ p d ∧
+    p d ≤ R (d : ℝ) + R (d : ℝ)^2 / 4 := by
+
+  exact expected_envelope
+    (law d)
+    (p d)
+    (R (d : ℝ))
+    (M (d : ℝ))
+    (physical_finite_time_symmetric
+      (volume : Measure (Spatial d)))
+    rfl
+    (physical_relation d hd)
+    (physical_disjoint d hd)
+    (physical_forks d hd)
+
+theorem physical_four_exact :
+    p 4 =
+      32 * Real.pi^2 / 7 - 13239637 / 294000 := by
+
+  exact Chronos.PhysicalIdentification.unified_physical_finite_law_exact
+
+theorem physical_three_bounds :
+    (403 : ℝ) / 3675 ≤ p 3 ∧
+    p 3 ≤ (296 : ℝ) / 1225 := by
+
+  have h := physical_envelope 3 (by decide)
+  norm_num [r_three, m_three] at h
+  constructor <;> linarith [h.1, h.2]
+
+theorem physical_four_upper :
+    p 4 ≤ (78666727 : ℝ) / 918750000 := by
+
+  rw [physical_four_exact]
+  exact exact_four_value_upper
+
+theorem physical_r_tail_bound
+    (d : ℕ) (hd : 4 ≤ d) :
+    R (d : ℝ) ≤ (1 : ℝ) / 10 := by
+
+  have h : ∀ n : ℕ,
+      R ((n+4 : ℕ) : ℝ) ≤ (1 : ℝ) / 10 := by
+
+    intro n
+    induction n with
+    | zero =>
+        norm_num [r_four]
+    | succ n ih =>
+        have hs := half_ratio_nat (n+4) (by omega)
+        have he : n.succ+4 = n+4+1 := by omega
+        rw [he, Nat.cast_add, Nat.cast_one]
+        linarith
+
+  have he : d-4+4 = d := by omega
+  simpa only [he] using h (d-4)
+
+theorem physical_tail_separation
+    (d : ℕ) (hd : 4 ≤ d) :
+    p (d+1) ≤ (41 / 80 : ℝ) * R (d : ℝ) ∧
+    (149 / 210 : ℝ) * R (d : ℝ) ≤ p d := by
+
+  have hn : 4 ≤ d+1 := by omega
+  have hp := R_pos (d : ℝ) (by positivity)
+  have hp' := R_pos ((d+1 : ℕ) : ℝ) (by positivity)
+
+  have hr := physical_r_tail_bound d hd
+  have hr' := physical_r_tail_bound (d+1) hn
+
+  have hs :
+      R (d : ℝ)^2 ≤ (1 / 10 : ℝ) * R (d : ℝ) := by
+    nlinarith only
+      [mul_nonneg hp.le (sub_nonneg.mpr hr)]
+
+  have hs' :
+      R ((d+1 : ℕ) : ℝ)^2 ≤
+        (1 / 10 : ℝ) * R ((d+1 : ℕ) : ℝ) := by
+    nlinarith only
+      [mul_nonneg hp'.le (sub_nonneg.mpr hr')]
+
+  have hb := physical_envelope d (by omega)
+  have hb' := physical_envelope (d+1) (by omega)
+
+  have hm := moment_ratio_nat d hd
+
+  have hh :
+      R ((d+1 : ℕ) : ℝ) ≤ R (d : ℝ) / 2 := by
+    simpa only [Nat.cast_add, Nat.cast_one]
+      using half_ratio_nat d (by omega)
+
+  constructor
+  · linarith [hb'.2, hs', hh]
+  · linarith [hb.1, hs, hm]
+
+theorem physical_contraction_ge_three
+    (d : ℕ) (hd : 3 ≤ d) :
+    p (d+1) < (4 / 5 : ℝ) * p d := by
+
+  by_cases ht : 4 ≤ d
+  · have h := physical_tail_separation d ht
+    have hp := R_pos (d : ℝ) (by positivity)
+    linarith [h.1, h.2]
+  · have he : d = 3 := by omega
+    subst d
+    change p 4 < (4 / 5 : ℝ) * p 3
+    linarith [physical_three_bounds.1,
+      physical_four_upper]
+
+theorem physical_positive_ge_three
+    (d : ℕ) (hd : 3 ≤ d) :
+    0 < p d := by
+
+  by_cases ht : 4 ≤ d
+  · have h := (physical_tail_separation d ht).2
+    have hp := R_pos (d : ℝ) (by positivity)
+    linarith
+  · have he : d = 3 := by omega
+    subst d
+    linarith [physical_three_bounds.1]
+
+theorem physical_strict_ge_three
+    (d : ℕ) (hd : 3 ≤ d) :
+    p (d+1) < p d := by
+
+  have hc := physical_contraction_ge_three d hd
+  have hp := physical_positive_ge_three d hd
+  linarith
+
+theorem physical_dimension_identification_ge_three
+    {d e : ℕ}
+    (hd : 3 ≤ d) (he : 3 ≤ e)
+    (h : p d = p e) :
+    d = e := by
+
+  have strict :
+      ∀ a b : ℕ, 3 ≤ a → a < b → p b < p a := by
+
+    intro a b ha hab
+
+    have hi :
+        ∀ n : ℕ, p (a+n+1) < p a := by
+
+      intro n
+      induction n with
+      | zero =>
+          simpa using physical_strict_ge_three a ha
+      | succ n ih =>
+          have hn :=
+            physical_strict_ge_three (a+n+1) (by omega)
+
+          have heq :
+              a+n.succ+1 = a+n+1+1 := by omega
+
+          rw [heq]
+          exact lt_trans hn ih
+
+    have heq : a+(b-a-1)+1 = b := by omega
+    simpa only [heq] using hi (b-a-1)
+
+  by_contra hne
+
+  have hdif : d < e ∨ e < d := by omega
+
+  rcases hdif with hlt | hlt
+  · have hs := strict d e hd hlt
+    linarith
+  · have hs := strict e d he hlt
+    linarith
+
+end
+end Chronos.DimensionPhysicalTail
+
+#print axioms Chronos.DimensionPhysicalTail.spatial_rank
+#print axioms Chronos.DimensionPhysicalTail.physical_relation
+#print axioms Chronos.DimensionPhysicalTail.physical_disjoint
+#print axioms Chronos.DimensionPhysicalTail.physical_forks
+#print axioms Chronos.DimensionPhysicalTail.physical_envelope
+#print axioms Chronos.DimensionPhysicalTail.physical_four_exact
+#print axioms Chronos.DimensionPhysicalTail.physical_three_bounds
+#print axioms Chronos.DimensionPhysicalTail.physical_four_upper
+#print axioms Chronos.DimensionPhysicalTail.physical_r_tail_bound
+#print axioms Chronos.DimensionPhysicalTail.physical_tail_separation
+#print axioms Chronos.DimensionPhysicalTail.physical_contraction_ge_three
+#print axioms Chronos.DimensionPhysicalTail.physical_positive_ge_three
+#print axioms Chronos.DimensionPhysicalTail.physical_strict_ge_three
+#print axioms Chronos.DimensionPhysicalTail.physical_dimension_identification_ge_three
+
+
+=== /Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/FinitePushforward.lean ===
+import FourEventEncoding
+import Mathlib.MeasureTheory.Measure.Prod
+import Mathlib.Tactic
+
+open MeasureTheory Set
+open scoped ENNReal BigOperators
+
+namespace Chronos.FinitePushforward
+
+open Chronos.DimensionFinite
+open Chronos.DimensionBridge
+open Chronos.DimensionEncoding
+
+noncomputable section
+
+variable {Ω : Type*} [MeasurableSpace Ω]
+
+theorem fiber_mass_sum
+    (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (c : Ω → Code) (hc : Measurable c) :
+    (∑ k : Code, μ (c ⁻¹' {k})) = 1 := by
+  classical
+  let A : Code → Set Ω :=
+    fun k => c ⁻¹' {k}
+
+  have hd :
+      PairwiseDisjoint
+        (↑(Finset.univ : Finset Code) : Set Code) A := by
+    intro i hi j hj hij
+    apply Set.disjoint_left.mpr
+    intro x hxi hxj
+    have h₁ : c x = i := by simpa [A] using hxi
+    have h₂ : c x = j := by simpa [A] using hxj
+    exact hij (h₁.symm.trans h₂)
+
+  have hm : ∀ k ∈ (Finset.univ : Finset Code),
+      MeasurableSet (A k) := by
+    intro k hk
+    exact hc (measurableSet_singleton k)
+
+  have hu :
+      (⋃ k ∈ (Finset.univ : Finset Code), A k) =
+        (Set.univ : Set Ω) := by
+    ext x
+    constructor
+    · intro _
+      exact Set.mem_univ x
+    · intro _
+      apply Set.mem_iUnion.mpr
+      refine ⟨c x, ?_⟩
+      apply Set.mem_iUnion.mpr
+      exact ⟨Finset.mem_univ _, by simp [A]⟩
+
+  have h := measure_biUnion_finset
+    (μ := μ) hd hm
+  rw [hu, measure_univ] at h
+  exact h.symm
+
+theorem fiber_real_mass_sum
+    (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (c : Ω → Code) (hc : Measurable c) :
+    (∑ k : Code, (μ (c ⁻¹' {k})).toReal) = 1 := by
+  classical
+  have hf :
+      ∀ k ∈ (Finset.univ : Finset Code),
+        μ (c ⁻¹' {k}) ≠ ∞ :=
+    fun k _ => measure_ne_top μ _
+  have h := ENNReal.toReal_sum hf
+  rw [fiber_mass_sum μ c hc] at h
+  simpa using h.symm
+
+theorem fiber_support
+    (μ : Measure Ω)
+    (c : Ω → Code)
+    (hvalid : ∀ x, valid (decode (c x).val) = true)
+    (k : Code)
+    (hk : (μ (c ⁻¹' {k})).toReal ≠ 0) :
+    valid (decode k.val) = true := by
+  classical
+  by_contra h
+  have he :
+      c ⁻¹' ({k} : Set Code) = (∅ : Set Ω) := by
+    ext x
+    constructor
+    · intro hx
+      have hx' : c x = k := by simpa using hx
+      have hv := hvalid x
+      rw [hx'] at hv
+      exact False.elim (h hv)
+    · intro hx
+      simp at hx
+  exact hk (by simp [he])
+
+def pushforwardLaw
+    (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (c : Ω → Code)
+    (hc : Measurable c)
+    (hvalid : ∀ x, valid (decode (c x).val) = true) :
+    Law where
+  weight := fun k => (μ (c ⁻¹' {k})).toReal
+  nonnegative := fun _ => ENNReal.toReal_nonneg
+  normalized := fiber_real_mass_sum μ c hc
+  supported := fiber_support μ c hvalid
+
+theorem pushforwardLaw_weight
+    (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (c : Ω → Code)
+    (hc : Measurable c)
+    (hvalid : ∀ x, valid (decode (c x).val) = true)
+    (k : Code) :
+    (pushforwardLaw μ c hc hvalid).weight k =
+      (μ (c ⁻¹' {k})).toReal := rfl
+
+theorem encode_measurable
+    (r : Ω → Rel)
+    (hr : ∀ i j : ℕ,
+      MeasurableSet {x : Ω | r x i j = true}) :
+    Measurable (fun x => encode (r x)) := by
+  classical
+  have hd (i j : ℕ) :
+      Measurable
+        (fun x => directedDigit (r x) i j) := by
+    unfold directedDigit
+    exact Measurable.ite (hr i j) measurable_const
+      (Measurable.ite (hr j i)
+        measurable_const measurable_const)
+
+  let pack6 :
+      Fin 3 × Fin 3 × Fin 3 ×
+        Fin 3 × Fin 3 × Fin 3 → Code :=
+    fun t =>
+      ⟨pack
+        t.1
+        t.2.1
+        t.2.2.1
+        t.2.2.2.1
+        t.2.2.2.2.1
+        t.2.2.2.2.2,
+        (pack_spec
+          t.1
+          t.2.1
+          t.2.2.1
+          t.2.2.2.1
+          t.2.2.2.2.1
+          t.2.2.2.2.2).1⟩
+
+  have ht :
+      Measurable (fun x : Ω =>
+        (directedDigit (r x) 0 1,
+         directedDigit (r x) 0 2,
+         directedDigit (r x) 0 3,
+         directedDigit (r x) 1 2,
+         directedDigit (r x) 1 3,
+         directedDigit (r x) 2 3)) :=
+    (hd 0 1).prodMk
+      ((hd 0 2).prodMk
+        ((hd 0 3).prodMk
+          ((hd 1 2).prodMk
+            ((hd 1 3).prodMk (hd 2 3)))))
+
+  exact (measurable_of_countable pack6).comp ht
+
+#print axioms fiber_mass_sum
+#print axioms fiber_real_mass_sum
+#print axioms fiber_support
+#print axioms pushforwardLaw
+#print axioms pushforwardLaw_weight
+#print axioms encode_measurable
+
+end
+
+end Chronos.FinitePushforward
+
+
+=== /Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/PhysicalFourEvent.lean ===
+import GeneralTimeReversal
+import FinitePushforward
+import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.Tactic
+
+open MeasureTheory Set
+open scoped ENNReal BigOperators
+
+namespace Chronos.PhysicalFourEvent
+
+open Chronos.MinkowskiDiamond
+open Chronos.GeneralDirectedMotifs
+open Chronos.DimensionFinite
+open Chronos.DimensionBridge
+open Chronos.DimensionEncoding
+open Chronos.FinitePushforward
+
+noncomputable section
+
+variable {E : Type*}
+variable [NormedAddCommGroup E]
+variable [InnerProductSpace ℝ E]
+variable [FiniteDimensional ℝ E]
+variable [ProperSpace E]
+variable [MeasurableSpace E]
+variable [BorelSpace E]
+
+abbrev Sample (E : Type*) :=
+  Fin 4 → ℝ × E
+
+def slot (i : ℕ) : Fin 4 :=
+  ⟨i % 4, Nat.mod_lt i (by decide)⟩
+
+theorem causal_irrefl (p : ℝ × E) :
+    ¬ precedes p p := by
+  simp [precedes]
+
+theorem causal_trans
+    {p q r : ℝ × E}
+    (h₁ : precedes p q)
+    (h₂ : precedes q r) :
+    precedes p r := by
+  unfold precedes at *
+  have he :
+      r.2 - p.2 =
+        (r.2 - q.2) + (q.2 - p.2) := by
+    abel
+  have hn :
+      ‖r.2 - p.2‖ ≤
+        ‖r.2 - q.2‖ + ‖q.2 - p.2‖ := by
+    rw [he]
+    exact norm_add_le _ _
+  linarith
+
+def physicalRel (x : Sample E) : Rel := by
+  classical
+  exact fun i j =>
+    decide (precedes (x (slot i)) (x (slot j)))
+
+theorem physicalRel_diagonal
+    (x : Sample E) (i : ℕ) :
+    physicalRel x i i = false := by
+  classical
+  simp [physicalRel, precedes]
+
+theorem physicalRel_asymmetric
+    (x : Sample E) (i j : ℕ)
+    (h : physicalRel x i j = true) :
+    physicalRel x j i = false := by
+  classical
+  have h₁ :
+      precedes (x (slot i)) (x (slot j)) := by
+    simpa [physicalRel] using h
+  have h₂ :
+      ¬ precedes (x (slot j)) (x (slot i)) := by
+    intro hq
+    exact causal_irrefl _
+      (causal_trans h₁ hq)
+  simp [physicalRel, h₂]
+
+theorem physicalRel_transitive
+    (x : Sample E) (i j k : ℕ)
+    (hij : physicalRel x i j = true)
+    (hjk : physicalRel x j k = true) :
+    physicalRel x i k = true := by
+  classical
+  have h₁ :
+      precedes (x (slot i)) (x (slot j)) := by
+    simpa [physicalRel] using hij
+  have h₂ :
+      precedes (x (slot j)) (x (slot k)) := by
+    simpa [physicalRel] using hjk
+  simpa [physicalRel] using
+    causal_trans h₁ h₂
+
+theorem physicalRel_measurable
+    (i j : ℕ) :
+    MeasurableSet
+      {x : Sample E | physicalRel x i j = true} := by
+  classical
+  have hi :
+      Measurable
+        (fun x : Sample E => x (slot i)) :=
+    measurable_pi_apply _
+  have hj :
+      Measurable
+        (fun x : Sample E => x (slot j)) :=
+    measurable_pi_apply _
+
+  have hs :
+      MeasurableSet
+        {x : Sample E |
+          precedes (x (slot i)) (x (slot j))} := by
+    unfold precedes
+    exact measurableSet_lt
+      (hj.snd.sub hi.snd).norm
+      (hj.fst.sub hi.fst)
+
+  simpa [physicalRel] using hs
+
+def physicalCode (x : Sample E) : Code :=
+  encode (physicalRel x)
+
+theorem physicalCode_decode
+    (x : Sample E) (i j : ℕ)
+    (hi : i < 4) (hj : j < 4) :
+    decode (physicalCode x).val i j =
+      physicalRel x i j := by
+  unfold physicalCode
+  exact decode_encode
+    (physicalRel x)
+    (fun i _ => physicalRel_diagonal x i)
+    (fun i j _ _ =>
+      physicalRel_asymmetric x i j)
+    i j hi hj
+
+theorem physicalCode_valid
+    (x : Sample E) :
+    valid (decode (physicalCode x).val) = true := by
+  unfold physicalCode
+  exact encode_valid
+    (physicalRel x)
+    (fun i _ => physicalRel_diagonal x i)
+    (fun i j _ _ =>
+      physicalRel_asymmetric x i j)
+    (fun i j k _ _ _ =>
+      physicalRel_transitive x i j k)
+
+theorem physicalCode_measurable :
+    Measurable (physicalCode (E := E)) := by
+  unfold physicalCode
+  exact encode_measurable
+    (physicalRel (E := E))
+    (physicalRel_measurable (E := E))
+
+def sampleLaw (μ : Measure E) :
+    Measure (Sample E) :=
+  Measure.pi
+    (fun _ : Fin 4 => eventLaw μ)
+
+theorem sampleLaw_probability
+    (μ : Measure E) [μ.IsAddHaarMeasure] :
+    IsProbabilityMeasure (sampleLaw μ) := by
+  letI : IsProbabilityMeasure (eventLaw μ) :=
+    eventLaw_probability μ
+  constructor
+  unfold sampleLaw
+  rw [Measure.pi_univ]
+  simp
+
+def physicalFiniteLaw
+    (μ : Measure E) [μ.IsAddHaarMeasure] :
+    Law := by
+  letI : IsProbabilityMeasure (sampleLaw μ) :=
+    sampleLaw_probability μ
+  exact pushforwardLaw
+    (sampleLaw μ)
+    (physicalCode (E := E))
+    physicalCode_measurable
+    physicalCode_valid
+
+theorem physicalFiniteLaw_weight
+    (μ : Measure E) [μ.IsAddHaarMeasure]
+    (k : Code) :
+    (physicalFiniteLaw μ).weight k =
+      ((sampleLaw μ)
+        (physicalCode ⁻¹' {k})).toReal := rfl
+
+#print axioms causal_irrefl
+#print axioms causal_trans
+#print axioms physicalRel_diagonal
+#print axioms physicalRel_asymmetric
+#print axioms physicalRel_transitive
+#print axioms physicalRel_measurable
+#print axioms physicalCode_decode
+#print axioms physicalCode_valid
+#print axioms physicalCode_measurable
+#print axioms sampleLaw_probability
+#print axioms physicalFiniteLaw
+#print axioms physicalFiniteLaw_weight
+
+end
+end Chronos.PhysicalFourEvent
+
+
+=== /Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean ===
+import DimensionReferenceShellBridge
+import DimensionMetricIntegrated
+import DimensionMetricDiamond
+import Mathlib.Tactic
+
+noncomputable section
+
+open Set MeasureTheory
+
+namespace Chronos.DimensionCausalShellTransfer
+
+open Chronos.DimensionBridge
+open Chronos.GeneralDirectedMotifs
+open Chronos.PhysicalFourEvent
+open Chronos.DimensionPhysicalShell
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionReferenceDilation
+open Chronos.DimensionMetricDensity
+open Chronos.DimensionMetricCone
+open Chronos.DimensionMetricDiamond
+open Chronos.DimensionMetricIntegrated
+
+set_option maxHeartbeats 3000000
+
+variable {E : Type*}
+  [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E]
+
+theorem speed_before_unit
+    (p q : ℝ × E) :
+    speedBefore 1 p q ↔ Chronos.MinkowskiDiamond.precedes p q := by
+  change
+    (p.1 < q.1 ∧
+      ‖q.2-p.2‖ < 1*(q.1-p.1)) ↔
+      ‖q.2-p.2‖ < q.1-p.1
+  rw [one_mul]
+  constructor
+  · exact fun h => h.2
+  · intro h
+    refine ⟨?_,h⟩
+    have hn := norm_nonneg (q.2-p.2)
+    linarith
+
+theorem speed_before_pair
+    (c : ℝ) (p q : ℝ × E) :
+    speedBefore c p q ↔
+      p.1 < q.1 ∧ (p,q) ∈ pairTest c := by
+  constructor
+  · intro h
+    refine ⟨h.1, ?_⟩
+    change
+      ‖q.2-p.2‖ < c*|q.1-p.1|
+    rw [abs_of_pos (sub_pos.mpr h.1)]
+    exact h.2
+  · rintro ⟨ht,hs⟩
+    refine ⟨ht,?_⟩
+    change
+      ‖q.2-p.2‖ < c*|q.1-p.1| at hs
+    rw [abs_of_pos (sub_pos.mpr ht)] at hs
+    exact hs
+
+theorem scaled_speed_before
+    (c b : ℝ) (hc : 0 < c)
+    (p q : ℝ × E) :
+    speedBefore (c*b)
+      (spatialDilation c p)
+      (spatialDilation c q) ↔
+    speedBefore b p q := by
+  change
+    (p.1 < q.1 ∧
+      ‖c • q.2-c • p.2‖ <
+        (c*b)*(q.1-p.1)) ↔
+    (p.1 < q.1 ∧
+      ‖q.2-p.2‖ < b*(q.1-p.1))
+  rw [← smul_sub, norm_smul,
+      Real.norm_eq_abs, abs_of_pos hc, mul_assoc]
+  constructor
+  · rintro ⟨ht,h⟩
+    refine ⟨ht,?_⟩
+    by_contra! hn
+    have hh :=
+      mul_le_mul_of_nonneg_left hn hc.le
+    linarith
+  · rintro ⟨ht,h⟩
+    exact ⟨ht,mul_lt_mul_of_pos_left h hc⟩
+
+theorem pairTest_swap
+    (c : ℝ) (p q : ℝ × E) :
+    (q,p) ∈ pairTest c ↔
+      (p,q) ∈ pairTest c := by
+  change
+    ‖p.2-q.2‖ < c*|p.1-q.1| ↔
+      ‖q.2-p.2‖ < c*|q.1-p.1|
+  rw [norm_sub_rev p.2 q.2,
+      abs_sub_comm p.1 q.1]
+
+theorem shell_swap
+    (c b : ℝ) (p q : ℝ × E) :
+    (q,p) ∈ pairTest c \ pairTest b ↔
+      (p,q) ∈ pairTest c \ pairTest b := by
+  change
+    ((q,p) ∈ pairTest c ∧
+      (q,p) ∉ pairTest b) ↔
+    ((p,q) ∈ pairTest c ∧
+      (p,q) ∉ pairTest b)
+  rw [pairTest_swap c p q,
+      pairTest_swap b p q]
+
+def chartPullback
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (c : ℝ)
+    (p q : ℝ × Vec n) : Prop := by
+  classical
+  exact
+    if spatialDilation c p ∈ U ∧
+       spatialDilation c q ∈ U then
+      chartBefore U (metricTimelike G)
+        (spatialDilation c p)
+        (spatialDilation c q)
+    else Chronos.MinkowskiDiamond.precedes p q
+
+theorem pullback_on_chart
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (c : ℝ)
+    (p q : ℝ × Vec n)
+    (hp : spatialDilation c p ∈ U)
+    (hq : spatialDilation c q ∈ U) :
+    chartPullback U G c p q ↔
+      chartBefore U (metricTimelike G)
+        (spatialDilation c p)
+        (spatialDilation c q) := by
+  classical
+  rw [chartPullback, if_pos ⟨hp,hq⟩]
+
+theorem outer_shell_agreement
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a*‖w‖)
+    (p q : ℝ × Vec n)
+    (hgap :
+      (p,q) ∉ pairTest 1 \
+        pairTest (innerSpeed a / outerSpeed a)) :
+    chartPullback U G (outerSpeed a) p q ↔
+      Chronos.MinkowskiDiamond.precedes p q := by
+  classical
+  have hs := metric_speeds_positive a ha ha1
+  have hprod :
+      outerSpeed a *
+        (innerSpeed a / outerSpeed a) =
+        innerSpeed a := by
+    field_simp [ne_of_gt hs.2] <;> ring
+
+  by_cases hz :
+      spatialDilation (outerSpeed a) p ∈ U ∧
+      spatialDilation (outerSpeed a) q ∈ U
+  · rw [chartPullback, if_pos hz]
+    have hcmp :=
+      metric_endpoint_sandwich U G a ha ha1
+        hU hSymm hpert _ _ hz.1 hz.2
+    constructor
+    · intro h
+      have houter := hcmp.2 h
+      have hscaled :
+          speedBefore (outerSpeed a * 1)
+            (spatialDilation (outerSpeed a) p)
+            (spatialDilation (outerSpeed a) q) := by
+        simpa only [mul_one] using houter
+      exact
+        (speed_before_unit p q).1
+          ((scaled_speed_before
+            (outerSpeed a) 1 hs.2 p q).1 hscaled)
+    · intro h
+      have hflat := (speed_before_unit p q).2 h
+      have hpair := (speed_before_pair 1 p q).1 hflat
+      have hr :
+          (p,q) ∈
+            pairTest (innerSpeed a / outerSpeed a) := by
+        by_contra hn
+        exact hgap ⟨hpair.2,hn⟩
+      have hslow :=
+        (speed_before_pair
+          (innerSpeed a / outerSpeed a) p q).2
+          ⟨hpair.1,hr⟩
+      have hscaled :=
+        (scaled_speed_before
+          (outerSpeed a)
+          (innerSpeed a / outerSpeed a)
+          hs.2 p q).2 hslow
+      rw [hprod] at hscaled
+      exact hcmp.1 hscaled
+  · rw [chartPullback, if_neg hz]
+
+theorem inner_shell_agreement
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a*‖w‖)
+    (p q : ℝ × Vec n)
+    (hgap :
+      (p,q) ∉
+        pairTest (innerSpeed a / outerSpeed a)⁻¹ \
+          pairTest 1) :
+    chartPullback U G (innerSpeed a) p q ↔
+      Chronos.MinkowskiDiamond.precedes p q := by
+  classical
+  have hs := metric_speeds_positive a ha ha1
+  have hprod :
+      innerSpeed a *
+        (innerSpeed a / outerSpeed a)⁻¹ =
+        outerSpeed a := by
+    rw [inv_div]
+    field_simp [ne_of_gt hs.1] <;> ring
+
+  by_cases hz :
+      spatialDilation (innerSpeed a) p ∈ U ∧
+      spatialDilation (innerSpeed a) q ∈ U
+  · rw [chartPullback, if_pos hz]
+    have hcmp :=
+      metric_endpoint_sandwich U G a ha ha1
+        hU hSymm hpert _ _ hz.1 hz.2
+    constructor
+    · intro h
+      have hfast := hcmp.2 h
+      rw [← hprod] at hfast
+      have hscaled :=
+        (scaled_speed_before
+          (innerSpeed a)
+          (innerSpeed a / outerSpeed a)⁻¹
+          hs.1 p q).1 hfast
+      have hpair :=
+        (speed_before_pair
+          (innerSpeed a / outerSpeed a)⁻¹
+          p q).1 hscaled
+      have hr : (p,q) ∈ pairTest 1 := by
+        by_contra hn
+        exact hgap ⟨hpair.2,hn⟩
+      exact
+        (speed_before_unit p q).1
+          ((speed_before_pair 1 p q).2
+            ⟨hpair.1,hr⟩)
+    · intro h
+      have hflat := (speed_before_unit p q).2 h
+      have hscaled :=
+        (scaled_speed_before
+          (innerSpeed a) 1 hs.1 p q).2 hflat
+      apply hcmp.1
+      simpa only [mul_one] using hscaled
+  · rw [chartPullback, if_neg hz]
+
+end Chronos.DimensionCausalShellTransfer
+
+#print axioms Chronos.DimensionCausalShellTransfer.speed_before_unit
+#print axioms Chronos.DimensionCausalShellTransfer.speed_before_pair
+#print axioms Chronos.DimensionCausalShellTransfer.scaled_speed_before
+#print axioms Chronos.DimensionCausalShellTransfer.pairTest_swap
+#print axioms Chronos.DimensionCausalShellTransfer.shell_swap
+#print axioms Chronos.DimensionCausalShellTransfer.pullback_on_chart
+#print axioms Chronos.DimensionCausalShellTransfer.outer_shell_agreement
+#print axioms Chronos.DimensionCausalShellTransfer.inner_shell_agreement
+
+
+=== /Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean ===
+import DimensionReferenceShellBridge
+import DimensionMetricIntegrated
+import DimensionMetricDiamond
+import Mathlib.Tactic
+
+noncomputable section
+
+open Set MeasureTheory
+
+namespace Chronos.DimensionCausalShellTransfer
+
+open Chronos.DimensionBridge
+open Chronos.GeneralDirectedMotifs
+open Chronos.PhysicalFourEvent
+open Chronos.DimensionPhysicalShell
+open Chronos.DimensionCausalEndpoint
+open Chronos.DimensionReferenceDilation
+open Chronos.DimensionMetricDensity
+open Chronos.DimensionMetricCone
+open Chronos.DimensionMetricDiamond
+open Chronos.DimensionMetricIntegrated
+
+set_option maxHeartbeats 3000000
+
+variable {E : Type*}
+  [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E]
+
+theorem speed_before_unit
+    (p q : ℝ × E) :
+    speedBefore 1 p q ↔ precedes p q := by
+  change
+    (p.1 < q.1 ∧
+      ‖q.2-p.2‖ < 1*(q.1-p.1)) ↔
+      ‖q.2-p.2‖ < q.1-p.1
+  rw [one_mul]
+  constructor
+  · exact fun h => h.2
+  · intro h
+    refine ⟨?_,h⟩
+    have hn := norm_nonneg (q.2-p.2)
+    linarith
+
+theorem speed_before_pair
+    (c : ℝ) (p q : ℝ × E) :
+    speedBefore c p q ↔
+      p.1 < q.1 ∧ (p,q) ∈ pairTest c := by
+  constructor
+  · intro h
+    refine ⟨h.1, ?_⟩
+    change
+      ‖q.2-p.2‖ < c*|q.1-p.1|
+    rw [abs_of_pos (sub_pos.mpr h.1)]
+    exact h.2
+  · rintro ⟨ht,hs⟩
+    refine ⟨ht,?_⟩
+    change
+      ‖q.2-p.2‖ < c*|q.1-p.1| at hs
+    rw [abs_of_pos (sub_pos.mpr ht)] at hs
+    exact hs
+
+theorem scaled_speed_before
+    (c b : ℝ) (hc : 0 < c)
+    (p q : ℝ × E) :
+    speedBefore (c*b)
+      (spatialDilation c p)
+      (spatialDilation c q) ↔
+    speedBefore b p q := by
+  change
+    (p.1 < q.1 ∧
+      ‖c • q.2-c • p.2‖ <
+        (c*b)*(q.1-p.1)) ↔
+    (p.1 < q.1 ∧
+      ‖q.2-p.2‖ < b*(q.1-p.1))
+  rw [← smul_sub, norm_smul,
+      Real.norm_eq_abs, abs_of_pos hc, mul_assoc]
+  constructor
+  · rintro ⟨ht,h⟩
+    refine ⟨ht,?_⟩
+    by_contra! hn
+    have hh :=
+      mul_le_mul_of_nonneg_left hn hc.le
+    linarith
+  · rintro ⟨ht,h⟩
+    exact ⟨ht,mul_lt_mul_of_pos_left h hc⟩
+
+theorem pairTest_swap
+    (c : ℝ) (p q : ℝ × E) :
+    (q,p) ∈ pairTest c ↔
+      (p,q) ∈ pairTest c := by
+  change
+    ‖p.2-q.2‖ < c*|p.1-q.1| ↔
+      ‖q.2-p.2‖ < c*|q.1-p.1|
+  rw [norm_sub_rev p.2 q.2,
+      abs_sub_comm p.1 q.1]
+
+theorem shell_swap
+    (c b : ℝ) (p q : ℝ × E) :
+    (q,p) ∈ pairTest c \ pairTest b ↔
+      (p,q) ∈ pairTest c \ pairTest b := by
+  change
+    ((q,p) ∈ pairTest c ∧
+      (q,p) ∉ pairTest b) ↔
+    ((p,q) ∈ pairTest c ∧
+      (p,q) ∉ pairTest b)
+  rw [pairTest_swap c p q,
+      pairTest_swap b p q]
+
+def chartPullback
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (c : ℝ)
+    (p q : ℝ × Vec n) : Prop := by
+  classical
+  exact
+    if spatialDilation c p ∈ U ∧
+       spatialDilation c q ∈ U then
+      chartBefore U (metricTimelike G)
+        (spatialDilation c p)
+        (spatialDilation c q)
+    else precedes p q
+
+theorem pullback_on_chart
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (c : ℝ)
+    (p q : ℝ × Vec n)
+    (hp : spatialDilation c p ∈ U)
+    (hq : spatialDilation c q ∈ U) :
+    chartPullback U G c p q ↔
+      chartBefore U (metricTimelike G)
+        (spatialDilation c p)
+        (spatialDilation c q) := by
+  classical
+  rw [chartPullback, if_pos ⟨hp,hq⟩]
+
+theorem outer_shell_agreement
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a*‖w‖)
+    (p q : ℝ × Vec n)
+    (hgap :
+      (p,q) ∉ pairTest 1 \
+        pairTest (innerSpeed a / outerSpeed a)) :
+    chartPullback U G (outerSpeed a) p q ↔
+      precedes p q := by
+  classical
+  have hs := metric_speeds_positive a ha ha1
+  have hprod :
+      outerSpeed a *
+        (innerSpeed a / outerSpeed a) =
+        innerSpeed a := by
+    field_simp [ne_of_gt hs.2] <;> ring
+
+  by_cases hz :
+      spatialDilation (outerSpeed a) p ∈ U ∧
+      spatialDilation (outerSpeed a) q ∈ U
+  · rw [chartPullback, if_pos hz]
+    have hcmp :=
+      metric_endpoint_sandwich U G a ha ha1
+        hU hSymm hpert _ _ hz.1 hz.2
+    constructor
+    · intro h
+      have houter := hcmp.2 h
+      have hscaled :
+          speedBefore (outerSpeed a * 1)
+            (spatialDilation (outerSpeed a) p)
+            (spatialDilation (outerSpeed a) q) := by
+        simpa only [mul_one] using houter
+      exact
+        (speed_before_unit p q).1
+          ((scaled_speed_before
+            (outerSpeed a) 1 hs.2 p q).1 hscaled)
+    · intro h
+      have hflat := (speed_before_unit p q).2 h
+      have hpair := (speed_before_pair 1 p q).1 hflat
+      have hr :
+          (p,q) ∈
+            pairTest (innerSpeed a / outerSpeed a) := by
+        by_contra hn
+        exact hgap ⟨hpair.2,hn⟩
+      have hslow :=
+        (speed_before_pair
+          (innerSpeed a / outerSpeed a) p q).2
+          ⟨hpair.1,hr⟩
+      have hscaled :=
+        (scaled_speed_before
+          (outerSpeed a)
+          (innerSpeed a / outerSpeed a)
+          hs.2 p q).2 hslow
+      rw [hprod] at hscaled
+      exact hcmp.1 hscaled
+  · rw [chartPullback, if_neg hz]
+
+theorem inner_shell_agreement
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a*‖w‖)
+    (p q : ℝ × Vec n)
+    (hgap :
+      (p,q) ∉
+        pairTest (innerSpeed a / outerSpeed a)⁻¹ \
+          pairTest 1) :
+    chartPullback U G (innerSpeed a) p q ↔
+      precedes p q := by
+  classical
+  have hs := metric_speeds_positive a ha ha1
+  have hprod :
+      innerSpeed a *
+        (innerSpeed a / outerSpeed a)⁻¹ =
+        outerSpeed a := by
+    rw [inv_div]
+    field_simp [ne_of_gt hs.1] <;> ring
+
+  by_cases hz :
+      spatialDilation (innerSpeed a) p ∈ U ∧
+      spatialDilation (innerSpeed a) q ∈ U
+  · rw [chartPullback, if_pos hz]
+    have hcmp :=
+      metric_endpoint_sandwich U G a ha ha1
+        hU hSymm hpert _ _ hz.1 hz.2
+    constructor
+    · intro h
+      have hfast := hcmp.2 h
+      rw [← hprod] at hfast
+      have hscaled :=
+        (scaled_speed_before
+          (innerSpeed a)
+          (innerSpeed a / outerSpeed a)⁻¹
+          hs.1 p q).1 hfast
+      have hpair :=
+        (speed_before_pair
+          (innerSpeed a / outerSpeed a)⁻¹
+          p q).1 hscaled
+      have hr : (p,q) ∈ pairTest 1 := by
+        by_contra hn
+        exact hgap ⟨hpair.2,hn⟩
+      exact
+        (speed_before_unit p q).1
+          ((speed_before_pair 1 p q).2
+            ⟨hpair.1,hr⟩)
+    · intro h
+      have hflat := (speed_before_unit p q).2 h
+      have hscaled :=
+        (scaled_speed_before
+          (innerSpeed a) 1 hs.1 p q).2 hflat
+      apply hcmp.1
+      simpa only [mul_one] using hscaled
+  · rw [chartPullback, if_neg hz]
+
+end Chronos.DimensionCausalShellTransfer
+
+#print axioms Chronos.DimensionCausalShellTransfer.speed_before_unit
+#print axioms Chronos.DimensionCausalShellTransfer.speed_before_pair
+#print axioms Chronos.DimensionCausalShellTransfer.scaled_speed_before
+#print axioms Chronos.DimensionCausalShellTransfer.pairTest_swap
+#print axioms Chronos.DimensionCausalShellTransfer.shell_swap
+#print axioms Chronos.DimensionCausalShellTransfer.pullback_on_chart
+#print axioms Chronos.DimensionCausalShellTransfer.outer_shell_agreement
+#print axioms Chronos.DimensionCausalShellTransfer.inner_shell_agreement

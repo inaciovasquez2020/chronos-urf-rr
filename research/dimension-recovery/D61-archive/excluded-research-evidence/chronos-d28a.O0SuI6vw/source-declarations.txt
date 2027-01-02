@@ -1,0 +1,25 @@
+HEAD:lean/DimensionAggregateMoments.lean:47:def forkTotal (c : Code) : ℕ :=
+HEAD:lean/DimensionAggregateMoments.lean:171:theorem forks_score (c : Code) :
+HEAD:lean/DimensionAggregateMoments.lean:291:theorem fork_identity
+HEAD:lean/DimensionContraction.lean:28:theorem contraction_four_fifths
+HEAD:lean/DimensionContraction.lean:55:theorem physical_geometry_contraction
+HEAD:lean/DimensionIdentification.lean:35:theorem physical_two_contraction :
+HEAD:lean/DimensionIdentification.lean:41:theorem physical_contraction_all
+HEAD:lean/DimensionIntegrated.lean:128:def comparable (r : Rel) (i j : Nat) : Bool :=
+HEAD:lean/DimensionIntegrated.lean:146:def forkCount (r : Rel) : Nat :=
+HEAD:lean/DimensionIntegrated.lean:368:def forks (k : Code) : ℝ :=
+HEAD:lean/DimensionIntegrated.lean:407:theorem pointwise_envelope
+HEAD:lean/DimensionIntegrated.lean:482:theorem expected_envelope
+HEAD:lean/DimensionIntegrated.lean:555:theorem geometric_envelope
+HEAD:lean/DimensionMotifExpectations.lean:152:theorem outfork_expectation
+HEAD:lean/DimensionMotifExpectations.lean:188:theorem infork_expectation
+HEAD:lean/DimensionPhysicalOne.lean:155:theorem one_all_comparable
+HEAD:lean/DimensionPhysicalOne.lean:238:theorem physical_one_contraction :
+HEAD:lean/DimensionPhysicalTail.lean:70:theorem physical_forks
+HEAD:lean/DimensionPhysicalTail.lean:88:theorem physical_envelope
+HEAD:lean/DimensionPhysicalTail.lean:183:theorem physical_contraction_ge_three
+HEAD:lean/DimensionStability.lean:10:theorem physical_ordered_contraction
+HEAD:lean/DimensionStarBound.lean:157:theorem two_second_moment :
+HEAD:lean/DimensionStarBound.lean:162:theorem normalized_third_moment_two :
+HEAD:lean/DimensionStarBound.lean:178:theorem physical_third_moment_two
+HEAD:lean/DimensionStarBound.lean:192:theorem two_three_contraction_from_bounds

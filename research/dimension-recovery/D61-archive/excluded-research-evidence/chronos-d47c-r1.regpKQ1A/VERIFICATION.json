@@ -1,0 +1,12 @@
+{
+  "stage": "D47C-R1",
+  "isolated_build": "PASS",
+  "axiom_audit": "PASS",
+  "theorem": "Chronos.DimensionMetricMeasurability.matrix_action_continuous",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_D47C": "INCOMPLETE"
+}

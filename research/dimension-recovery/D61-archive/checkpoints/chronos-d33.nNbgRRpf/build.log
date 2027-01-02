@@ -1,0 +1,6 @@
+'Chronos.DimensionReflection.reflection_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReflection.reflection_exchange_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReflection.reflection_exchange_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReflection.far_only_halfspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReflection.reflection_radial_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReflection.reflection_far_to_near' depends on axioms: [propext, Classical.choice, Quot.sound]

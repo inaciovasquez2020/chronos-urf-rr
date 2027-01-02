@@ -1,0 +1,63 @@
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:33:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionReferenceShellBridge.unit_reference_diamond`:
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:63:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionReferenceShellBridge.base_is_haar`:
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:73:6: error: Function expected at
+  eventLaw
+but this term has type
+  ?m.14
+
+Note: Expected a function because this term is being applied to the argument
+  μ
+
+Hint: The identifier `eventLaw` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:84:8: warning: declaration uses `sorry`
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:86:5: warning: unused variable `hdim`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:88:5: warning: unused variable `hρ0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:89:5: warning: unused variable `hρ1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:100:2: warning: 'exact physical_shell_R μ m hdim ρ hρ0 hρ1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:103:8: warning: declaration uses `sorry`
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:105:5: warning: unused variable `hdim`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:132:2: warning: 'exact h' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Chronos.DimensionReferenceShellBridge.unit_reference_diamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionReferenceShellBridge.base_is_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionReferenceShellBridge.reference_event_law' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionReferenceShellBridge.reference_inner_shell_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionReferenceShellBridge.reference_outer_shell_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

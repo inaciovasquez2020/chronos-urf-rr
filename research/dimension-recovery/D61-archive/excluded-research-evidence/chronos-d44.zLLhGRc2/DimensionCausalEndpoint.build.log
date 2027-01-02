@@ -1,0 +1,14 @@
+/Volumes/ResearchSSD/Research/chronos-d44.zLLhGRc2/DimensionCausalEndpoint.lean:169:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionCausalEndpoint.speedDiamond_membership`:
+  [NormedSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Chronos.DimensionCausalEndpoint.strict_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalEndpoint.chartBefore_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalEndpoint.inner_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalEndpoint.outer_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalEndpoint.endpoint_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalEndpoint.speedDiamond_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalEndpoint.speedDiamond_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionCausalEndpoint.diamond_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,43 @@
+{
+  "module": "DimensionNormalizedVolume",
+  "build": "PASS",
+  "axiom_audits": {
+    "Chronos.DimensionNormalizedVolume.smul_measure_mono_local": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionNormalizedVolume.normalize_probability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionNormalizedVolume.restore_normalization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionNormalizedVolume.normalized_sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionNormalizedVolume.raw_density_sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionNormalizedVolume.normalized_density_sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Chronos.DimensionNormalizedVolume.chart_measure_domination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "theorem_count": 7,
+  "timeout_seconds": 300
+}

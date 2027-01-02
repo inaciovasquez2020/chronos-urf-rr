@@ -1,0 +1,68 @@
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionTwoSidedShell.lean:67:13: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionTwoSidedShell.lean:72:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionTwoSidedShell.directed_measurable`:
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionTwoSidedShell.lean:89:38: warning: This simp argument is unused:
+  Set.indicator_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵d̵g̵e̵I̵n̵d̵i̵c̵a̵t̵o̵r̵,̵d̵i̵r̵e̵c̵t̵e̵d̵,̵h̵z̵,̵S̵e̵t̵.̵i̵n̵d̵i̵c̵a̵t̵o̵r̵_̵a̵p̵p̵l̵y̵]̵[̲e̲d̲g̲e̲I̲n̲d̲i̲c̲a̲t̲o̲r̲,̲ ̲d̲i̲r̲e̲c̲t̲e̲d̲,̲ ̲h̲z̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionTwoSidedShell.lean:94:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionTwoSidedShell.comparable_split`:
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ
+  E] [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionTwoSidedShell.lean:120:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionTwoSidedShell.directed_disjoint`:
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ
+  E] [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionTwoSidedShell.lean:171:0: warning: automatically included section variable(s) unused in theorem `Chronos.DimensionTwoSidedShell.pairTest_mono`:
+  [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [ProperSpace E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+  [Nontrivial E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ
+  E] [FiniteDimensional ℝ E] [ProperSpace E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionTwoSidedShell.lean:224:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionTwoSidedShell.lean:224:10: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Chronos.DimensionTwoSidedShell.general_strict_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionTwoSidedShell.general_physical_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionTwoSidedShell.directed_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionTwoSidedShell.directed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionTwoSidedShell.comparable_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionTwoSidedShell.directed_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionTwoSidedShell.comparability_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionTwoSidedShell.physical_shell_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionTwoSidedShell.pairTest_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionTwoSidedShell.expanded_shell' depends on axioms: [propext, Classical.choice, Quot.sound]

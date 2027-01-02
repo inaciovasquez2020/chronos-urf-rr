@@ -1,0 +1,5 @@
+def Chronos.PhysicalFourEvent.physicalRel.{u_1} : {E : Type u_1} →
+  [NormedAddCommGroup E] → Chronos.PhysicalFourEvent.Sample E → Chronos.DimensionFinite.Rel :=
+fun {E} [NormedAddCommGroup E] x i j =>
+  Decidable.decide
+    (Chronos.MinkowskiDiamond.precedes (x (Chronos.PhysicalFourEvent.slot i)) (x (Chronos.PhysicalFourEvent.slot j)))

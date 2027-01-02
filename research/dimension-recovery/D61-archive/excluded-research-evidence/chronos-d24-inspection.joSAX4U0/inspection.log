@@ -1,0 +1,2329 @@
+=== AUTHENTICATE D21 ===
+audit.py: OK
+audit.log: OK
+VERIFICATION.json: OK
+EXACT_CASES.json: OK
+=== D6 MODEL INSPECTION ===
+SOURCE := /Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/ModelInspection.lean
+b590ee52ff5e1895e177186e30127fcab08d78a7a0717037c4199fc2a9d3a04f  /Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/ModelInspection.lean
+import DimensionIdentification
+
+set_option pp.explicit true
+
+#print Chronos.DimensionPhysicalTail.p
+#print Chronos.DimensionPhysicalTail.law
+#print Chronos.DimensionBridge.front
+#print Chronos.DimensionBridge.expectation
+#print Chronos.PhysicalFourEvent.physicalFiniteLaw
+
+#print Chronos.DimensionIdentification.physical_positive_all
+#print Chronos.DimensionIdentification.physical_contraction_all
+#print Chronos.DimensionIdentification.physical_dimension_identification
+
+#print axioms Chronos.DimensionIdentification.physical_dimension_identification
+SOURCE := /Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/model-inspection.log
+7a5106226e2864f04d904bb9a8d844243a1783c62bee315e866406ff2f1683eb  /Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/model-inspection.log
+def Chronos.DimensionPhysicalTail.p : Nat → Real :=
+fun d => Chronos.DimensionBridge.expectation (Chronos.DimensionPhysicalTail.law d) Chronos.DimensionBridge.front
+def Chronos.DimensionPhysicalTail.law : Nat → Chronos.DimensionBridge.Law :=
+fun d =>
+  @Chronos.PhysicalFourEvent.physicalFiniteLaw (Chronos.DimensionPhysicalTail.Spatial d)
+    (@PiLp.normedAddCommGroup
+      (@OfNat.ofNat ENNReal (nat_lit 2)
+        (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+          (@AddMonoidWithOne.toNatCast ENNReal
+            (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instAddCommMonoidWithOneENNReal))
+          PiLp.innerProductSpace._proof_1))
+      (Fin
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (fun x => Real) fact_one_le_two_ennreal
+      (Fin.fintype
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      fun i => Real.normedAddCommGroup)
+    (@PiLp.innerProductSpace Real Real.instRCLike
+      (Fin
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (Fin.fintype
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (fun x => Real) (fun i => Real.normedAddCommGroup) fun i => @RCLike.toInnerProductSpaceReal Real Real.instRCLike)
+    ⋯ ⋯
+    (@MeasureTheory.MeasureSpace.toMeasurableSpace (Chronos.DimensionPhysicalTail.Spatial d)
+      (@measureSpaceOfInnerProductSpace (Chronos.DimensionPhysicalTail.Spatial d)
+        (@PiLp.normedAddCommGroup
+          (@OfNat.ofNat ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instAddCommMonoidWithOneENNReal))
+              PiLp.innerProductSpace._proof_1))
+          (Fin
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (fun x => Real) fact_one_le_two_ennreal
+          (Fin.fintype
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          fun i => Real.normedAddCommGroup)
+        (@PiLp.innerProductSpace Real Real.instRCLike
+          (Fin
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (Fin.fintype
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (fun x => Real) (fun i => Real.normedAddCommGroup) fun i =>
+          @RCLike.toInnerProductSpaceReal Real Real.instRCLike)
+        ⋯
+        (@WithLp.measurableSpace
+          (@OfNat.ofNat ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instAddCommMonoidWithOneENNReal))
+              PiLp.innerProductSpace._proof_1))
+          ((i :
+              Fin
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            (fun x => Real) i)
+          (@MeasurableSpace.pi
+            (Fin
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (fun x => Real) fun a => Real.measurableSpace))
+        ⋯))
+    ⋯
+    (@MeasureTheory.volume (Chronos.DimensionPhysicalTail.Spatial d)
+      (@measureSpaceOfInnerProductSpace (Chronos.DimensionPhysicalTail.Spatial d)
+        (@PiLp.normedAddCommGroup
+          (@OfNat.ofNat ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instAddCommMonoidWithOneENNReal))
+              PiLp.innerProductSpace._proof_1))
+          (Fin
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (fun x => Real) fact_one_le_two_ennreal
+          (Fin.fintype
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          fun i => Real.normedAddCommGroup)
+        (@PiLp.innerProductSpace Real Real.instRCLike
+          (Fin
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (Fin.fintype
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          (fun x => Real) (fun i => Real.normedAddCommGroup) fun i =>
+          @RCLike.toInnerProductSpaceReal Real Real.instRCLike)
+        ⋯
+        (@WithLp.measurableSpace
+          (@OfNat.ofNat ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne ENNReal instAddCommMonoidWithOneENNReal))
+              PiLp.innerProductSpace._proof_1))
+          ((i :
+              Fin
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+            (fun x => Real) i)
+          (@MeasurableSpace.pi
+            (Fin
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (fun x => Real) fun a => Real.measurableSpace))
+        ⋯))
+    ⋯
+def Chronos.DimensionBridge.front : Chronos.DimensionBridge.Code → Real :=
+fun k =>
+  @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+    (@Nat.cast Real Real.instNatCast
+      (Chronos.DimensionFinite.prefixCount
+        (Chronos.DimensionFinite.decode (@Fin.val (@OfNat.ofNat Nat (nat_lit 729) (instOfNatNat (nat_lit 729))) k))))
+    (@Nat.cast Real Real.instNatCast
+      (Chronos.DimensionFinite.extensionCount
+        (Chronos.DimensionFinite.decode (@Fin.val (@OfNat.ofNat Nat (nat_lit 729) (instOfNatNat (nat_lit 729))) k))))
+def Chronos.DimensionBridge.expectation : Chronos.DimensionBridge.Law → (Chronos.DimensionBridge.Code → Real) → Real :=
+fun L g => ∑ k, @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (L.weight k) (g k)
+def Chronos.PhysicalFourEvent.physicalFiniteLaw.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : @InnerProductSpace Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup E inst)] →
+      [@FiniteDimensional Real E Real.instDivisionRing (@NormedAddCommGroup.toAddCommGroup E inst)
+            (@NormedSpace.toModule Real E Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup E inst)
+              (@InnerProductSpace.toNormedSpace Real E Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup E inst) inst_1))] →
+        [@ProperSpace E
+              (@SeminormedAddCommGroup.toPseudoMetricSpace E (@NormedAddCommGroup.toSeminormedAddCommGroup E inst))] →
+          [inst_4 : MeasurableSpace E] →
+            [@BorelSpace E
+                  (@UniformSpace.toTopologicalSpace E
+                    (@PseudoMetricSpace.toUniformSpace E
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace E
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup E inst))))
+                  inst_4] →
+              (μ : @MeasureTheory.Measure E inst_4) →
+                [@MeasureTheory.Measure.IsAddHaarMeasure E
+                      (@NormedAddGroup.toAddGroup E (@NormedAddCommGroup.toNormedAddGroup E inst))
+                      (@UniformSpace.toTopologicalSpace E
+                        (@PseudoMetricSpace.toUniformSpace E
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace E
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup E inst))))
+                      inst_4 μ] →
+                  Chronos.DimensionBridge.Law :=
+fun {E} [inst : NormedAddCommGroup E]
+    [@InnerProductSpace Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup E inst)]
+    [@FiniteDimensional Real E Real.instDivisionRing (@NormedAddCommGroup.toAddCommGroup E inst)
+        (@NormedSpace.toModule Real E Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup E inst)
+          (@InnerProductSpace.toNormedSpace Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup E inst)
+            inst_1))]
+    [@ProperSpace E
+        (@SeminormedAddCommGroup.toPseudoMetricSpace E (@NormedAddCommGroup.toSeminormedAddCommGroup E inst))]
+    [inst_4 : MeasurableSpace E]
+    [@BorelSpace E
+        (@UniformSpace.toTopologicalSpace E
+          (@PseudoMetricSpace.toUniformSpace E
+            (@SeminormedAddCommGroup.toPseudoMetricSpace E (@NormedAddCommGroup.toSeminormedAddCommGroup E inst))))
+        inst_4]
+    μ
+    [@MeasureTheory.Measure.IsAddHaarMeasure E
+        (@NormedAddGroup.toAddGroup E (@NormedAddCommGroup.toNormedAddGroup E inst))
+        (@UniformSpace.toTopologicalSpace E
+          (@PseudoMetricSpace.toUniformSpace E
+            (@SeminormedAddCommGroup.toPseudoMetricSpace E (@NormedAddCommGroup.toSeminormedAddCommGroup E inst))))
+        inst_4 μ] =>
+  @Chronos.FinitePushforward.pushforwardLaw (Chronos.PhysicalFourEvent.Sample E)
+    (@MeasurableSpace.pi (Fin (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun a => Prod Real E) fun a =>
+      @Prod.instMeasurableSpace Real E Real.measurableSpace inst_4)
+    (@Chronos.PhysicalFourEvent.sampleLaw E inst inst_4 μ) ⋯ (@Chronos.PhysicalFourEvent.physicalCode E inst) ⋯ ⋯
+theorem Chronos.DimensionIdentification.physical_positive_all : ∀ (d : Nat),
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d →
+    @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+      (Chronos.DimensionPhysicalTail.p d) :=
+fun d hd =>
+  @dite
+    (@LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+      (Chronos.DimensionPhysicalTail.p d))
+    (@Eq Nat d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+    (instDecidableEqNat d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+    (fun h1 =>
+      @Eq.ndrec Nat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        (fun d =>
+          @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d →
+            @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+              (Chronos.DimensionPhysicalTail.p d))
+        (fun hd =>
+          @Eq.mpr
+            (@LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+              (Chronos.DimensionPhysicalTail.p (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+            (@id
+              (@Eq Prop
+                (@LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                  (Chronos.DimensionPhysicalTail.p (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                (@LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                  (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))))
+              (@congrArg Real Prop
+                (Chronos.DimensionPhysicalTail.p (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                (fun _a =>
+                  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) _a)
+                Chronos.DimensionPhysicalOne.physical_one_exact))
+            (@Mathlib.Meta.NormNum.isNat_lt_true Real Real.semiring Real.partialOrder Real.instIsOrderedRing
+              (@RCLike.charZero_rclike Real Real.instRCLike)
+              (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) (nat_lit 0) (nat_lit 1)
+              (@Mathlib.Meta.NormNum.isNat_ofNat Real
+                (@AddGroupWithOne.toAddMonoidWithOne Real (@Ring.toAddGroupWithOne Real Real.instRing))
+                (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (nat_lit 0)
+                (@Nat.cast_zero Real
+                  (@AddGroupWithOne.toAddMonoidWithOne Real (@Ring.toAddGroupWithOne Real Real.instRing))))
+              (@Mathlib.Meta.NormNum.isNat_ofNat Real
+                (@AddGroupWithOne.toAddMonoidWithOne Real (@Ring.toAddGroupWithOne Real Real.instRing))
+                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) (nat_lit 1)
+                (@Nat.cast_one Real
+                  (@AddGroupWithOne.toAddMonoidWithOne Real (@Ring.toAddGroupWithOne Real Real.instRing))))
+              (@Eq.refl Bool false)))
+        d (@Eq.symm Nat d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) h1) hd)
+    fun h1 =>
+    @dite
+      (@LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+        (Chronos.DimensionPhysicalTail.p d))
+      (@Eq Nat d (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (instDecidableEqNat d (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (fun h2 =>
+        @Eq.ndrec Nat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (fun d =>
+            @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d →
+              Not (@Eq Nat d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+                @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                  (Chronos.DimensionPhysicalTail.p d))
+          (fun hd h1 =>
+            @lt_of_not_ge Real Real.linearOrder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+              (Chronos.DimensionPhysicalTail.p (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) fun a =>
+              @Mathlib.Tactic.Linarith.lt_irrefl Real Real.instPreorder
+                (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                (@Eq.mp
+                  (@LT.lt Real (@Preorder.toLT Real (@PartialOrder.toPreorder Real Real.partialOrder))
+                    (@HAdd.hAdd Real Real Real
+                      (@instHAdd Real (@AddSemigroup.toAdd Real (@AddMonoid.toAddSemigroup Real Real.instAddMonoid)))
+                      (@HAdd.hAdd Real Real Real
+                        (@instHAdd Real (@AddSemigroup.toAdd Real (@AddMonoid.toAddSemigroup Real Real.instAddMonoid)))
+                        (@HMul.hMul Real Real Real
+                          (@instHMul Real
+                            (@Distrib.toMul Real
+                              (@NonUnitalNonAssocSemiring.toDistrib Real
+                                (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                  (@Semiring.toNonAssocSemiring Real Real.semiring)))))
+                          (@OfNat.ofNat Real (nat_lit 11)
+                            (@instOfNatAtLeastTwo Real (nat_lit 11)
+                              (@AddMonoidWithOne.toNatCast Real
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                  (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                    (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                              (@Nat.instAtLeastTwoHAddOfNat
+                                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 9)
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                (@instNeZeroNatHAdd_1 (nat_lit 9)
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                  (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                          (@Neg.neg Real
+                            (@NegZeroClass.toNeg Real
+                              (@SubNegZeroMonoid.toNegZeroClass Real
+                                (@SubtractionMonoid.toSubNegZeroMonoid Real
+                                  (@SubtractionCommMonoid.toSubtractionMonoid Real
+                                    (@AddCommGroup.toDivisionAddCommMonoid Real Real.instAddCommGroup)))))
+                            (@OfNat.ofNat Real (nat_lit 1)
+                              (@One.toOfNat1 Real
+                                (@AddMonoidWithOne.toOne Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real Real.semiring))))))))
+                        (@HMul.hMul Real Real Real
+                          (@instHMul Real
+                            (@Distrib.toMul Real
+                              (@NonUnitalNonAssocSemiring.toDistrib Real
+                                (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                  (@Semiring.toNonAssocSemiring Real Real.semiring)))))
+                          (@OfNat.ofNat Real (nat_lit 36)
+                            (@instOfNatAtLeastTwo Real (nat_lit 36)
+                              (@AddMonoidWithOne.toNatCast Real
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                  (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                    (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                              (@Nat.instAtLeastTwoHAddOfNat
+                                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 34)
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                (@instNeZeroNatHAdd_1 (nat_lit 34)
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                  (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                          (@HSub.hSub Real Real Real
+                            (@instHSub Real
+                              (@SubNegMonoid.toSub Real
+                                (@AddGroup.toSubNegMonoid Real
+                                  (@AddGroupWithOne.toAddGroup Real (@Ring.toAddGroupWithOne Real Real.instRing)))))
+                            (Chronos.DimensionPhysicalTail.p (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))))
+                      (@HSub.hSub Real Real Real
+                        (@instHSub Real
+                          (@SubNegMonoid.toSub Real
+                            (@AddGroup.toSubNegMonoid Real
+                              (@AddGroupWithOne.toAddGroup Real
+                                (@Ring.toAddGroupWithOne Real
+                                  (@DivisionRing.toRing Real (@Field.toDivisionRing Real Real.instField)))))))
+                        (@HMul.hMul Real Real Real
+                          (@instHMul Real
+                            (@Distrib.toMul Real
+                              (@NonUnitalNonAssocSemiring.toDistrib Real
+                                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                                      (@CommRing.toNonUnitalCommRing Real (@Field.toCommRing Real Real.instField))))))))
+                          (@OfNat.ofNat Real (nat_lit 1)
+                            (@One.toOfNat1 Real
+                              (@AddMonoidWithOne.toOne Real
+                                (@inferInstance (AddMonoidWithOne Real)
+                                  (@AddGroupWithOne.toAddMonoidWithOne Real
+                                    (@Ring.toAddGroupWithOne Real
+                                      (@DivisionRing.toRing Real (@Field.toDivisionRing Real Real.instField))))))))
+                          (@OfNat.ofNat Real (nat_lit 11)
+                            (@instOfNatAtLeastTwo Real (nat_lit 11)
+                              (@AddMonoidWithOne.toNatCast Real
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                  (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@DivisionSemiring.toSemiring Real
+                                        (@Semifield.toDivisionSemiring Real
+                                          (@Field.toSemifield Real Real.instField)))))))
+                              (Mathlib.Meta.NormNum.instAtLeastTwo (nat_lit 9)))))
+                        (@HMul.hMul Real Real Real
+                          (@instHMul Real
+                            (@Distrib.toMul Real
+                              (@NonUnitalNonAssocSemiring.toDistrib Real
+                                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                                      (@CommRing.toNonUnitalCommRing Real (@Field.toCommRing Real Real.instField))))))))
+                          (@OfNat.ofNat Real (nat_lit 36)
+                            (@instOfNatAtLeastTwo Real (nat_lit 36)
+                              (@AddMonoidWithOne.toNatCast Real
+                                (@inferInstance (AddMonoidWithOne Real)
+                                  (@AddGroupWithOne.toAddMonoidWithOne Real
+                                    (@Ring.toAddGroupWithOne Real
+                                      (@DivisionRing.toRing Real (@Field.toDivisionRing Real Real.instField))))))
+                              (Mathlib.Meta.NormNum.instAtLeastTwo (nat_lit 34))))
+                          (Chronos.DimensionPhysicalTail.p (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                    (@OfNat.ofNat Real (nat_lit 0)
+                      (@Zero.toOfNat0 Real
+                        (@MulZeroClass.toZero Real
+                          (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                            (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                              (@NonAssocRing.toNonUnitalNonAssocRing Real
+                                (@Ring.toNonAssocRing Real Real.instRing))))))))
+                  (@LT.lt Real (@Preorder.toLT Real (@PartialOrder.toPreorder Real Real.partialOrder))
+                    (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                    (@OfNat.ofNat Real (nat_lit 0)
+                      (@Zero.toOfNat0 Real
+                        (@MulZeroClass.toZero Real
+                          (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                            (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                              (@NonAssocRing.toNonUnitalNonAssocRing Real
+                                (@Ring.toNonAssocRing Real Real.instRing))))))))
+                  (@congrArg Real Prop
+                    (@HAdd.hAdd Real Real Real
+                      (@instHAdd Real (@AddSemigroup.toAdd Real (@AddMonoid.toAddSemigroup Real Real.instAddMonoid)))
+                      (@HAdd.hAdd Real Real Real
+                        (@instHAdd Real (@AddSemigroup.toAdd Real (@AddMonoid.toAddSemigroup Real Real.instAddMonoid)))
+                        (@HMul.hMul Real Real Real
+                          (@instHMul Real
+                            (@Distrib.toMul Real
+                              (@NonUnitalNonAssocSemiring.toDistrib Real
+                                (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                  (@Semiring.toNonAssocSemiring Real Real.semiring)))))
+                          (@OfNat.ofNat Real (nat_lit 11)
+                            (@instOfNatAtLeastTwo Real (nat_lit 11)
+                              (@AddMonoidWithOne.toNatCast Real
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                  (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                    (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                              (@Nat.instAtLeastTwoHAddOfNat
+                                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 9)
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                (@instNeZeroNatHAdd_1 (nat_lit 9)
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                  (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                          (@Neg.neg Real
+                            (@NegZeroClass.toNeg Real
+                              (@SubNegZeroMonoid.toNegZeroClass Real
+                                (@SubtractionMonoid.toSubNegZeroMonoid Real
+                                  (@SubtractionCommMonoid.toSubtractionMonoid Real
+                                    (@AddCommGroup.toDivisionAddCommMonoid Real Real.instAddCommGroup)))))
+                            (@OfNat.ofNat Real (nat_lit 1)
+                              (@One.toOfNat1 Real
+                                (@AddMonoidWithOne.toOne Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real Real.semiring))))))))
+                        (@HMul.hMul Real Real Real
+                          (@instHMul Real
+                            (@Distrib.toMul Real
+                              (@NonUnitalNonAssocSemiring.toDistrib Real
+                                (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                  (@Semiring.toNonAssocSemiring Real Real.semiring)))))
+                          (@OfNat.ofNat Real (nat_lit 36)
+                            (@instOfNatAtLeastTwo Real (nat_lit 36)
+                              (@AddMonoidWithOne.toNatCast Real
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                  (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                    (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                              (@Nat.instAtLeastTwoHAddOfNat
+                                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 34)
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                (@instNeZeroNatHAdd_1 (nat_lit 34)
+                                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                  (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                          (@HSub.hSub Real Real Real
+                            (@instHSub Real
+                              (@SubNegMonoid.toSub Real
+                                (@AddGroup.toSubNegMonoid Real
+                                  (@AddGroupWithOne.toAddGroup Real (@Ring.toAddGroupWithOne Real Real.instRing)))))
+                            (Chronos.DimensionPhysicalTail.p (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                            (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))))
+                      (@HSub.hSub Real Real Real
+                        (@instHSub Real
+                          (@SubNegMonoid.toSub Real
+                            (@AddGroup.toSubNegMonoid Real
+                              (@AddGroupWithOne.toAddGroup Real
+                                (@Ring.toAddGroupWithOne Real
+                                  (@DivisionRing.toRing Real (@Field.toDivisionRing Real Real.instField)))))))
+                        (@HMul.hMul Real Real Real
+                          (@instHMul Real
+                            (@Distrib.toMul Real
+                              (@NonUnitalNonAssocSemiring.toDistrib Real
+                                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                                      (@CommRing.toNonUnitalCommRing Real (@Field.toCommRing Real Real.instField))))))))
+                          (@OfNat.ofNat Real (nat_lit 1)
+                            (@One.toOfNat1 Real
+                              (@AddMonoidWithOne.toOne Real
+                                (@inferInstance (AddMonoidWithOne Real)
+                                  (@AddGroupWithOne.toAddMonoidWithOne Real
+                                    (@Ring.toAddGroupWithOne Real
+                                      (@DivisionRing.toRing Real (@Field.toDivisionRing Real Real.instField))))))))
+                          (@OfNat.ofNat Real (nat_lit 11)
+                            (@instOfNatAtLeastTwo Real (nat_lit 11)
+                              (@AddMonoidWithOne.toNatCast Real
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                  (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@DivisionSemiring.toSemiring Real
+                                        (@Semifield.toDivisionSemiring Real
+                                          (@Field.toSemifield Real Real.instField)))))))
+                              (Mathlib.Meta.NormNum.instAtLeastTwo (nat_lit 9)))))
+                        (@HMul.hMul Real Real Real
+                          (@instHMul Real
+                            (@Distrib.toMul Real
+                              (@NonUnitalNonAssocSemiring.toDistrib Real
+                                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                                      (@CommRing.toNonUnitalCommRing Real (@Field.toCommRing Real Real.instField))))))))
+                          (@OfNat.ofNat Real (nat_lit 36)
+                            (@instOfNatAtLeastTwo Real (nat_lit 36)
+                              (@AddMonoidWithOne.toNatCast Real
+                                (@inferInstance (AddMonoidWithOne Real)
+                                  (@AddGroupWithOne.toAddMonoidWithOne Real
+                                    (@Ring.toAddGroupWithOne Real
+                                      (@DivisionRing.toRing Real (@Field.toDivisionRing Real Real.instField))))))
+                              (Mathlib.Meta.NormNum.instAtLeastTwo (nat_lit 34))))
+                          (Chronos.DimensionPhysicalTail.p (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                    (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                    (fun _a =>
+                      @LT.lt Real (@Preorder.toLT Real (@PartialOrder.toPreorder Real Real.partialOrder)) _a
+                        (@OfNat.ofNat Real (nat_lit 0)
+                          (@Zero.toOfNat0 Real
+                            (@MulZeroClass.toZero Real
+                              (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                  (@NonAssocRing.toNonUnitalNonAssocRing Real
+                                    (@Ring.toNonAssocRing Real Real.instRing))))))))
+                    (@Mathlib.Tactic.Ring.of_eq Real
+                      (@HAdd.hAdd Real Real Real
+                        (@instHAdd Real (@AddSemigroup.toAdd Real (@AddMonoid.toAddSemigroup Real Real.instAddMonoid)))
+                        (@HAdd.hAdd Real Real Real
+                          (@instHAdd Real
+                            (@AddSemigroup.toAdd Real (@AddMonoid.toAddSemigroup Real Real.instAddMonoid)))
+                          (@HMul.hMul Real Real Real
+                            (@instHMul Real
+                              (@Distrib.toMul Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                    (@Semiring.toNonAssocSemiring Real Real.semiring)))))
+                            (@OfNat.ofNat Real (nat_lit 11)
+                              (@instOfNatAtLeastTwo Real (nat_lit 11)
+                                (@AddMonoidWithOne.toNatCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                                (@Nat.instAtLeastTwoHAddOfNat
+                                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 9)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                  (@instNeZeroNatHAdd_1 (nat_lit 9)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                            (@Neg.neg Real
+                              (@NegZeroClass.toNeg Real
+                                (@SubNegZeroMonoid.toNegZeroClass Real
+                                  (@SubtractionMonoid.toSubNegZeroMonoid Real
+                                    (@SubtractionCommMonoid.toSubtractionMonoid Real
+                                      (@AddCommGroup.toDivisionAddCommMonoid Real Real.instAddCommGroup)))))
+                              (@OfNat.ofNat Real (nat_lit 1)
+                                (@One.toOfNat1 Real
+                                  (@AddMonoidWithOne.toOne Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real Real.semiring))))))))
+                          (@HMul.hMul Real Real Real
+                            (@instHMul Real
+                              (@Distrib.toMul Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                    (@Semiring.toNonAssocSemiring Real Real.semiring)))))
+                            (@OfNat.ofNat Real (nat_lit 36)
+                              (@instOfNatAtLeastTwo Real (nat_lit 36)
+                                (@AddMonoidWithOne.toNatCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                                (@Nat.instAtLeastTwoHAddOfNat
+                                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 34)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                  (@instNeZeroNatHAdd_1 (nat_lit 34)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                            (@HSub.hSub Real Real Real
+                              (@instHSub Real
+                                (@SubNegMonoid.toSub Real
+                                  (@AddGroup.toSubNegMonoid Real
+                                    (@AddGroupWithOne.toAddGroup Real (@Ring.toAddGroupWithOne Real Real.instRing)))))
+                              (Chronos.DimensionPhysicalTail.p
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))))
+                        (@HSub.hSub Real Real Real
+                          (@instHSub Real
+                            (@SubNegMonoid.toSub Real
+                              (@AddGroup.toSubNegMonoid Real
+                                (@AddGroupWithOne.toAddGroup Real
+                                  (@Ring.toAddGroupWithOne Real
+                                    (@DivisionRing.toRing Real (@Field.toDivisionRing Real Real.instField)))))))
+                          (@HMul.hMul Real Real Real
+                            (@instHMul Real
+                              (@Distrib.toMul Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                                        (@CommRing.toNonUnitalCommRing Real
+                                          (@Field.toCommRing Real Real.instField))))))))
+                            (@OfNat.ofNat Real (nat_lit 1)
+                              (@One.toOfNat1 Real
+                                (@AddMonoidWithOne.toOne Real
+                                  (@inferInstance (AddMonoidWithOne Real)
+                                    (@AddGroupWithOne.toAddMonoidWithOne Real
+                                      (@Ring.toAddGroupWithOne Real
+                                        (@DivisionRing.toRing Real (@Field.toDivisionRing Real Real.instField))))))))
+                            (@OfNat.ofNat Real (nat_lit 11)
+                              (@instOfNatAtLeastTwo Real (nat_lit 11)
+                                (@AddMonoidWithOne.toNatCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@DivisionSemiring.toSemiring Real
+                                          (@Semifield.toDivisionSemiring Real
+                                            (@Field.toSemifield Real Real.instField)))))))
+                                (Mathlib.Meta.NormNum.instAtLeastTwo (nat_lit 9)))))
+                          (@HMul.hMul Real Real Real
+                            (@instHMul Real
+                              (@Distrib.toMul Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                                        (@CommRing.toNonUnitalCommRing Real
+                                          (@Field.toCommRing Real Real.instField))))))))
+                            (@OfNat.ofNat Real (nat_lit 36)
+                              (@instOfNatAtLeastTwo Real (nat_lit 36)
+                                (@AddMonoidWithOne.toNatCast Real
+                                  (@inferInstance (AddMonoidWithOne Real)
+                                    (@AddGroupWithOne.toAddMonoidWithOne Real
+                                      (@Ring.toAddGroupWithOne Real
+                                        (@DivisionRing.toRing Real (@Field.toDivisionRing Real Real.instField))))))
+                                (Mathlib.Meta.NormNum.instAtLeastTwo (nat_lit 34))))
+                            (Chronos.DimensionPhysicalTail.p
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                      (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                      (@OfNat.ofNat Real (nat_lit 0)
+                        (@Zero.toOfNat0 Real
+                          (@MulZeroClass.toZero Real
+                            (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                              (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                (@Semiring.toNonAssocSemiring Real
+                                  (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                      (@Mathlib.Tactic.Ring.add_congr Real Real.instCommSemiring
+                        (@HAdd.hAdd Real Real Real
+                          (@instHAdd Real
+                            (@AddSemigroup.toAdd Real (@AddMonoid.toAddSemigroup Real Real.instAddMonoid)))
+                          (@HMul.hMul Real Real Real
+                            (@instHMul Real
+                              (@Distrib.toMul Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                    (@Semiring.toNonAssocSemiring Real Real.semiring)))))
+                            (@OfNat.ofNat Real (nat_lit 11)
+                              (@instOfNatAtLeastTwo Real (nat_lit 11)
+                                (@AddMonoidWithOne.toNatCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                                (@Nat.instAtLeastTwoHAddOfNat
+                                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 9)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                  (@instNeZeroNatHAdd_1 (nat_lit 9)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                            (@Neg.neg Real
+                              (@NegZeroClass.toNeg Real
+                                (@SubNegZeroMonoid.toNegZeroClass Real
+                                  (@SubtractionMonoid.toSubNegZeroMonoid Real
+                                    (@SubtractionCommMonoid.toSubtractionMonoid Real
+                                      (@AddCommGroup.toDivisionAddCommMonoid Real Real.instAddCommGroup)))))
+                              (@OfNat.ofNat Real (nat_lit 1)
+                                (@One.toOfNat1 Real
+                                  (@AddMonoidWithOne.toOne Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real Real.semiring))))))))
+                          (@HMul.hMul Real Real Real
+                            (@instHMul Real
+                              (@Distrib.toMul Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                    (@Semiring.toNonAssocSemiring Real Real.semiring)))))
+                            (@OfNat.ofNat Real (nat_lit 36)
+                              (@instOfNatAtLeastTwo Real (nat_lit 36)
+                                (@AddMonoidWithOne.toNatCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                                (@Nat.instAtLeastTwoHAddOfNat
+                                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 34)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                  (@instNeZeroNatHAdd_1 (nat_lit 34)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                            (@HSub.hSub Real Real Real
+                              (@instHSub Real
+                                (@SubNegMonoid.toSub Real
+                                  (@AddGroup.toSubNegMonoid Real
+                                    (@AddGroupWithOne.toAddGroup Real (@Ring.toAddGroupWithOne Real Real.instRing)))))
+                              (Chronos.DimensionPhysicalTail.p
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))))
+                        (@HAdd.hAdd Real Real Real
+                          (@instHAdd Real
+                            (@Distrib.toAdd Real
+                              (@NonUnitalNonAssocSemiring.toDistrib Real
+                                (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                  (@Semiring.toNonAssocSemiring Real
+                                    (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                          (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 11)))
+                          (@HAdd.hAdd Real Real Real
+                            (@instHAdd Real
+                              (@Distrib.toAdd Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                            (@HMul.hMul Real Real Real
+                              (@instHMul Real
+                                (@Distrib.toMul Real
+                                  (@NonUnitalNonAssocSemiring.toDistrib Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                              (@HPow.hPow Real Nat Real
+                                (@instHPow Real Nat
+                                  (@Monoid.toPow Real
+                                    (@MonoidWithZero.toMonoid Real
+                                      (@Semiring.toMonoidWithZero Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                (Chronos.DimensionPhysicalTail.p
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                (@Nat.rawCast Nat
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                      (@Semiring.toNonAssocSemiring Nat
+                                        (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                  (nat_lit 1)))
+                              (@Nat.rawCast Real
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                  (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                (nat_lit 36)))
+                            (@OfNat.ofNat Real (nat_lit 0)
+                              (@Zero.toOfNat0 Real
+                                (@MulZeroClass.toZero Real
+                                  (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))))
+                        (@HSub.hSub Real Real Real
+                          (@instHSub Real
+                            (@SubNegMonoid.toSub Real
+                              (@AddGroup.toSubNegMonoid Real
+                                (@AddGroupWithOne.toAddGroup Real
+                                  (@Ring.toAddGroupWithOne Real
+                                    (@DivisionRing.toRing Real (@Field.toDivisionRing Real Real.instField)))))))
+                          (@HMul.hMul Real Real Real
+                            (@instHMul Real
+                              (@Distrib.toMul Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                                        (@CommRing.toNonUnitalCommRing Real
+                                          (@Field.toCommRing Real Real.instField))))))))
+                            (@OfNat.ofNat Real (nat_lit 1)
+                              (@One.toOfNat1 Real
+                                (@AddMonoidWithOne.toOne Real
+                                  (@inferInstance (AddMonoidWithOne Real)
+                                    (@AddGroupWithOne.toAddMonoidWithOne Real
+                                      (@Ring.toAddGroupWithOne Real
+                                        (@DivisionRing.toRing Real (@Field.toDivisionRing Real Real.instField))))))))
+                            (@OfNat.ofNat Real (nat_lit 11)
+                              (@instOfNatAtLeastTwo Real (nat_lit 11)
+                                (@AddMonoidWithOne.toNatCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@DivisionSemiring.toSemiring Real
+                                          (@Semifield.toDivisionSemiring Real
+                                            (@Field.toSemifield Real Real.instField)))))))
+                                (Mathlib.Meta.NormNum.instAtLeastTwo (nat_lit 9)))))
+                          (@HMul.hMul Real Real Real
+                            (@instHMul Real
+                              (@Distrib.toMul Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                                        (@CommRing.toNonUnitalCommRing Real
+                                          (@Field.toCommRing Real Real.instField))))))))
+                            (@OfNat.ofNat Real (nat_lit 36)
+                              (@instOfNatAtLeastTwo Real (nat_lit 36)
+                                (@AddMonoidWithOne.toNatCast Real
+                                  (@inferInstance (AddMonoidWithOne Real)
+                                    (@AddGroupWithOne.toAddMonoidWithOne Real
+                                      (@Ring.toAddGroupWithOne Real
+                                        (@DivisionRing.toRing Real (@Field.toDivisionRing Real Real.instField))))))
+                                (Mathlib.Meta.NormNum.instAtLeastTwo (nat_lit 34))))
+                            (Chronos.DimensionPhysicalTail.p
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))
+                        (@HAdd.hAdd Real Real Real
+                          (@instHAdd Real
+                            (@Distrib.toAdd Real
+                              (@NonUnitalNonAssocSemiring.toDistrib Real
+                                (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                  (@Semiring.toNonAssocSemiring Real
+                                    (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                          (@Nat.rawCast Real
+                            (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                              (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                (@Semiring.toNonAssocSemiring Real
+                                  (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                            (nat_lit 11))
+                          (@HAdd.hAdd Real Real Real
+                            (@instHAdd Real
+                              (@Distrib.toAdd Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                            (@HMul.hMul Real Real Real
+                              (@instHMul Real
+                                (@Distrib.toMul Real
+                                  (@NonUnitalNonAssocSemiring.toDistrib Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                              (@HPow.hPow Real Nat Real
+                                (@instHPow Real Nat
+                                  (@Monoid.toPow Real
+                                    (@MonoidWithZero.toMonoid Real
+                                      (@Semiring.toMonoidWithZero Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                (Chronos.DimensionPhysicalTail.p
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                (@Nat.rawCast Nat
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                      (@Semiring.toNonAssocSemiring Nat
+                                        (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                  (nat_lit 1)))
+                              (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 36))))
+                            (@OfNat.ofNat Real (nat_lit 0)
+                              (@Zero.toOfNat0 Real
+                                (@MulZeroClass.toZero Real
+                                  (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))))
+                        (@OfNat.ofNat Real (nat_lit 0)
+                          (@Zero.toOfNat0 Real
+                            (@MulZeroClass.toZero Real
+                              (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                  (@Semiring.toNonAssocSemiring Real
+                                    (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                        (@Mathlib.Tactic.Ring.add_congr Real Real.instCommSemiring
+                          (@HMul.hMul Real Real Real
+                            (@instHMul Real
+                              (@Distrib.toMul Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                    (@Semiring.toNonAssocSemiring Real Real.semiring)))))
+                            (@OfNat.ofNat Real (nat_lit 11)
+                              (@instOfNatAtLeastTwo Real (nat_lit 11)
+                                (@AddMonoidWithOne.toNatCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                                (@Nat.instAtLeastTwoHAddOfNat
+                                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 9)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                  (@instNeZeroNatHAdd_1 (nat_lit 9)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                            (@Neg.neg Real
+                              (@NegZeroClass.toNeg Real
+                                (@SubNegZeroMonoid.toNegZeroClass Real
+                                  (@SubtractionMonoid.toSubNegZeroMonoid Real
+                                    (@SubtractionCommMonoid.toSubtractionMonoid Real
+                                      (@AddCommGroup.toDivisionAddCommMonoid Real Real.instAddCommGroup)))))
+                              (@OfNat.ofNat Real (nat_lit 1)
+                                (@One.toOfNat1 Real
+                                  (@AddMonoidWithOne.toOne Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real Real.semiring))))))))
+                          (@HAdd.hAdd Real Real Real
+                            (@instHAdd Real
+                              (@Distrib.toAdd Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                            (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 11)))
+                            (@OfNat.ofNat Real (nat_lit 0)
+                              (@Zero.toOfNat0 Real
+                                (@MulZeroClass.toZero Real
+                                  (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                          (@HMul.hMul Real Real Real
+                            (@instHMul Real
+                              (@Distrib.toMul Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                    (@Semiring.toNonAssocSemiring Real Real.semiring)))))
+                            (@OfNat.ofNat Real (nat_lit 36)
+                              (@instOfNatAtLeastTwo Real (nat_lit 36)
+                                (@AddMonoidWithOne.toNatCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                                (@Nat.instAtLeastTwoHAddOfNat
+                                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 34)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                  (@instNeZeroNatHAdd_1 (nat_lit 34)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                            (@HSub.hSub Real Real Real
+                              (@instHSub Real
+                                (@SubNegMonoid.toSub Real
+                                  (@AddGroup.toSubNegMonoid Real
+                                    (@AddGroupWithOne.toAddGroup Real (@Ring.toAddGroupWithOne Real Real.instRing)))))
+                              (Chronos.DimensionPhysicalTail.p
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))))
+                          (@HAdd.hAdd Real Real Real
+                            (@instHAdd Real
+                              (@Distrib.toAdd Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                            (@HMul.hMul Real Real Real
+                              (@instHMul Real
+                                (@Distrib.toMul Real
+                                  (@NonUnitalNonAssocSemiring.toDistrib Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                              (@HPow.hPow Real Nat Real
+                                (@instHPow Real Nat
+                                  (@Monoid.toPow Real
+                                    (@MonoidWithZero.toMonoid Real
+                                      (@Semiring.toMonoidWithZero Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                (Chronos.DimensionPhysicalTail.p
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                (@Nat.rawCast Nat
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                      (@Semiring.toNonAssocSemiring Nat
+                                        (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                  (nat_lit 1)))
+                              (@Nat.rawCast Real
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                  (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                (nat_lit 36)))
+                            (@OfNat.ofNat Real (nat_lit 0)
+                              (@Zero.toOfNat0 Real
+                                (@MulZeroClass.toZero Real
+                                  (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                          (@HAdd.hAdd Real Real Real
+                            (@instHAdd Real
+                              (@Distrib.toAdd Real
+                                (@NonUnitalNonAssocSemiring.toDistrib Real
+                                  (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                            (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 11)))
+                            (@HAdd.hAdd Real Real Real
+                              (@instHAdd Real
+                                (@Distrib.toAdd Real
+                                  (@NonUnitalNonAssocSemiring.toDistrib Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                              (@HMul.hMul Real Real Real
+                                (@instHMul Real
+                                  (@Distrib.toMul Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat
+                                    (@Monoid.toPow Real
+                                      (@MonoidWithZero.toMonoid Real
+                                        (@Semiring.toMonoidWithZero Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                  (Chronos.DimensionPhysicalTail.p
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                  (@Nat.rawCast Nat
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                        (@Semiring.toNonAssocSemiring Nat
+                                          (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                    (nat_lit 1)))
+                                (@Nat.rawCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                  (nat_lit 36)))
+                              (@OfNat.ofNat Real (nat_lit 0)
+                                (@Zero.toOfNat0 Real
+                                  (@MulZeroClass.toZero Real
+                                    (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))))
+                          (@Mathlib.Tactic.Ring.mul_congr Real Real.instCommSemiring
+                            (@OfNat.ofNat Real (nat_lit 11)
+                              (@instOfNatAtLeastTwo Real (nat_lit 11)
+                                (@AddMonoidWithOne.toNatCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                                (@Nat.instAtLeastTwoHAddOfNat
+                                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 9)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                  (@instNeZeroNatHAdd_1 (nat_lit 9)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                            (@HAdd.hAdd Real Real Real
+                              (@instHAdd Real
+                                (@Distrib.toAdd Real
+                                  (@NonUnitalNonAssocSemiring.toDistrib Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                              (@Nat.rawCast Real
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                  (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                (nat_lit 11))
+                              (@OfNat.ofNat Real (nat_lit 0)
+                                (@Zero.toOfNat0 Real
+                                  (@MulZeroClass.toZero Real
+                                    (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                            (@Neg.neg Real
+                              (@NegZeroClass.toNeg Real
+                                (@SubNegZeroMonoid.toNegZeroClass Real
+                                  (@SubtractionMonoid.toSubNegZeroMonoid Real
+                                    (@SubtractionCommMonoid.toSubtractionMonoid Real
+                                      (@AddCommGroup.toDivisionAddCommMonoid Real Real.instAddCommGroup)))))
+                              (@OfNat.ofNat Real (nat_lit 1)
+                                (@One.toOfNat1 Real
+                                  (@AddMonoidWithOne.toOne Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real Real.semiring)))))))
+                            (@HAdd.hAdd Real Real Real
+                              (@instHAdd Real
+                                (@Distrib.toAdd Real
+                                  (@NonUnitalNonAssocSemiring.toDistrib Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                              (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 1)))
+                              (@OfNat.ofNat Real (nat_lit 0)
+                                (@Zero.toOfNat0 Real
+                                  (@MulZeroClass.toZero Real
+                                    (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                            (@HAdd.hAdd Real Real Real
+                              (@instHAdd Real
+                                (@Distrib.toAdd Real
+                                  (@NonUnitalNonAssocSemiring.toDistrib Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                              (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 11)))
+                              (@OfNat.ofNat Real (nat_lit 0)
+                                (@Zero.toOfNat0 Real
+                                  (@MulZeroClass.toZero Real
+                                    (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                            (@Mathlib.Tactic.Ring.cast_pos Real Real.instCommSemiring
+                              (@OfNat.ofNat Real (nat_lit 11)
+                                (@instOfNatAtLeastTwo Real (nat_lit 11)
+                                  (@AddMonoidWithOne.toNatCast Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                                  (@Nat.instAtLeastTwoHAddOfNat
+                                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 9)
+                                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                    (@instNeZeroNatHAdd_1 (nat_lit 9)
+                                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                      (@Nat.instNeZeroSucc
+                                        (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                              (nat_lit 11)
+                              (@Mathlib.Meta.NormNum.isNat_ofNat Real
+                                (@AddGroupWithOne.toAddMonoidWithOne Real (@Ring.toAddGroupWithOne Real Real.instRing))
+                                (@OfNat.ofNat Real (nat_lit 11)
+                                  (@instOfNatAtLeastTwo Real (nat_lit 11)
+                                    (@AddMonoidWithOne.toNatCast Real
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                        (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                          (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                                    (@Nat.instAtLeastTwoHAddOfNat
+                                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 9)
+                                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                      (@instNeZeroNatHAdd_1 (nat_lit 9)
+                                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                        (@Nat.instNeZeroSucc
+                                          (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                                (nat_lit 11)
+                                (@Eq.refl Real
+                                  (@OfNat.ofNat Real (nat_lit 11)
+                                    (@instOfNatAtLeastTwo Real (nat_lit 11)
+                                      (@AddMonoidWithOne.toNatCast Real
+                                        (@AddGroupWithOne.toAddMonoidWithOne Real
+                                          (@Ring.toAddGroupWithOne Real Real.instRing)))
+                                      (Mathlib.Meta.NormNum.instAtLeastTwo (nat_lit 9)))))))
+                            (@Mathlib.Tactic.Ring.neg_congr Real Real.commRing
+                              (@OfNat.ofNat Real (nat_lit 1)
+                                (@One.toOfNat1 Real
+                                  (@AddMonoidWithOne.toOne Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real Real.semiring))))))
+                              (@HAdd.hAdd Real Real Real
+                                (@instHAdd Real
+                                  (@Distrib.toAdd Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@Nat.rawCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                  (nat_lit 1))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                              (@HAdd.hAdd Real Real Real
+                                (@instHAdd Real
+                                  (@Distrib.toAdd Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 1)))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                              (@Mathlib.Tactic.Ring.cast_pos Real Real.instCommSemiring
+                                (@OfNat.ofNat Real (nat_lit 1)
+                                  (@One.toOfNat1 Real
+                                    (@AddMonoidWithOne.toOne Real
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                        (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                          (@Semiring.toNonAssocSemiring Real Real.semiring))))))
+                                (nat_lit 1)
+                                (@Mathlib.Meta.NormNum.isNat_ofNat Real
+                                  (@AddGroupWithOne.toAddMonoidWithOne Real
+                                    (@Ring.toAddGroupWithOne Real Real.instRing))
+                                  (@OfNat.ofNat Real (nat_lit 1)
+                                    (@One.toOfNat1 Real
+                                      (@AddMonoidWithOne.toOne Real
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                          (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                            (@Semiring.toNonAssocSemiring Real Real.semiring))))))
+                                  (nat_lit 1)
+                                  (@Nat.cast_one Real
+                                    (@AddGroupWithOne.toAddMonoidWithOne Real
+                                      (@Ring.toAddGroupWithOne Real Real.instRing)))))
+                              (@Mathlib.Tactic.Ring.neg_add Real Real.commRing
+                                (@Nat.rawCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                  (nat_lit 1))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                                (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 1)))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                                (@Mathlib.Tactic.Ring.neg_one_mul Real Real.commRing
+                                  (@Nat.rawCast Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                    (nat_lit 1))
+                                  (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 1)))
+                                  (@Mathlib.Meta.NormNum.IsInt.to_raw_eq Real
+                                    (@HMul.hMul Real Real Real
+                                      (@instHMul Real
+                                        (@Distrib.toMul Real
+                                          (@NonUnitalNonAssocSemiring.toDistrib Real
+                                            (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                              (@Semiring.toNonAssocSemiring Real
+                                                (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                      (@Int.rawCast Real (@CommRing.toRing Real Real.commRing)
+                                        (Int.negOfNat (nat_lit 1)))
+                                      (@Nat.rawCast Real
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                          (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                        (nat_lit 1)))
+                                    (Int.negOfNat (nat_lit 1)) (@CommRing.toRing Real Real.commRing)
+                                    (@Mathlib.Meta.NormNum.isInt_mul Real (@CommRing.toRing Real Real.commRing)
+                                      (@HMul.hMul Real Real Real
+                                        (@instHMul Real
+                                          (@Distrib.toMul Real
+                                            (@NonUnitalNonAssocSemiring.toDistrib Real
+                                              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                                (@NonAssocRing.toNonUnitalNonAssocRing Real
+                                                  (@Ring.toNonAssocRing Real
+                                                    (@CommRing.toRing Real Real.commRing))))))))
+                                      (@Int.rawCast Real (@CommRing.toRing Real Real.commRing)
+                                        (Int.negOfNat (nat_lit 1)))
+                                      (@Nat.rawCast Real
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                          (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                        (nat_lit 1))
+                                      (Int.negOfNat (nat_lit 1)) (Int.ofNat (nat_lit 1)) (Int.negOfNat (nat_lit 1))
+                                      (@Eq.refl (Real → Real → Real)
+                                        (@HMul.hMul Real Real Real
+                                          (@instHMul Real
+                                            (@Distrib.toMul Real
+                                              (@NonUnitalNonAssocSemiring.toDistrib Real
+                                                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                                  (@NonAssocRing.toNonUnitalNonAssocRing Real
+                                                    (@Ring.toNonAssocRing Real
+                                                      (@CommRing.toRing Real Real.commRing)))))))))
+                                      (@Mathlib.Meta.NormNum.IsInt.of_raw Real (@CommRing.toRing Real Real.commRing)
+                                        (Int.negOfNat (nat_lit 1)))
+                                      (@Mathlib.Meta.NormNum.IsNat.to_isInt Real (@CommRing.toRing Real Real.commRing)
+                                        (@Nat.rawCast Real
+                                          (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                            (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                              (@Semiring.toNonAssocSemiring Real
+                                                (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                          (nat_lit 1))
+                                        (nat_lit 1)
+                                        (@Mathlib.Meta.NormNum.IsNat.of_raw Real
+                                          (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                            (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                              (@Semiring.toNonAssocSemiring Real
+                                                (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                          (nat_lit 1)))
+                                      (@Eq.refl Int (Int.negOfNat (nat_lit 1))))))
+                                (@Mathlib.Tactic.Ring.neg_zero Real Real.commRing)))
+                            (@Mathlib.Tactic.Ring.add_mul Real Real.instCommSemiring
+                              (@Nat.rawCast Real
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                  (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                (nat_lit 11))
+                              (@OfNat.ofNat Real (nat_lit 0)
+                                (@Zero.toOfNat0 Real
+                                  (@MulZeroClass.toZero Real
+                                    (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                              (@HAdd.hAdd Real Real Real
+                                (@instHAdd Real
+                                  (@Distrib.toAdd Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 1)))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                              (@HAdd.hAdd Real Real Real
+                                (@instHAdd Real
+                                  (@Distrib.toAdd Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 11)))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                              (@OfNat.ofNat Real (nat_lit 0)
+                                (@Zero.toOfNat0 Real
+                                  (@MulZeroClass.toZero Real
+                                    (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                              (@HAdd.hAdd Real Real Real
+                                (@instHAdd Real
+                                  (@Distrib.toAdd Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 11)))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                              (@Mathlib.Tactic.Ring.mul_add Real Real.instCommSemiring
+                                (@Nat.rawCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                  (nat_lit 11))
+                                (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 1)))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                                (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 11)))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                                (@HAdd.hAdd Real Real Real
+                                  (@instHAdd Real
+                                    (@Distrib.toAdd Real
+                                      (@NonUnitalNonAssocSemiring.toDistrib Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                  (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 11)))
+                                  (@OfNat.ofNat Real (nat_lit 0)
+                                    (@Zero.toOfNat0 Real
+                                      (@MulZeroClass.toZero Real
+                                        (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                          (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                                (@Mathlib.Meta.NormNum.IsInt.to_raw_eq Real
+                                  (@HMul.hMul Real Real Real
+                                    (@instHMul Real
+                                      (@Distrib.toMul Real
+                                        (@NonUnitalNonAssocSemiring.toDistrib Real
+                                          (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                    (@Nat.rawCast Real
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                        (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                      (nat_lit 11))
+                                    (@Int.rawCast Real (@CommRing.toRing Real Real.commRing)
+                                      (Int.negOfNat (nat_lit 1))))
+                                  (Int.negOfNat (nat_lit 11)) (@CommRing.toRing Real Real.commRing)
+                                  (@Mathlib.Meta.NormNum.isInt_mul Real (@CommRing.toRing Real Real.commRing)
+                                    (@HMul.hMul Real Real Real
+                                      (@instHMul Real
+                                        (@Distrib.toMul Real
+                                          (@NonUnitalNonAssocSemiring.toDistrib Real
+                                            (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                              (@NonAssocRing.toNonUnitalNonAssocRing Real
+                                                (@Ring.toNonAssocRing Real (@CommRing.toRing Real Real.commRing))))))))
+                                    (@Nat.rawCast Real
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                        (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                      (nat_lit 11))
+                                    (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 1)))
+                                    (Int.ofNat (nat_lit 11)) (Int.negOfNat (nat_lit 1)) (Int.negOfNat (nat_lit 11))
+                                    (@Eq.refl (Real → Real → Real)
+                                      (@HMul.hMul Real Real Real
+                                        (@instHMul Real
+                                          (@Distrib.toMul Real
+                                            (@NonUnitalNonAssocSemiring.toDistrib Real
+                                              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                                                (@NonAssocRing.toNonUnitalNonAssocRing Real
+                                                  (@Ring.toNonAssocRing Real
+                                                    (@CommRing.toRing Real Real.commRing)))))))))
+                                    (@Mathlib.Meta.NormNum.IsNat.to_isInt Real (@CommRing.toRing Real Real.commRing)
+                                      (@Nat.rawCast Real
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                          (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                        (nat_lit 11))
+                                      (nat_lit 11)
+                                      (@Mathlib.Meta.NormNum.IsNat.of_raw Real
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                          (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                        (nat_lit 11)))
+                                    (@Mathlib.Meta.NormNum.IsInt.of_raw Real (@CommRing.toRing Real Real.commRing)
+                                      (Int.negOfNat (nat_lit 1)))
+                                    (@Eq.refl Int (Int.negOfNat (nat_lit 11)))))
+                                (@Mathlib.Tactic.Ring.mul_zero Real Real.instCommSemiring
+                                  (@Nat.rawCast Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                    (nat_lit 11)))
+                                (@Mathlib.Tactic.Ring.add_pf_add_zero Real Real.instCommSemiring
+                                  (@HAdd.hAdd Real Real Real
+                                    (@instHAdd Real
+                                      (@Distrib.toAdd Real
+                                        (@NonUnitalNonAssocSemiring.toDistrib Real
+                                          (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                    (@Int.rawCast Real (@CommRing.toRing Real Real.commRing)
+                                      (Int.negOfNat (nat_lit 11)))
+                                    (@OfNat.ofNat Real (nat_lit 0)
+                                      (@Zero.toOfNat0 Real
+                                        (@MulZeroClass.toZero Real
+                                          (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                            (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                              (@Semiring.toNonAssocSemiring Real
+                                                (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))))
+                              (@Mathlib.Tactic.Ring.zero_mul Real Real.instCommSemiring
+                                (@HAdd.hAdd Real Real Real
+                                  (@instHAdd Real
+                                    (@Distrib.toAdd Real
+                                      (@NonUnitalNonAssocSemiring.toDistrib Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                  (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 1)))
+                                  (@OfNat.ofNat Real (nat_lit 0)
+                                    (@Zero.toOfNat0 Real
+                                      (@MulZeroClass.toZero Real
+                                        (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                          (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))))
+                              (@Mathlib.Tactic.Ring.add_pf_add_zero Real Real.instCommSemiring
+                                (@HAdd.hAdd Real Real Real
+                                  (@instHAdd Real
+                                    (@Distrib.toAdd Real
+                                      (@NonUnitalNonAssocSemiring.toDistrib Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                  (@Int.rawCast Real (@CommRing.toRing Real Real.commRing) (Int.negOfNat (nat_lit 11)))
+                                  (@OfNat.ofNat Real (nat_lit 0)
+                                    (@Zero.toOfNat0 Real
+                                      (@MulZeroClass.toZero Real
+                                        (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                          (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))))))
+                          (@Mathlib.Tactic.Ring.mul_congr Real Real.instCommSemiring
+                            (@OfNat.ofNat Real (nat_lit 36)
+                              (@instOfNatAtLeastTwo Real (nat_lit 36)
+                                (@AddMonoidWithOne.toNatCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                                (@Nat.instAtLeastTwoHAddOfNat
+                                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 34)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                  (@instNeZeroNatHAdd_1 (nat_lit 34)
+                                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                    (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                            (@HAdd.hAdd Real Real Real
+                              (@instHAdd Real
+                                (@Distrib.toAdd Real
+                                  (@NonUnitalNonAssocSemiring.toDistrib Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                              (@Nat.rawCast Real
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                  (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                (nat_lit 36))
+                              (@OfNat.ofNat Real (nat_lit 0)
+                                (@Zero.toOfNat0 Real
+                                  (@MulZeroClass.toZero Real
+                                    (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                            (@HSub.hSub Real Real Real
+                              (@instHSub Real
+                                (@SubNegMonoid.toSub Real
+                                  (@AddGroup.toSubNegMonoid Real
+                                    (@AddGroupWithOne.toAddGroup Real (@Ring.toAddGroupWithOne Real Real.instRing)))))
+                              (Chronos.DimensionPhysicalTail.p
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+                            (@HAdd.hAdd Real Real Real
+                              (@instHAdd Real
+                                (@Distrib.toAdd Real
+                                  (@NonUnitalNonAssocSemiring.toDistrib Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                              (@HMul.hMul Real Real Real
+                                (@instHMul Real
+                                  (@Distrib.toMul Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat
+                                    (@Monoid.toPow Real
+                                      (@MonoidWithZero.toMonoid Real
+                                        (@Semiring.toMonoidWithZero Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                  (Chronos.DimensionPhysicalTail.p
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                  (@Nat.rawCast Nat
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                        (@Semiring.toNonAssocSemiring Nat
+                                          (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                    (nat_lit 1)))
+                                (@Nat.rawCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                  (nat_lit 1)))
+                              (@OfNat.ofNat Real (nat_lit 0)
+                                (@Zero.toOfNat0 Real
+                                  (@MulZeroClass.toZero Real
+                                    (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                            (@HAdd.hAdd Real Real Real
+                              (@instHAdd Real
+                                (@Distrib.toAdd Real
+                                  (@NonUnitalNonAssocSemiring.toDistrib Real
+                                    (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                              (@HMul.hMul Real Real Real
+                                (@instHMul Real
+                                  (@Distrib.toMul Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@HPow.hPow Real Nat Real
+                                  (@instHPow Real Nat
+                                    (@Monoid.toPow Real
+                                      (@MonoidWithZero.toMonoid Real
+                                        (@Semiring.toMonoidWithZero Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                  (Chronos.DimensionPhysicalTail.p
+                                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                  (@Nat.rawCast Nat
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                        (@Semiring.toNonAssocSemiring Nat
+                                          (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                    (nat_lit 1)))
+                                (@Nat.rawCast Real
+                                  (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                    (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                      (@Semiring.toNonAssocSemiring Real
+                                        (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                  (nat_lit 36)))
+                              (@OfNat.ofNat Real (nat_lit 0)
+                                (@Zero.toOfNat0 Real
+                                  (@MulZeroClass.toZero Real
+                                    (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                            (@Mathlib.Tactic.Ring.cast_pos Real Real.instCommSemiring
+                              (@OfNat.ofNat Real (nat_lit 36)
+                                (@instOfNatAtLeastTwo Real (nat_lit 36)
+                                  (@AddMonoidWithOne.toNatCast Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                                  (@Nat.instAtLeastTwoHAddOfNat
+                                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 34)
+                                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                    (@instNeZeroNatHAdd_1 (nat_lit 34)
+                                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                      (@Nat.instNeZeroSucc
+                                        (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                              (nat_lit 36)
+                              (@Mathlib.Meta.NormNum.isNat_ofNat Real
+                                (@AddGroupWithOne.toAddMonoidWithOne Real (@Ring.toAddGroupWithOne Real Real.instRing))
+                                (@OfNat.ofNat Real (nat_lit 36)
+                                  (@instOfNatAtLeastTwo Real (nat_lit 36)
+                                    (@AddMonoidWithOne.toNatCast Real
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                        (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                          (@Semiring.toNonAssocSemiring Real Real.semiring))))
+                                    (@Nat.instAtLeastTwoHAddOfNat
+                                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (nat_lit 34)
+                                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                                      (@instNeZeroNatHAdd_1 (nat_lit 34)
+                                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                                        (@Nat.instNeZeroSucc
+                                          (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                                (nat_lit 36)
+                                (@Eq.refl Real
+                                  (@OfNat.ofNat Real (nat_lit 36)
+                                    (@instOfNatAtLeastTwo Real (nat_lit 36)
+                                      (@AddMonoidWithOne.toNatCast Real
+                                        (@AddGroupWithOne.toAddMonoidWithOne Real
+                                          (@Ring.toAddGroupWithOne Real Real.instRing)))
+                                      (Mathlib.Meta.NormNum.instAtLeastTwo (nat_lit 34)))))))
+                            (@Mathlib.Tactic.Ring.sub_congr Real Real.commRing
+                              (Chronos.DimensionPhysicalTail.p
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                              (@HAdd.hAdd Real Real Real
+                                (@instHAdd Real
+                                  (@Distrib.toAdd Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@HMul.hMul Real Real Real
+                                  (@instHMul Real
+                                    (@Distrib.toMul Real
+                                      (@NonUnitalNonAssocSemiring.toDistrib Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                  (@HPow.hPow Real Nat Real
+                                    (@instHPow Real Nat
+                                      (@Monoid.toPow Real
+                                        (@MonoidWithZero.toMonoid Real
+                                          (@Semiring.toMonoidWithZero Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                    (Chronos.DimensionPhysicalTail.p
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                    (@Nat.rawCast Nat
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                        (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                          (@Semiring.toNonAssocSemiring Nat
+                                            (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                      (nat_lit 1)))
+                                  (@Nat.rawCast Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                    (nat_lit 1)))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                              (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                              (@OfNat.ofNat Real (nat_lit 0)
+                                (@Zero.toOfNat0 Real
+                                  (@MulZeroClass.toZero Real
+                                    (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                              (@HAdd.hAdd Real Real Real
+                                (@instHAdd Real
+                                  (@Distrib.toAdd Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@HMul.hMul Real Real Real
+                                  (@instHMul Real
+                                    (@Distrib.toMul Real
+                                      (@NonUnitalNonAssocSemiring.toDistrib Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                  (@HPow.hPow Real Nat Real
+                                    (@instHPow Real Nat
+                                      (@Monoid.toPow Real
+                                        (@MonoidWithZero.toMonoid Real
+                                          (@Semiring.toMonoidWithZero Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                    (Chronos.DimensionPhysicalTail.p
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                    (@Nat.rawCast Nat
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                        (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                          (@Semiring.toNonAssocSemiring Nat
+                                            (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                      (nat_lit 1)))
+                                  (@Nat.rawCast Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                    (nat_lit 1)))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                              (@Mathlib.Tactic.Ring.atom_pf Real Real.instCommSemiring
+                                (Chronos.DimensionPhysicalTail.p
+                                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                              (@Mathlib.Tactic.Ring.cast_zero Real Real.instCommSemiring
+                                (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                                (@Mathlib.Meta.NormNum.isNat_ofNat Real
+                                  (@AddGroupWithOne.toAddMonoidWithOne Real
+                                    (@Ring.toAddGroupWithOne Real Real.instRing))
+                                  (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (nat_lit 0)
+                                  (@Nat.cast_zero Real
+                                    (@AddGroupWithOne.toAddMonoidWithOne Real
+                                      (@Ring.toAddGroupWithOne Real Real.instRing)))))
+                              (@Mathlib.Tactic.Ring.sub_pf Real Real.commRing
+                                (@HAdd.hAdd Real Real Real
+                                  (@instHAdd Real
+                                    (@Distrib.toAdd Real
+                                      (@NonUnitalNonAssocSemiring.toDistrib Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                  (@HMul.hMul Real Real Real
+                                    (@instHMul Real
+                                      (@Distrib.toMul Real
+                                        (@NonUnitalNonAssocSemiring.toDistrib Real
+                                          (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                    (@HPow.hPow Real Nat Real
+                                      (@instHPow Real Nat
+                                        (@Monoid.toPow Real
+                                          (@MonoidWithZero.toMonoid Real
+                                            (@Semiring.toMonoidWithZero Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                      (Chronos.DimensionPhysicalTail.p
+                                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                      (@Nat.rawCast Nat
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                          (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                            (@Semiring.toNonAssocSemiring Nat
+                                              (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                        (nat_lit 1)))
+                                    (@Nat.rawCast Real
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                        (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                      (nat_lit 1)))
+                                  (@OfNat.ofNat Real (nat_lit 0)
+                                    (@Zero.toOfNat0 Real
+                                      (@MulZeroClass.toZero Real
+                                        (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                          (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                                (@HAdd.hAdd Real Real Real
+                                  (@instHAdd Real
+                                    (@Distrib.toAdd Real
+                                      (@NonUnitalNonAssocSemiring.toDistrib Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                  (@HMul.hMul Real Real Real
+                                    (@instHMul Real
+                                      (@Distrib.toMul Real
+                                        (@NonUnitalNonAssocSemiring.toDistrib Real
+                                          (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                    (@HPow.hPow Real Nat Real
+                                      (@instHPow Real Nat
+                                        (@Monoid.toPow Real
+                                          (@MonoidWithZero.toMonoid Real
+                                            (@Semiring.toMonoidWithZero Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                      (Chronos.DimensionPhysicalTail.p
+                                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                      (@Nat.rawCast Nat
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                          (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                            (@Semiring.toNonAssocSemiring Nat
+                                              (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                        (nat_lit 1)))
+                                    (@Nat.rawCast Real
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                        (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                      (nat_lit 1)))
+                                  (@OfNat.ofNat Real (nat_lit 0)
+                                    (@Zero.toOfNat0 Real
+                                      (@MulZeroClass.toZero Real
+                                        (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                          (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                                (@Mathlib.Tactic.Ring.neg_zero Real Real.commRing)
+                                (@Mathlib.Tactic.Ring.add_pf_add_zero Real Real.instCommSemiring
+                                  (@HAdd.hAdd Real Real Real
+                                    (@instHAdd Real
+                                      (@Distrib.toAdd Real
+                                        (@NonUnitalNonAssocSemiring.toDistrib Real
+                                          (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                    (@HMul.hMul Real Real Real
+                                      (@instHMul Real
+                                        (@Distrib.toMul Real
+                                          (@NonUnitalNonAssocSemiring.toDistrib Real
+                                            (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                              (@Semiring.toNonAssocSemiring Real
+                                                (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                      (@HPow.hPow Real Nat Real
+                                        (@instHPow Real Nat
+                                          (@Monoid.toPow Real
+                                            (@MonoidWithZero.toMonoid Real
+                                              (@Semiring.toMonoidWithZero Real
+                                                (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                        (Chronos.DimensionPhysicalTail.p
+                                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                        (@Nat.rawCast Nat
+                                          (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                            (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                              (@Semiring.toNonAssocSemiring Nat
+                                                (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                          (nat_lit 1)))
+                                      (@Nat.rawCast Real
+                                        (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                          (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                            (@Semiring.toNonAssocSemiring Real
+                                              (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                        (nat_lit 1)))
+                                    (@OfNat.ofNat Real (nat_lit 0)
+                                      (@Zero.toOfNat0 Real
+                                        (@MulZeroClass.toZero Real
+                                          (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                            (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                              (@Semiring.toNonAssocSemiring Real
+                                                (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))))))
+                            (@Mathlib.Tactic.Ring.add_mul Real Real.instCommSemiring
+                              (@Nat.rawCast Real
+                                (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                  (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                    (@Semiring.toNonAssocSemiring Real
+                                      (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                (nat_lit 36))
+                              (@OfNat.ofNat Real (nat_lit 0)
+                                (@Zero.toOfNat0 Real
+                                  (@MulZeroClass.toZero Real
+                                    (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                              (@HAdd.hAdd Real Real Real
+                                (@instHAdd Real
+                                  (@Distrib.toAdd Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@HMul.hMul Real Real Real
+                                  (@instHMul Real
+                                    (@Distrib.toMul Real
+                                      (@NonUnitalNonAssocSemiring.toDistrib Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                  (@HPow.hPow Real Nat Real
+                                    (@instHPow Real Nat
+                                      (@Monoid.toPow Real
+                                        (@MonoidWithZero.toMonoid Real
+                                          (@Semiring.toMonoidWithZero Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                    (Chronos.DimensionPhysicalTail.p
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                    (@Nat.rawCast Nat
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                        (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                          (@Semiring.toNonAssocSemiring Nat
+                                            (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                      (nat_lit 1)))
+                                  (@Nat.rawCast Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                    (nat_lit 1)))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                              (@HAdd.hAdd Real Real Real
+                                (@instHAdd Real
+                                  (@Distrib.toAdd Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@HMul.hMul Real Real Real
+                                  (@instHMul Real
+                                    (@Distrib.toMul Real
+                                      (@NonUnitalNonAssocSemiring.toDistrib Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                  (@HPow.hPow Real Nat Real
+                                    (@instHPow Real Nat
+                                      (@Monoid.toPow Real
+                                        (@MonoidWithZero.toMonoid Real
+                                          (@Semiring.toMonoidWithZero Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                    (Chronos.DimensionPhysicalTail.p
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                    (@Nat.rawCast Nat
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                        (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                          (@Semiring.toNonAssocSemiring Nat
+                                            (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                      (nat_lit 1)))
+                                  (@Nat.rawCast Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                    (nat_lit 36)))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))))
+                              (@OfNat.ofNat Real (nat_lit 0)
+                                (@Zero.toOfNat0 Real
+                                  (@MulZeroClass.toZero Real
+                                    (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring)))))))
+                              (@HAdd.hAdd Real Real Real
+                                (@instHAdd Real
+                                  (@Distrib.toAdd Real
+                                    (@NonUnitalNonAssocSemiring.toDistrib Real
+                                      (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                (@HMul.hMul Real Real Real
+                                  (@instHMul Real
+                                    (@Distrib.toMul Real
+                                      (@NonUnitalNonAssocSemiring.toDistrib Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring))))))
+                                  (@HPow.hPow Real Nat Real
+                                    (@instHPow Real Nat
+                                      (@Monoid.toPow Real
+                                        (@MonoidWithZero.toMonoid Real
+                                          (@Semiring.toMonoidWithZero Real
+                                            (@CommSemiring.toSemiring Real Real.instCommSemiring)))))
+                                    (Chronos.DimensionPhysicalTail.p
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                    (@Nat.rawCast Nat
+                                      (@AddCommMonoidWithOne.toAddMonoidWithOne Nat
+                                        (@NonAssocSemiring.toAddCommMonoidWithOne Nat
+                                          (@Semiring.toNonAssocSemiring Nat
+                                            (@CommSemiring.toSemiring Nat Nat.instCommSemiring))))
+                                      (nat_lit 1)))
+                                  (@Nat.rawCast Real
+                                    (@AddCommMonoidWithOne.toAddMonoidWithOne Real
+                                      (@NonAssocSemiring.toAddCommMonoidWithOne Real
+                                        (@Semiring.toNonAssocSemiring Real
+                                          (@CommSemiring.toSemiring Real Real.instCommSemiring))))
+                                    (nat_lit 36)))
+                                (@OfNat.ofNat Real (nat_lit 0)
+                                  (@Zero.toOfNat0 Real
+                                    (@MulZeroClass.toZero Real
+                                      (@NonUnitalNonAssocSemiring.toMulZeroClass Real
+                                        (@NonAssocSemiring.toNonUnitalNonAssocSemiring Real
+                                          (@Semiring.toNonAssocSemiring Real (@CommSemiring.toSemiring ⋯ ⋯))))))))
+                              ⋯ ⋯ ⋯))
+                          ⋯)
+                        ⋯ ⋯)
+                      ⋯))
+                  ⋯))
+          ⋯ ⋯ ⋯ ⋯)
+      ⋯
+theorem Chronos.DimensionIdentification.physical_contraction_all : ∀ (d : Nat),
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d →
+    @LT.lt Real Real.instLT
+      (Chronos.DimensionPhysicalTail.p
+        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+          (@OfNat.ofNat Real (nat_lit 5) (@instOfNatAtLeastTwo Real (nat_lit 5) Real.instNatCast ⋯)))
+        (Chronos.DimensionPhysicalTail.p d)) :=
+fun d hd =>
+  @dite
+    (@LT.lt Real Real.instLT
+      (Chronos.DimensionPhysicalTail.p
+        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 4)
+            (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast
+              (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+          (@OfNat.ofNat Real (nat_lit 5)
+            (@instOfNatAtLeastTwo Real (nat_lit 5) Real.instNatCast
+              (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))))
+        (Chronos.DimensionPhysicalTail.p d)))
+    (@Eq Nat d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+    (instDecidableEqNat d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+    (fun h1 =>
+      @Eq.ndrec Nat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        (fun d =>
+          @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d →
+            @LT.lt Real Real.instLT
+              (Chronos.DimensionPhysicalTail.p
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) d
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                  (@OfNat.ofNat Real (nat_lit 4)
+                    (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast
+                      (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                        (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                  (@OfNat.ofNat Real (nat_lit 5)
+                    (@instOfNatAtLeastTwo Real (nat_lit 5) Real.instNatCast
+                      (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                        (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))))
+                (Chronos.DimensionPhysicalTail.p d)))
+        (fun hd => Chronos.DimensionPhysicalOne.physical_one_contraction) d
+        (@Eq.symm Nat d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) h1) hd)
+    fun h1 =>
+    @dite
+      (@LT.lt Real Real.instLT
+        (Chronos.DimensionPhysicalTail.p
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) d
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@OfNat.ofNat Real (nat_lit 4)
+              (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast
+                (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                  (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+            (@OfNat.ofNat Real (nat_lit 5)
+              (@instOfNatAtLeastTwo Real (nat_lit 5) Real.instNatCast
+                (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                  (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))))
+          (Chronos.DimensionPhysicalTail.p d)))
+      (@Eq Nat d (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (instDecidableEqNat d (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (fun h2 =>
+        @Eq.ndrec Nat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (fun d =>
+            @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d →
+              Not (@Eq Nat d (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+                @LT.lt Real Real.instLT
+                  (Chronos.DimensionPhysicalTail.p
+                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) d
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                      (@OfNat.ofNat Real (nat_lit 4)
+                        (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast
+                          (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                            (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                      (@OfNat.ofNat Real (nat_lit 5)
+                        (@instOfNatAtLeastTwo Real (nat_lit 5) Real.instNatCast
+                          (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                            (@Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))))
+                    (Chronos.DimensionPhysicalTail.p d)))
+          (fun hd h1 => Chronos.DimensionIdentification.physical_two_contraction) d
+          (@Eq.symm Nat d (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) h2) hd h1)
+      fun h2 =>
+      Chronos.DimensionPhysicalTail.physical_contraction_ge_three d
+        (@Decidable.byContradiction (@LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) d)
+          (Nat.decLe (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) d) fun a =>
+          Chronos.DimensionIdentification.physical_contraction_all._proof_1_1 d hd h1 h2 a)
+theorem Chronos.DimensionIdentification.physical_dimension_identification : ∀ (d e : Nat),
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d →
+    @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) e →
+      Iff (@Eq Real (Chronos.DimensionPhysicalTail.p d) (Chronos.DimensionPhysicalTail.p e)) (@Eq Nat d e) :=
+fun d e hd he =>
+  @Iff.intro (@Eq Real (Chronos.DimensionPhysicalTail.p d) (Chronos.DimensionPhysicalTail.p e)) (@Eq Nat d e)
+    (fun h =>
+      have hd' :=
+        @Decidable.byContradiction
+          (@Eq Nat
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            d)
+          (instDecidableEqNat
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            d)
+          fun a => Chronos.DimensionIdentification.physical_dimension_identification._proof_1_1 d e hd a;
+      have he' :=
+        @Decidable.byContradiction
+          (@Eq Nat
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) e
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            e)
+          (instDecidableEqNat
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) e
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            e)
+          fun a => Chronos.DimensionIdentification.physical_dimension_identification._proof_1_2 d e he a;
+      have hh :=
+        @Eq.mpr
+          (@Eq Real
+            (Chronos.DimensionPhysicalTail.p
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (Chronos.DimensionPhysicalTail.p
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) e
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+          (@Eq Real (Chronos.DimensionPhysicalTail.p d) (Chronos.DimensionPhysicalTail.p e))
+          (@id
+            (@Eq Prop
+              (@Eq Real
+                (Chronos.DimensionPhysicalTail.p
+                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                (Chronos.DimensionPhysicalTail.p
+                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) e
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+              (@Eq Real (Chronos.DimensionPhysicalTail.p d) (Chronos.DimensionPhysicalTail.p e)))
+            (@congr Real Prop
+              (@Eq Real
+                (Chronos.DimensionPhysicalTail.p
+                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+              (@Eq Real (Chronos.DimensionPhysicalTail.p d))
+              (Chronos.DimensionPhysicalTail.p
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                  (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) e
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (Chronos.DimensionPhysicalTail.p e)
+              (@congrArg Real (Real → Prop)
+                (Chronos.DimensionPhysicalTail.p
+                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                (Chronos.DimensionPhysicalTail.p d) (@Eq Real)
+                (@congrArg Nat Real
+                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  d Chronos.DimensionPhysicalTail.p hd'))
+              (@congrArg Nat Real
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                  (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) e
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                e Chronos.DimensionPhysicalTail.p he')))
+          h;
+      have hi :=
+        @StrictAnti.injective Nat Real Nat.instLinearOrder Real.instPreorder
+          (fun n =>
+            Chronos.DimensionPhysicalTail.p
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+          Chronos.DimensionIdentification.physical_strictAnti_shifted
+          (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) d
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) e
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          hh;
+      @Decidable.byContradiction (@Eq Nat d e) (instDecidableEqNat d e) fun a =>
+        Chronos.DimensionIdentification.physical_dimension_identification._proof_1_3 d e hd' he' hi a)
+    fun h =>
+    @Eq.mpr (@Eq Real (Chronos.DimensionPhysicalTail.p d) (Chronos.DimensionPhysicalTail.p e))
+      (@Eq Real (Chronos.DimensionPhysicalTail.p e) (Chronos.DimensionPhysicalTail.p e))
+      (@id
+        (@Eq Prop (@Eq Real (Chronos.DimensionPhysicalTail.p d) (Chronos.DimensionPhysicalTail.p e))
+          (@Eq Real (Chronos.DimensionPhysicalTail.p e) (Chronos.DimensionPhysicalTail.p e)))
+        (@congrArg Nat Prop d e
+          (fun _a => @Eq Real (Chronos.DimensionPhysicalTail.p _a) (Chronos.DimensionPhysicalTail.p e)) h))
+      (@Eq.refl Real (Chronos.DimensionPhysicalTail.p e))
+'Chronos.DimensionIdentification.physical_dimension_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+=== D6 RELEVANT FILES ===
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/audits/DimensionAggregateMoments.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/audits/DimensionPhysicalReversal.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/audits/DimensionMarginals.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/audits/DimensionMotifExpectations.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/audits/DimensionStarExpectations.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/audits/DimensionContraction.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/audits/DimensionPhysicalOne.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/audits/DimensionStarBound.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/audits/DimensionStarIntegrals.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/audits/DimensionStarAggregate.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/audits/DimensionIdentification.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/audits/DimensionPhysicalTail.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/ModelInspection.lean
+/Volumes/ResearchSSD/Research/chronos-dimension-d6-r4.bY6Fq53w/model-inspection.log
+=== REPOSITORY PREFLIGHT ===
+REPOSITORY := /Volumes/ResearchSSD/Research/chronos-dimension-d8b.Xr6PiOnX/candidate
+HEAD := 5acc6d15a326a8e350f63ed1063518a016d32263
+BRANCH := proof/dimension-identification-20261229
+=== STATUS ===
+=== UNPUSHED COMMITS ===
+=== EXACT MOTIF DECLARATIONS ===
+HEAD:Chronos/Frontier/CarrierRegistryExhaustiveness.lean:5:def frontierStatus : String := "FRONTIER_OPEN"
+HEAD:Chronos/Frontier/CarrierRegistryExhaustiveness.lean:10:def frontierStatement : String :=
+HEAD:Chronos/Frontier/FiberLargeExistsCertifiedSurface.lean:15:theorem frontier_open_preserved :
+HEAD:chronos/Certified/RepositoryNativeCertifiedDepth.lean:222:def frontierStatePreserved : String := "FRONTIER_OPEN"
+HEAD:lean/Chronos/Frontier/CausalRecordEinsteinRosenRestrictedNonRealization.lean:70:theorem decodedCoresNested
+HEAD:lean/Chronos/Frontier/CausalRecordEinsteinRosenRestrictedNonRealization.lean:83:theorem decodedCoreIsThreeBall
+HEAD:lean/Chronos/Frontier/NonSymmetricCollapseCensorshipHoopFrontiers.lean:113:def frontierStatus
+HEAD:lean/DimensionIntegrated.lean:61:def extensionCount (r : Rel) : Nat :=
+HEAD:lean/DimensionIntegrated.lean:64:def prefixCount (r : Rel) : Nat :=
+HEAD:lean/DimensionIntegrated.lean:116:def decode (k : Nat) : Rel :=
+HEAD:lean/DimensionIntegrated.lean:131:def relationCount (r : Rel) : Nat :=
+HEAD:lean/DimensionIntegrated.lean:351:def front (k : Code) : ℝ :=
+HEAD:lean/DimensionPhysicalReversal.lean:56:theorem front_dual (k : Code) :
+HEAD:lean/DimensionRareEvent.lean:16:theorem front_le_indicator (k : Code) :
+HEAD:lean/DimensionScoreBounds.lean:19:theorem front_nonnegative (k : Code) :
+HEAD:lean/DimensionScoreBounds.lean:24:theorem front_upper (k : Code) :
+HEAD:lean/DimensionScoreBounds.lean:38:theorem front_positive_floor
+HEAD:lean/DimensionScoreBounds.lean:63:theorem front_range (k : Code) :
+HEAD:lean/DimensionScoreBounds.lean:67:theorem front_zero_or_floor (k : Code) :
+HEAD:lean/FourEventEncoding.lean:84:theorem decode_encode
+HEAD:lean/ObjectiveStatistics.lean:42:def extensionCount (n : Nat) : Nat :=
+HEAD:lean/ObjectiveStatistics.lean:45:def prefixCount (n : Nat) : Nat :=
+HEAD:research/certificates/cosmology_causal_projection/receipt/CausalProjection.lean:158:noncomputable def decode (p : ℝ) : Bool :=
+HEAD:research/certificates/minkowski-reconstruction-20261129/lean/MinkowskiAnchorDecoder.lean:53:def decodeSignedPair (v : Matrix (Fin 4) (Fin 4) ℝ × (EventVector × EventVector)) : ℝ :=
+HEAD:research/certificates/minkowski-reconstruction-20261129/lean/MinkowskiAnchorDecoder.lean:59:theorem decodeSignedPair_correct (a : AnchorFrame) (x y : EventVector)
+HEAD:research/certificates/minkowski-reconstruction-20261129/lean/MinkowskiAnchorDecoder.lean:112:theorem decodeSignedPair_continuousAt
+HEAD:research/certificates/minkowski-reconstruction-20261129/lean/MinkowskiBatchDecoder.lean:21:def decodeAnchorBatch {k n : ℕ} (b : AnchorBatch k n) : Unit ⊕ SignedTargetMatrix k :=
+HEAD:research/certificates/minkowski-reconstruction-20261129/lean/MinkowskiBatchDecoder.lean:25:theorem decodeAnchorBatch_continuousAt {k n : ℕ} (b : AnchorBatch k n)
+HEAD:research/certificates/minkowski-reconstruction-20261129/lean/MinkowskiFixedTrialLimit.lean:37:theorem decodeAnchorBatch_measurable (k L : ℕ) :
+HEAD:research/certificates/minkowski-reconstruction-20261129/lean/MinkowskiFixedTrialLimit.lean:210:def decodedEndpointProbability {k L m : ℕ}
+DECLARATION_SEARCH := MATCHES_FOUND
+=== DIMENSION BRIDGE SOURCE ===

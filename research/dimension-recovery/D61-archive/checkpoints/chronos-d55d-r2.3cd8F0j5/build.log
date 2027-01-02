@@ -1,0 +1,29 @@
+Chronos.DimensionPhysicalConfidence.curvedBlockScore (U : Set (ℝ × Vec 3)) (G : ℝ × Vec 3 → MetricMatrix 4)
+  (x : Chronos.PhysicalFourEvent.Sample (Vec 3)) : ℝ
+Chronos.DimensionOriginalMetricRecovery.originalChartRel {n : ℕ} (U : Set (ℝ × Vec n))
+  (G : ℝ × Vec n → MetricMatrix (n + 1)) (x : Chronos.PhysicalFourEvent.Sample (Vec n)) : Chronos.DimensionFinite.Rel
+Chronos.DimensionLocalConfidence.failureProbability4 (D : ℕ) (U : Set (ℝ × Vec 3)) (G : ℝ × Vec 3 → MetricMatrix 4)
+  (n : ℕ) : ℝ
+Chronos.DimensionLocalConfidence.canonical_shrinking_failure_bound (D : ℕ) (hD : 4 ≤ D) (V : Set (ℝ × Vec 3))
+  (G : ℝ × Vec 3 → MetricMatrix 4) (hV : IsOpen V) (h0 : 0 ∈ V) (hG : ContinuousOn G V)
+  (hSymm : ∀ z ∈ V, Matrix.IsHermitian (G z)) (hRef : ∀ (w : Vec 4), matrixAction (G 0) w = referenceReflection w) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (r : ℝ),
+        0 < r →
+          r < ε →
+            ∀ (n : ℕ),
+              0 < n →
+                failureProbability4 D canonicalChart4 (fun z => G (r • z)) n ≤ 2 * Real.exp (-2 * ↑n * (p 4 / 18) ^ 2)
+Chronos.DimensionProbabilityScale.physical_probability_scale_four (μ : Measure (ℝ × Vec 3)) (U : Set (ℝ × Vec 3))
+  (G : ℝ × Vec 3 → MetricMatrix 4) (c : ℝ) (hc : 0 < c)
+  (hmeas : Measurable ((chartDiamond U (metricTimelike G)).indicator fun z => ENNReal.ofReal (metricDensity (G z))))
+  (hm0 : (metricMeasure μ U G) univ ≠ 0) (hmfin : (metricMeasure μ U G) univ ≠ ∞) :
+  (physicalProbability μ U fun z => c • G z) = physicalProbability μ U G
+'Chronos.DimensionDecoderScale.curved_block_score_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionDecoderScale.failure_probability_scale_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionDecoderScale.canonical_pullback_failure_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

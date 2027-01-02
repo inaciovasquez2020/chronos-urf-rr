@@ -1,0 +1,12 @@
+def innerSpeed (a : ℝ) : ℝ :=
+  Real.sqrt ((1-a)/(1+a))
+
+def outerSpeed (a : ℝ) : ℝ :=
+  Real.sqrt ((1+a)/(1-a))
+
+theorem inner_cone
+    (a t r g : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (ht : 0 < t) (hr0 : 0 ≤ r)
+    (hclose : |g-(r^2-t^2)| ≤ a*(r^2+t^2))
+    (hr : r < innerSpeed a*t) :

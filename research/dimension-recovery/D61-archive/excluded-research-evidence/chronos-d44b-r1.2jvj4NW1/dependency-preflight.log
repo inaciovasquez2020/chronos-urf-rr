@@ -1,0 +1,30 @@
+Chronos.DimensionCausalEndpoint.diamond_sandwich.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (U : Set (ℝ × E)) (T : ℝ × E → ℝ → E → Prop) (lo hi : ℝ) (hU : Convex ℝ U) (hp : (0, 0) ∈ U) (hq : (1, 0) ∈ U)
+  (hcontain : Chronos.DimensionCausalEndpoint.speedDiamond lo ⊆ U)
+  (hinner : ∀ z ∈ U, ∀ (t : ℝ) (v : E), 0 < t → ‖v‖ < lo * t → T z t v)
+  (houter : ∀ z ∈ U, ∀ (t : ℝ) (v : E), 0 < t → T z t v → ‖v‖ < hi * t) :
+  Chronos.DimensionCausalEndpoint.speedDiamond lo ⊆ Chronos.DimensionCausalEndpoint.chartDiamond U T ∧
+    Chronos.DimensionCausalEndpoint.chartDiamond U T ⊆ Chronos.DimensionCausalEndpoint.speedDiamond hi
+Chronos.DimensionMetricCone.matrix_tangent_cone_sandwich {n : ℕ}
+  (A : Chronos.DimensionMetricDensity.MetricMatrix (n + 1)) (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+  (hpert :
+    ∀ (v : Chronos.DimensionMetricDensity.Vec (n + 1)),
+      ‖Chronos.DimensionMetricDensity.matrixAction A v - Chronos.DimensionMetricDensity.referenceReflection v‖ ≤
+        a * ‖v‖)
+  (v : Chronos.DimensionMetricDensity.Vec (n + 1)) (ht : 0 < v.ofLp 0) :
+  (Chronos.DimensionMetricCone.spatialRadius v < Chronos.DimensionMetricCone.innerSpeed a * v.ofLp 0 →
+      Chronos.DimensionMetricCone.quadraticForm A v < 0) ∧
+    (Chronos.DimensionMetricCone.quadraticForm A v < 0 →
+      Chronos.DimensionMetricCone.spatialRadius v < Chronos.DimensionMetricCone.outerSpeed a * v.ofLp 0)
+Chronos.DimensionMetricDensity.metric_density_band {d : ℕ} {A : Chronos.DimensionMetricDensity.MetricMatrix d}
+  (hA : Matrix.IsHermitian A) (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+  (hpert :
+    ∀ (v : Chronos.DimensionMetricDensity.Vec d),
+      ‖Chronos.DimensionMetricDensity.matrixAction A v - Chronos.DimensionMetricDensity.referenceReflection v‖ ≤
+        a * ‖v‖) :
+  √((1 - a) ^ d) ≤ Chronos.DimensionMetricDensity.metricDensity A ∧
+    Chronos.DimensionMetricDensity.metricDensity A ≤ √((1 + a) ^ d)
+Chronos.DimensionVolumeRatio.dimension_density_ratio_budget (d : ℕ) (hd : 2 ≤ d) (ρ k a b : ℝ) (hρ : 0 < ρ) (hk : 1 ≤ k)
+  (ha : 0 ≤ a) (hb : 0 ≤ b) (hk2 : k ^ 2 = 1 / ρ ^ (3 * d - 2)) (ha2 : a ^ 2 ≤ 1 / ρ ^ d) (hbnd : b ≤ 1 / ρ ^ (d - 1))
+  (lo hi α β : ENNReal) (hlo0 : lo ≠ 0) (hloT : lo ≠ ⊤) (hD : hi / lo ≤ ENNReal.ofReal a)
+  (hV : β / α ≤ ENNReal.ofReal b) : hi * β / (lo * α) ≤ ENNReal.ofReal k

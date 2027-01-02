@@ -1,0 +1,21 @@
+96:theorem cone_speed_ratio
+97-    (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) :
+98-    innerSpeed a / outerSpeed a =
+99-      (1-a)/(1+a) := by
+100-
+101-  have hp : 0 < 1+a := by linarith
+102-  have hm : 0 < 1-a := by linarith
+103-
+104-  have hout : 0 < outerSpeed a := by
+105-    unfold outerSpeed
+106-    exact Real.sqrt_pos.2 (div_pos hp hm)
+107-
+108-  have hprod : innerSpeed a * outerSpeed a = 1 := by
+109-    unfold innerSpeed outerSpeed
+110-
+111-    rw [← Real.sqrt_mul (div_nonneg hm.le hp.le)]
+112-
+113-    have he :
+114-        (1-a)/(1+a) * ((1+a)/(1-a)) = 1 := by
+115-      field_simp [ne_of_gt hp, ne_of_gt hm]
+116-

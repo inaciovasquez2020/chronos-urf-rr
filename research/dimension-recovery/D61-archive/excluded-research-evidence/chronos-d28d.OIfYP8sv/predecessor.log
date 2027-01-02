@@ -1,0 +1,13 @@
+./DimensionAggregateMoments.lean: OK
+./DimensionContraction.lean: OK
+./DimensionIdentification.lean: OK
+./DimensionMotifExpectations.lean: OK
+./DimensionPhysicalTail.lean: OK
+./DimensionStability.lean: OK
+./DimensionStarBound.lean: OK
+./head-after.txt: OK
+./head-before.txt: OK
+./moment-api.txt: OK
+./status-after.txt: OK
+./status-before.txt: OK
+inspection.log: OK

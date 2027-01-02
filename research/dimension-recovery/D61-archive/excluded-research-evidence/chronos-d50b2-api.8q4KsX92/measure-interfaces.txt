@@ -1,0 +1,1531 @@
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/DimensionPhysicalTail.lean:24
+def law (d : ℕ) : Law :=
+  physicalFiniteLaw (volume : Measure (Spatial d))
+
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/DimensionPhysicalTail.lean:27
+def p (d : ℕ) : ℝ :=
+  expectation (law d) front
+
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/DimensionPhysicalTail.lean:34
+theorem physical_relation
+    (d : ℕ) (hd : 2 ≤ d) :
+    expectation (law d) relCount =
+      6 * R (d : ℝ) := by
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/DimensionPhysicalTail.lean:52
+theorem physical_disjoint
+    (d : ℕ) (hd : 2 ≤ d) :
+    expectation (law d) disjoint =
+      3 * (R (d : ℝ))^2 := by
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/DimensionPhysicalTail.lean:70
+theorem physical_forks
+    (d : ℕ) (hd : 2 ≤ d) :
+    expectation (law d) forks =
+      24 * M (d : ℝ) := by
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/DimensionPhysicalTail.lean:146
+theorem physical_tail_separation
+    (d : ℕ) (hd : 4 ≤ d) :
+    p (d+1) ≤ (41 / 80 : ℝ) * R (d : ℝ) ∧
+    (149 / 210 : ℝ) * R (d : ℝ) ≤ p d := by
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/DimensionStability.lean:24
+theorem physical_relative_separation
+    (d e : ℕ) (hd : 1 ≤ d) (hde : d < e) :
+    (10 / 9 : ℝ) * p e <
+      (8 / 9 : ℝ) * p d := by
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/FinitePushforward.lean:18
+theorem fiber_mass_sum
+    (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (c : Ω → Code) (hc : Measurable c) :
+    (∑ k : Code, μ (c ⁻¹' {k})) = 1 := by
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/FinitePushforward.lean:59
+theorem fiber_real_mass_sum
+    (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (c : Ω → Code) (hc : Measurable c) :
+    (∑ k : Code, (μ (c ⁻¹' {k})).toReal) = 1 := by
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/FinitePushforward.lean:72
+theorem fiber_support
+    (μ : Measure Ω)
+    (c : Ω → Code)
+    (hvalid : ∀ x, valid (decode (c x).val) = true)
+    (k : Code)
+    (hk : (μ (c ⁻¹' {k})).toReal ≠ 0) :
+    valid (decode k.val) = true := by
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/FinitePushforward.lean:94
+def pushforwardLaw
+    (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (c : Ω → Code)
+    (hc : Measurable c)
+    (hvalid : ∀ x, valid (decode (c x).val) = true) :
+    Law where
+  weight := fun k => (μ (c ⁻¹' {k})).toReal
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/FinitePushforward.lean:105
+theorem pushforwardLaw_weight
+    (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (c : Ω → Code)
+    (hc : Measurable c)
+    (hvalid : ∀ x, valid (decode (c x).val) = true)
+    (k : Code) :
+    (pushforwardLaw μ c hc hvalid).weight k =
+      (μ (c ⁻¹' {k})).toReal := rfl
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/PhysicalFourEvent.lean:156
+def sampleLaw (μ : Measure E) :
+    Measure (Sample E) :=
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/PhysicalFourEvent.lean:161
+theorem sampleLaw_probability
+    (μ : Measure E) [μ.IsAddHaarMeasure] :
+    IsProbabilityMeasure (sampleLaw μ) := by
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/PhysicalFourEvent.lean:171
+def physicalFiniteLaw
+    (μ : Measure E) [μ.IsAddHaarMeasure] :
+    Law := by
+
+/Volumes/ResearchSSD/Research/chronos-d14e.o035BymV/candidate/lean/PhysicalFourEvent.lean:182
+theorem physicalFiniteLaw_weight
+    (μ : Measure E) [μ.IsAddHaarMeasure]
+    (k : Code) :
+    (physicalFiniteLaw μ).weight k =
+      ((sampleLaw μ)
+        (physicalCode ⁻¹' {k})).toReal := rfl
+
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionScoreTransfer.lean:32
+theorem front_bounds (k : Code) :
+    0 ≤ front k ∧ front k ≤ 1 := by
+
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionScoreTransfer.lean:46
+theorem finite_score_integrable
+    {Ω : Type*} [MeasurableSpace Ω]
+    (m : Measure Ω) [IsFiniteMeasure m]
+    (c : Ω → Code) (hc : Measurable c) :
+    Integrable (fun x => front (c x)) m := by
+
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionScoreTransfer.lean:57
+theorem real_union_le
+    {Ω : Type*} [MeasurableSpace Ω]
+    (m : Measure Ω) [IsFiniteMeasure m]
+    (A B : Set Ω) :
+    (m (A ∪ B)).toReal ≤ (m A).toReal + (m B).toReal := by
+
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionScoreTransfer.lean:104
+theorem liftPair_mass
+    (ν : Measure (ℝ × E)) [IsProbabilityMeasure ν]
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S)
+    (i j : Fin 4) (hij : i ≠ j) :
+    (Measure.pi (fun _ : Fin 4 => ν)) (liftPair S i j) =
+      (ν.prod ν) S := by
+
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionScoreTransfer.lean:114
+theorem badSet_mass
+    (ν : Measure (ℝ × E)) [IsProbabilityMeasure ν]
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S) :
+    ((Measure.pi (fun _ : Fin 4 => ν)) (badSet S)).toReal ≤
+      6 * ((ν.prod ν) S).toReal := by
+
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionScoreTransfer.lean:155
+theorem pointwise_score_transfer
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (r : Sample E → Rel)
+    (hgap : ∀ x (i j : Fin 4), i < j →
+      (x i,x j) ∉ S →
+      directedDigit (r x) i.val j.val =
+        directedDigit (physicalRel x) i.val j.val)
+    (x : Sample E) :
+    |front (encode (r x)) - front (physicalCode x)| ≤
+      (badSet S).indicator (fun _ : Sample E => (1 : ℝ)) x := by
+
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionScoreTransfer.lean:190
+theorem score_stability
+    (ν : Measure (ℝ × E)) [IsProbabilityMeasure ν]
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S)
+    (r : Sample E → Rel)
+    (hr : Measurable (fun x => encode (r x)))
+    (hgap : ∀ x (i j : Fin 4), i < j →
+      (x i,x j) ∉ S →
+      directedDigit (r x) i.val j.val =
+        directedDigit (physicalRel x) i.val j.val) :
+    |(∫ x : Sample E, front (encode (r x))
+        ∂Measure.pi (fun _ : Fin 4 => ν)) -
+      (∫ x : Sample E, front (physicalCode x)
+        ∂Measure.pi (fun _ : Fin 4 => ν))| ≤
+        6 * ((ν.prod ν) S).toReal := by
+
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionScoreTransfer.lean:240
+theorem physical_score_stability
+    (μ : Measure E) [μ.IsAddHaarMeasure]
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S)
+    (r : Sample E → Rel)
+    (hr : Measurable (fun x => encode (r x)))
+    (hgap : ∀ x (i j : Fin 4), i < j →
+      (x i,x j) ∉ S →
+      directedDigit (r x) i.val j.val =
+        directedDigit (physicalRel x) i.val j.val) :
+    |(∫ x : Sample E, front (encode (r x)) ∂sampleLaw μ) -
+        expectation (physicalFiniteLaw μ) front| ≤
+      6 * (((eventLaw μ).prod (eventLaw μ)) S).toReal := by
+
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionTwoSidedShell.lean:29
+theorem general_strict_contraction
+    (τ : Measure (ℝ × ℝ)) (c ρ : ℝ)
+    (h₀ : 0 ≤ ρ) (h₁ : ρ ≤ 1) :
+    ENNReal.ofReal (ρ ^ Module.finrank ℝ E) *
+      (τ.prod (μ.prod μ)) (strictRegion c) ≤
+        (τ.prod (μ.prod μ)) (strictRegion (ρ*c)) := by
+
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionTwoSidedShell.lean:159
+theorem physical_shell_R
+    (n : ℕ) (hdim : Module.finrank ℝ E = n+1)
+    (ρ : ℝ) (h₀ : 0 ≤ ρ) (h₁ : ρ ≤ 1) :
+    (((eventLaw μ).prod (eventLaw μ))
+      (pairTest 1 \ pairTest ρ)).toReal ≤
+        (1 - ρ ^ (n+1)) * R ((n+2 : ℕ) : ℝ) := by
+
+/Volumes/ResearchSSD/Research/chronos-d40.qEOVMurZ/DimensionTwoSidedShell.lean:180
+theorem expanded_shell
+    (ρ : ℝ) (h₀ : 0 < ρ) (h₁ : ρ ≤ 1) :
+    (((eventLaw μ).prod (eventLaw μ))
+      (pairTest ρ⁻¹ \ pairTest 1)).toReal ≤
+        ((1 - ρ ^ Module.finrank ℝ E) /
+          ρ ^ Module.finrank ℝ E) *
+        (((eventLaw μ).prod (eventLaw μ)) (pairTest 1)).toReal := by
+
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransfer.lean:32
+theorem front_bounds (k : Code) :
+    0 ≤ front k ∧ front k ≤ 1 := by
+
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransfer.lean:46
+theorem finite_score_integrable
+    {Ω : Type*} [MeasurableSpace Ω]
+    (m : Measure Ω) [IsFiniteMeasure m]
+    (c : Ω → Code) (hc : Measurable c) :
+    Integrable (fun x => front (c x)) m := by
+
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransfer.lean:58
+theorem real_union_le
+    {Ω : Type*} [MeasurableSpace Ω]
+    (m : Measure Ω) [IsFiniteMeasure m]
+    (A B : Set Ω) :
+    (m (A ∪ B)).toReal ≤ (m A).toReal + (m B).toReal := by
+
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransfer.lean:105
+theorem liftPair_mass
+    (ν : Measure (ℝ × E)) [IsProbabilityMeasure ν]
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S)
+    (i j : Fin 4) (hij : i ≠ j) :
+    (Measure.pi (fun _ : Fin 4 => ν)) (liftPair S i j) =
+      (ν.prod ν) S := by
+
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransfer.lean:115
+theorem badSet_mass
+    (ν : Measure (ℝ × E)) [IsProbabilityMeasure ν]
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S) :
+    ((Measure.pi (fun _ : Fin 4 => ν)) (badSet S)).toReal ≤
+      6 * ((ν.prod ν) S).toReal := by
+
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransfer.lean:156
+theorem pointwise_score_transfer
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (r : Sample E → Rel)
+    (hgap : ∀ x (i j : Fin 4), i < j →
+      (x i,x j) ∉ S →
+      directedDigit (r x) i.val j.val =
+        directedDigit (physicalRel x) i.val j.val)
+    (x : Sample E) :
+    |front (encode (r x)) - front (physicalCode x)| ≤
+      (badSet S).indicator (fun _ : Sample E => (1 : ℝ)) x := by
+
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransfer.lean:203
+theorem score_stability
+    (ν : Measure (ℝ × E)) [IsProbabilityMeasure ν]
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S)
+    (r : Sample E → Rel)
+    (hr : Measurable (fun x => encode (r x)))
+    (hgap : ∀ x (i j : Fin 4), i < j →
+      (x i,x j) ∉ S →
+      directedDigit (r x) i.val j.val =
+        directedDigit (physicalRel x) i.val j.val) :
+    |(∫ x : Sample E, front (encode (r x))
+        ∂Measure.pi (fun _ : Fin 4 => ν)) -
+      (∫ x : Sample E, front (physicalCode x)
+        ∂Measure.pi (fun _ : Fin 4 => ν))| ≤
+        6 * ((ν.prod ν) S).toReal := by
+
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransfer.lean:253
+theorem physical_score_stability
+    (μ : Measure E) [μ.IsAddHaarMeasure]
+    (S : Set ((ℝ × E) × (ℝ × E)))
+    (hS : MeasurableSet S)
+    (r : Sample E → Rel)
+    (hr : Measurable (fun x => encode (r x)))
+    (hgap : ∀ x (i j : Fin 4), i < j →
+      (x i,x j) ∉ S →
+      directedDigit (r x) i.val j.val =
+        directedDigit (physicalRel x) i.val j.val) :
+    |(∫ x : Sample E, front (encode (r x)) ∂sampleLaw μ) -
+        expectation (physicalFiniteLaw μ) front| ≤
+      6 * (((eventLaw μ).prod (eventLaw μ)) S).toReal := by
+
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransferPrefix.lean:32
+theorem front_bounds (k : Code) :
+    0 ≤ front k ∧ front k ≤ 1 := by
+
+/Volumes/ResearchSSD/Research/chronos-d40b-r1.QI42ol2C/DimensionScoreTransferPrefix.lean:46
+theorem finite_score_integrable
+    {Ω : Type*} [MeasurableSpace Ω]
+    (m : Measure Ω) [IsFiniteMeasure m]
+    (c : Ω → Code) (hc : Measurable c) :
+    Integrable (fun x => front (c x)) m := by
+
+/Volumes/ResearchSSD/Research/chronos-d41.TMU6jLL1/DimensionMeasureDominance.lean:14
+abbrev FourLaw (ν : Measure X) :
+    Measure (Fin 4 → X) :=
+
+/Volumes/ResearchSSD/Research/chronos-d41.TMU6jLL1/DimensionMeasureDominance.lean:29
+theorem product_mono_local
+    (ν η : Measure X)
+    [SFinite ν] [SFinite η]
+    (h : ν ≤ η) :
+    ν.prod ν ≤ η.prod η := by
+
+/Volumes/ResearchSSD/Research/chronos-d41.TMU6jLL1/DimensionMeasureDominance.lean:39
+theorem pair_domination
+    (ν η : Measure X)
+    [IsProbabilityMeasure ν]
+    [IsProbabilityMeasure η]
+    (c : ℝ≥0∞)
+    (h : ν ≤ c • η) :
+    ν.prod ν ≤ c ^ 2 • (η.prod η) := by
+
+/Volumes/ResearchSSD/Research/chronos-d41.TMU6jLL1/DimensionMeasureDominance.lean:76
+theorem four_pushforward
+    (ν : Measure X) [IsProbabilityMeasure ν] :
+    Measure.map unpack4
+        ((ν.prod ν).prod (ν.prod ν)) =
+      FourLaw ν := by
+
+/Volumes/ResearchSSD/Research/chronos-d41.TMU6jLL1/DimensionMeasureDominance.lean:96
+theorem four_domination
+    (ν η : Measure X)
+    [IsProbabilityMeasure ν]
+    [IsProbabilityMeasure η]
+    (c : ℝ≥0∞)
+    (h : ν ≤ c • η) :
+    FourLaw ν ≤ c ^ 4 • FourLaw η := by
+
+/Volumes/ResearchSSD/Research/chronos-d41.TMU6jLL1/DimensionMeasureDominance.lean:114
+theorem pair_real_domination
+    (ν η : Measure X)
+    [IsProbabilityMeasure ν]
+    [IsProbabilityMeasure η]
+    (k : ℝ) (hk : 0 ≤ k)
+    (h : ν ≤ ENNReal.ofReal k • η)
+    (S : Set (X × X)) :
+    ((ν.prod ν) S).toReal ≤
+      k ^ 2 * ((η.prod η) S).toReal := by
+
+/Volumes/ResearchSSD/Research/chronos-d41.TMU6jLL1/DimensionMeasureDominance.lean:138
+theorem four_integral_domination
+    (ν η : Measure X)
+    [IsProbabilityMeasure ν]
+    [IsProbabilityMeasure η]
+    (k : ℝ) (hk : 0 ≤ k)
+    (h : ν ≤ ENNReal.ofReal k • η)
+    (f : (Fin 4 → X) → ℝ)
+    (hf : Measurable f)
+    (h0 : ∀ x, 0 ≤ f x)
+    (h1 : ∀ x, f x ≤ 1) :
+    (∫ x, f x ∂FourLaw ν) ≤
+      k ^ 4 * (∫ x, f x ∂FourLaw η) := by
+
+/Volumes/ResearchSSD/Research/chronos-d41a-r1.wExDNMqL/DimensionMeasureDominance.lean:14
+abbrev FourLaw (ν : Measure X) :
+    Measure (Fin 4 → X) :=
+
+/Volumes/ResearchSSD/Research/chronos-d41a-r1.wExDNMqL/DimensionMeasureDominance.lean:29
+theorem product_mono_local
+    (ν η : Measure X)
+    [SFinite ν] [SFinite η]
+    (h : ν ≤ η) :
+    ν.prod ν ≤ η.prod η := by
+
+/Volumes/ResearchSSD/Research/chronos-d41a-r1.wExDNMqL/DimensionMeasureDominance.lean:39
+theorem pair_domination
+    (ν η : Measure X)
+    [IsProbabilityMeasure ν]
+    [IsProbabilityMeasure η]
+    (c : ℝ≥0∞)
+    (h : ν ≤ c • η) :
+    ν.prod ν ≤ c ^ 2 • (η.prod η) := by
+
+/Volumes/ResearchSSD/Research/chronos-d41a-r1.wExDNMqL/DimensionMeasureDominance.lean:76
+theorem four_pushforward
+    (ν : Measure X) [IsProbabilityMeasure ν] :
+    Measure.map unpack4
+        ((ν.prod ν).prod (ν.prod ν)) =
+      FourLaw ν := by
+
+/Volumes/ResearchSSD/Research/chronos-d41a-r1.wExDNMqL/DimensionMeasureDominance.lean:96
+theorem four_domination
+    (ν η : Measure X)
+    [IsProbabilityMeasure ν]
+    [IsProbabilityMeasure η]
+    (c : ℝ≥0∞)
+    (h : ν ≤ c • η) :
+    FourLaw ν ≤ c ^ 4 • FourLaw η := by
+
+/Volumes/ResearchSSD/Research/chronos-d41a-r1.wExDNMqL/DimensionMeasureDominance.lean:114
+theorem pair_real_domination
+    (ν η : Measure X)
+    [IsProbabilityMeasure ν]
+    [IsProbabilityMeasure η]
+    (k : ℝ) (hk : 0 ≤ k)
+    (h : ν ≤ ENNReal.ofReal k • η)
+    (S : Set (X × X)) :
+    ((ν.prod ν) S).toReal ≤
+      k ^ 2 * ((η.prod η) S).toReal := by
+
+/Volumes/ResearchSSD/Research/chronos-d41a-r1.wExDNMqL/DimensionMeasureDominance.lean:138
+theorem four_integral_domination
+    (ν η : Measure X)
+    [IsProbabilityMeasure ν]
+    [IsProbabilityMeasure η]
+    (k : ℝ) (hk : 0 ≤ k)
+    (h : ν ≤ ENNReal.ofReal k • η)
+    (f : (Fin 4 → X) → ℝ)
+    (hf : Measurable f)
+    (h0 : ∀ x, 0 ≤ f x)
+    (h1 : ∀ x, f x ≤ 1) :
+    (∫ x, f x ∂FourLaw ν) ≤
+      k ^ 4 * (∫ x, f x ∂FourLaw η) := by
+
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:15
+def normalizeMeasure (m : Measure X) : Measure X :=
+  (m Set.univ)⁻¹ • m
+
+
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:18
+theorem smul_measure_mono_local
+    (a b : ℝ≥0∞) (μ ν : Measure X)
+    (hab : a ≤ b) (hm : μ ≤ ν) :
+    a • μ ≤ b • ν := by
+
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:27
+theorem normalize_probability
+    (m : Measure X)
+    (h0 : m Set.univ ≠ 0)
+    (ht : m Set.univ ≠ ⊤) :
+    IsProbabilityMeasure (normalizeMeasure m) := by
+
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:36
+theorem restore_normalization
+    (m : Measure X)
+    (h0 : m Set.univ ≠ 0)
+    (ht : m Set.univ ≠ ⊤) :
+    m Set.univ • normalizeMeasure m = m := by
+
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:44
+theorem normalized_sandwich
+    (m a b : Measure X)
+    [IsProbabilityMeasure a]
+    [IsProbabilityMeasure b]
+    (L U : ℝ≥0∞)
+    (hL : L ≠ 0)
+    (hU : U ≠ ⊤)
+    (hlo : L • a ≤ m)
+    (hhi : m ≤ U • b) :
+    m Set.univ ≠ 0 ∧
+    m Set.univ ≠ ⊤ ∧
+    normalizeMeasure m ≤ (U/L) • b ∧
+    a ≤ (U/L) • normalizeMeasure m := by
+
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:126
+def rawVolume
+    (μ : Measure X) (C : Set X)
+    (J : X → ℝ≥0∞) : Measure X :=
+
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:131
+def volumeRatio
+    (μ : Measure X) (A B : Set X)
+    (lo hi : ℝ≥0∞) : ℝ≥0∞ :=
+
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:137
+theorem raw_density_sandwich
+    (μ : Measure X)
+    (A C B : Set X)
+    (hAC : A ⊆ C)
+    (hCB : C ⊆ B)
+    (J : X → ℝ≥0∞)
+    (lo hi : ℝ≥0∞)
+    (hJlo :
+      (fun _ : X => lo) ≤ᵐ[μ.restrict C] J)
+    (hJhi :
+      J ≤ᵐ[μ.restrict C] (fun _ : X => hi)) :
+    lo • μ.restrict A ≤ rawVolume μ C J ∧
+    rawVolume μ C J ≤ hi • μ.restrict B := by
+
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:171
+theorem normalized_density_sandwich
+    (μ : Measure X)
+    (A C B : Set X)
+    (hAC : A ⊆ C)
+    (hCB : C ⊆ B)
+    (J : X → ℝ≥0∞)
+    (lo hi : ℝ≥0∞)
+    (hlo0 : lo ≠ 0)
+    (hhiT : hi ≠ ⊤)
+    (hA0 : (μ.restrict A) Set.univ ≠ 0)
+    (hBT : (μ.restrict B) Set.univ ≠ ⊤)
+    (hJlo :
+      (fun _ : X => lo) ≤ᵐ[μ.restrict C] J)
+    (hJhi :
+      J ≤ᵐ[μ.restrict C] (fun _ : X => hi)) :
+    (rawVolume μ C J) Set.univ ≠ 0 ∧
+    (rawVolume μ C J) Set.univ ≠ ⊤ ∧
+    normalizeMeasure (rawVolume μ C J) ≤
+      volumeRatio μ A B lo hi •
+        normalizeMeasure (μ.restrict B) ∧
+    normalizeMeasure (μ.restrict A) ≤
+      volumeRatio μ A B lo hi •
+        normalizeMeasure (rawVolume μ C J) := by
+
+/Volumes/ResearchSSD/Research/chronos-d42.7rQeeh4o/DimensionNormalizedVolume.lean:241
+theorem chart_measure_domination
+    (μ : Measure X)
+    (A C B : Set X)
+    (hAC : A ⊆ C)
+    (hCB : C ⊆ B)
+    (J : X → ℝ≥0∞)
+    (lo hi : ℝ≥0∞)
+    (hlo0 : lo ≠ 0)
+    (hhiT : hi ≠ ⊤)
+    (hA0 : (μ.restrict A) Set.univ ≠ 0)
+    (hBT : (μ.restrict B) Set.univ ≠ ⊤)
+    (hJlo :
+      (fun _ : X => lo) ≤ᵐ[μ.restrict C] J)
+    (hJhi :
+      J ≤ᵐ[μ.restrict C] (fun _ : X => hi))
+    (φplus φminus : X → Y)
+    (hφplus : Measurable φplus)
+    (hφminus : Measurable φminus)
+    (η : Measure Y)
+    (houter :
+      Measure.map φplus
+        (normalizeMeasure (μ.restrict B)) = η)
+    (hinner :
+      Measure.map φminus
+        (normalizeMeasure (μ.restrict A)) = η)
+    (k : ℝ)
+    (hK : volumeRatio μ A B lo hi ≤ ENNReal.ofReal k) :
+    IsProbabilityMeasure
+      (Measure.map φplus
+        (normalizeMeasure (rawVolume μ C J))) ∧
+    IsProbabilityMeasure
+      (Measure.map φminus
+        (normalizeMeasure (rawVolume μ C J))) ∧
+    Measure.map φplus
+      (normalizeMeasure (rawVolume μ C J)) ≤
+
+/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3/DimensionNormalizedVolume.lean:15
+def normalizeMeasure (m : Measure X) : Measure X :=
+  (m Set.univ)⁻¹ • m
+
+
+/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3/DimensionNormalizedVolume.lean:18
+theorem smul_measure_mono_local
+    (a b : ℝ≥0∞) (μ ν : Measure X)
+    (hab : a ≤ b) (hm : μ ≤ ν) :
+    a • μ ≤ b • ν := by
+
+/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3/DimensionNormalizedVolume.lean:27
+theorem normalize_probability
+    (m : Measure X)
+    (h0 : m Set.univ ≠ 0)
+    (ht : m Set.univ ≠ ⊤) :
+    IsProbabilityMeasure (normalizeMeasure m) := by
+
+/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3/DimensionNormalizedVolume.lean:36
+theorem restore_normalization
+    (m : Measure X)
+    (h0 : m Set.univ ≠ 0)
+    (ht : m Set.univ ≠ ⊤) :
+    m Set.univ • normalizeMeasure m = m := by
+
+/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3/DimensionNormalizedVolume.lean:44
+theorem normalized_sandwich
+    (m a b : Measure X)
+    [IsProbabilityMeasure a]
+    [IsProbabilityMeasure b]
+    (L U : ℝ≥0∞)
+    (hL : L ≠ 0)
+    (hU : U ≠ ⊤)
+    (hlo : L • a ≤ m)
+    (hhi : m ≤ U • b) :
+    m Set.univ ≠ 0 ∧
+    m Set.univ ≠ ⊤ ∧
+    normalizeMeasure m ≤ (U/L) • b ∧
+    a ≤ (U/L) • normalizeMeasure m := by
+
+/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3/DimensionNormalizedVolume.lean:132
+def rawVolume
+    (μ : Measure X) (C : Set X)
+    (J : X → ℝ≥0∞) : Measure X :=
+
+/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3/DimensionNormalizedVolume.lean:137
+def volumeRatio
+    (μ : Measure X) (A B : Set X)
+    (lo hi : ℝ≥0∞) : ℝ≥0∞ :=
+
+/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3/DimensionNormalizedVolume.lean:143
+theorem raw_density_sandwich
+    (μ : Measure X)
+    (A C B : Set X)
+    (hAC : A ⊆ C)
+    (hCB : C ⊆ B)
+    (J : X → ℝ≥0∞)
+    (lo hi : ℝ≥0∞)
+    (hJlo :
+      (fun _ : X => lo) ≤ᵐ[μ.restrict C] J)
+    (hJhi :
+      J ≤ᵐ[μ.restrict C] (fun _ : X => hi)) :
+    lo • μ.restrict A ≤ rawVolume μ C J ∧
+    rawVolume μ C J ≤ hi • μ.restrict B := by
+
+/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3/DimensionNormalizedVolume.lean:177
+theorem normalized_density_sandwich
+    (μ : Measure X)
+    (A C B : Set X)
+    (hAC : A ⊆ C)
+    (hCB : C ⊆ B)
+    (J : X → ℝ≥0∞)
+    (lo hi : ℝ≥0∞)
+    (hlo0 : lo ≠ 0)
+    (hhiT : hi ≠ ⊤)
+    (hA0 : (μ.restrict A) Set.univ ≠ 0)
+    (hBT : (μ.restrict B) Set.univ ≠ ⊤)
+    (hJlo :
+      (fun _ : X => lo) ≤ᵐ[μ.restrict C] J)
+    (hJhi :
+      J ≤ᵐ[μ.restrict C] (fun _ : X => hi)) :
+    (rawVolume μ C J) Set.univ ≠ 0 ∧
+    (rawVolume μ C J) Set.univ ≠ ⊤ ∧
+    normalizeMeasure (rawVolume μ C J) ≤
+      volumeRatio μ A B lo hi •
+        normalizeMeasure (μ.restrict B) ∧
+    normalizeMeasure (μ.restrict A) ≤
+      volumeRatio μ A B lo hi •
+        normalizeMeasure (rawVolume μ C J) := by
+
+/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3/DimensionNormalizedVolume.lean:247
+theorem chart_measure_domination
+    (μ : Measure X)
+    (A C B : Set X)
+    (hAC : A ⊆ C)
+    (hCB : C ⊆ B)
+    (J : X → ℝ≥0∞)
+    (lo hi : ℝ≥0∞)
+    (hlo0 : lo ≠ 0)
+    (hhiT : hi ≠ ⊤)
+    (hA0 : (μ.restrict A) Set.univ ≠ 0)
+    (hBT : (μ.restrict B) Set.univ ≠ ⊤)
+    (hJlo :
+      (fun _ : X => lo) ≤ᵐ[μ.restrict C] J)
+    (hJhi :
+      J ≤ᵐ[μ.restrict C] (fun _ : X => hi))
+    (φplus φminus : X → Y)
+    (hφplus : Measurable φplus)
+    (hφminus : Measurable φminus)
+    (η : Measure Y)
+    (houter :
+      Measure.map φplus
+        (normalizeMeasure (μ.restrict B)) = η)
+    (hinner :
+      Measure.map φminus
+        (normalizeMeasure (μ.restrict A)) = η)
+    (k : ℝ)
+    (hK : volumeRatio μ A B lo hi ≤ ENNReal.ofReal k) :
+    IsProbabilityMeasure
+      (Measure.map φplus
+        (normalizeMeasure (rawVolume μ C J))) ∧
+    IsProbabilityMeasure
+      (Measure.map φminus
+        (normalizeMeasure (rawVolume μ C J))) ∧
+    Measure.map φplus
+      (normalizeMeasure (rawVolume μ C J)) ≤
+
+/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3/DimensionNormalizedVolumePrefix.lean:15
+def normalizeMeasure (m : Measure X) : Measure X :=
+  (m Set.univ)⁻¹ • m
+
+
+
+/Volumes/ResearchSSD/Research/chronos-d42a-r1.P09izzh3/DimensionNormalizedVolumePrefix.lean:19
+theorem upper_mass_rewrite
+    (m b : Measure X)
+    [IsProbabilityMeasure b]
+    (U : ℝ≥0∞)
+    (hhi : m ≤ U • b) :
+    m Set.univ ≤ U := by
+
+/Volumes/ResearchSSD/Research/chronos-d42b.4Hf7zdLv/DimensionVolumeRatio.lean:11
+theorem factor_ratio_bound
+    (lo hi α β : ℝ≥0∞)
+    (hlo0 : lo ≠ 0)
+    (hloT : lo ≠ ⊤)
+    (a b : ℝ)
+    (ha : 0 ≤ a)
+    (hD : hi/lo ≤ ENNReal.ofReal a)
+    (hV : β/α ≤ ENNReal.ofReal b) :
+    (hi*β)/(lo*α) ≤ ENNReal.ofReal (a*b) := by
+
+/Volumes/ResearchSSD/Research/chronos-d42b.4Hf7zdLv/DimensionVolumeRatio.lean:27
+theorem geometric_ratio_cap
+    (d : ℕ) (hd : 2 ≤ d)
+    (ρ k a b : ℝ)
+    (hρ : 0 < ρ)
+    (hk : 1 ≤ k)
+    (ha : 0 ≤ a)
+    (hb : 0 ≤ b)
+    (hk2 : k^2 = 1/ρ^(3*d-2))
+    (ha2 : a^2 ≤ 1/ρ^d)
+    (hbnd : b ≤ 1/ρ^(d-1)) :
+    a*b ≤ k := by
+
+/Volumes/ResearchSSD/Research/chronos-d42b.4Hf7zdLv/DimensionVolumeRatio.lean:77
+theorem dimension_density_ratio_budget
+    (d : ℕ) (hd : 2 ≤ d)
+    (ρ k a b : ℝ)
+    (hρ : 0 < ρ)
+    (hk : 1 ≤ k)
+    (ha : 0 ≤ a)
+    (hb : 0 ≤ b)
+    (hk2 : k^2 = 1/ρ^(3*d-2))
+    (ha2 : a^2 ≤ 1/ρ^d)
+    (hbnd : b ≤ 1/ρ^(d-1))
+    (lo hi α β : ℝ≥0∞)
+    (hlo0 : lo ≠ 0)
+    (hloT : lo ≠ ⊤)
+    (hD : hi/lo ≤ ENNReal.ofReal a)
+    (hV : β/α ≤ ENNReal.ofReal b) :
+    (hi*β)/(lo*α) ≤ ENNReal.ofReal k := by
+
+/Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricDensity.lean:151
+def metricDensity {d : ℕ}
+    (A : MetricMatrix d) : ℝ :=
+
+/Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricDensity.lean:155
+theorem metric_density_band
+    {d : ℕ} {A : MetricMatrix d}
+    (hA : A.IsHermitian)
+    (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+    (hpert : ∀ v : Vec d,
+      ‖matrixAction A v - referenceReflection v‖ ≤
+        a * ‖v‖) :
+    Real.sqrt ((1-a)^d) ≤ metricDensity A ∧
+    metricDensity A ≤ Real.sqrt ((1+a)^d) := by
+
+/Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricDensity.lean:170
+theorem exact_density_ratio
+    (d : ℕ) (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1) :
+    (Real.sqrt ((1+a)^d) /
+      Real.sqrt ((1-a)^d))^2 =
+      1/(((1-a)/(1+a))^d) := by
+
+/Volumes/ResearchSSD/Research/chronos-d43.WAlDsdYV/DimensionMetricDensity.lean:185
+theorem metric_density_field_bounds
+    {X : Type*} [MeasurableSpace X]
+    (μ : Measure X)
+    (C : Set X)
+    (d : ℕ)
+    (G : X → MetricMatrix d)
+    (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+    (hSymm : ∀ x, (G x).IsHermitian)
+    (hpert : ∀ x (v : Vec d),
+      ‖matrixAction (G x) v -
+        referenceReflection v‖ ≤ a*‖v‖) :
+    (fun _ : X =>
+      ENNReal.ofReal (Real.sqrt ((1-a)^d)))
+        ≤ᵐ[μ.restrict C]
+      (fun x => ENNReal.ofReal (metricDensity (G x)))
+    ∧
+    (fun x => ENNReal.ofReal (metricDensity (G x)))
+        ≤ᵐ[μ.restrict C]
+      (fun _ : X =>
+        ENNReal.ofReal (Real.sqrt ((1+a)^d))) := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r1.a5PfdPpP/DimensionReferenceDilation.lean:17
+def spatialDilation (c : ℝ) (z : ℝ × E) : ℝ × E :=
+  (z.1, c • z.2)
+
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r1.a5PfdPpP/DimensionReferenceDilation.lean:20
+theorem dilation_membership
+    (c : ℝ) (hc : 0 < c) (z : ℝ × E) :
+    spatialDilation c z ∈ speedDiamond c ↔
+      z ∈ speedDiamond 1 := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r1.a5PfdPpP/DimensionReferenceDilation.lean:41
+theorem dilation_inverse
+    (c : ℝ) (hc : c ≠ 0) (z : ℝ × E) :
+    spatialDilation c (spatialDilation c⁻¹ z) = z := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r1.a5PfdPpP/DimensionReferenceDilation.lean:49
+theorem dilation_image
+    (c : ℝ) (hc : 0 < c) :
+    spatialDilation c '' (speedDiamond 1 : Set (ℝ × E)) =
+      speedDiamond c := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r1.a5PfdPpP/DimensionReferenceDilation.lean:96
+def dilationLinear (c : ℝ) :
+    (ℝ × E) →ₗ[ℝ] (ℝ × E) :=
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r1.a5PfdPpP/DimensionReferenceDilation.lean:101
+theorem dilationLinear_apply
+    (c : ℝ) (z : ℝ × E) :
+    dilationLinear c z = spatialDilation c z := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r1.a5PfdPpP/DimensionReferenceDilation.lean:106
+theorem dilation_det
+    [FiniteDimensional ℝ E] (c : ℝ) :
+    LinearMap.det (dilationLinear (E := E) c) =
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r2.98KZJZnd/DimensionReferenceDilation.lean:17
+def spatialDilation (c : ℝ) (z : ℝ × E) : ℝ × E :=
+  (z.1, c • z.2)
+
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r2.98KZJZnd/DimensionReferenceDilation.lean:20
+theorem dilation_membership
+    (c : ℝ) (hc : 0 < c) (z : ℝ × E) :
+    spatialDilation c z ∈ speedDiamond c ↔
+      z ∈ speedDiamond 1 := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r2.98KZJZnd/DimensionReferenceDilation.lean:41
+theorem dilation_inverse
+    (c : ℝ) (hc : c ≠ 0) (z : ℝ × E) :
+    spatialDilation c (spatialDilation c⁻¹ z) = z := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r2.98KZJZnd/DimensionReferenceDilation.lean:49
+theorem dilation_image
+    (c : ℝ) (hc : 0 < c) :
+    spatialDilation c '' (speedDiamond 1 : Set (ℝ × E)) =
+      speedDiamond c := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r2.98KZJZnd/DimensionReferenceDilation.lean:96
+def dilationLinear (c : ℝ) :
+    (ℝ × E) →ₗ[ℝ] (ℝ × E) :=
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r2.98KZJZnd/DimensionReferenceDilation.lean:101
+theorem dilationLinear_apply
+    (c : ℝ) (z : ℝ × E) :
+    dilationLinear c z = spatialDilation c z := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b-r2.98KZJZnd/DimensionReferenceDilation.lean:106
+theorem dilation_det
+    [FiniteDimensional ℝ E] (c : ℝ) :
+    LinearMap.det (dilationLinear (E := E) c) =
+
+/Volumes/ResearchSSD/Research/chronos-d45b.fSMI3Mle/DimensionReferenceDilation.lean:17
+def spatialDilation (c : ℝ) (z : ℝ × E) : ℝ × E :=
+  (z.1, c • z.2)
+
+
+/Volumes/ResearchSSD/Research/chronos-d45b.fSMI3Mle/DimensionReferenceDilation.lean:20
+theorem dilation_membership
+    (c : ℝ) (hc : 0 < c) (z : ℝ × E) :
+    spatialDilation c z ∈ speedDiamond c ↔
+      z ∈ speedDiamond 1 := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b.fSMI3Mle/DimensionReferenceDilation.lean:29
+theorem dilation_inverse
+    (c : ℝ) (hc : c ≠ 0) (z : ℝ × E) :
+    spatialDilation c (spatialDilation c⁻¹ z) = z := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b.fSMI3Mle/DimensionReferenceDilation.lean:37
+theorem dilation_image
+    (c : ℝ) (hc : 0 < c) :
+    spatialDilation c '' (speedDiamond 1 : Set (ℝ × E)) =
+      speedDiamond c := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b.fSMI3Mle/DimensionReferenceDilation.lean:84
+def dilationLinear (c : ℝ) :
+    (ℝ × E) →ₗ[ℝ] (ℝ × E) :=
+
+/Volumes/ResearchSSD/Research/chronos-d45b.fSMI3Mle/DimensionReferenceDilation.lean:89
+theorem dilationLinear_apply
+    (c : ℝ) (z : ℝ × E) :
+    dilationLinear c z = spatialDilation c z := by
+
+/Volumes/ResearchSSD/Research/chronos-d45b.fSMI3Mle/DimensionReferenceDilation.lean:94
+theorem dilation_det
+    [FiniteDimensional ℝ E] (c : ℝ) :
+    LinearMap.det (dilationLinear (E := E) c) =
+
+/Volumes/ResearchSSD/Research/chronos-d45c-r1.ptef2Yv5/DimensionReferenceVolume.lean:21
+theorem inverse_preimage
+    (c : ℝ) (hc : 0 < c) :
+    (dilationLinear (E := E) c⁻¹) ⁻¹'
+
+/Volumes/ResearchSSD/Research/chronos-d45c-r1.ptef2Yv5/DimensionReferenceVolume.lean:36
+theorem inverse_det_ne_zero
+    [FiniteDimensional ℝ E]
+    (c : ℝ) (hc : 0 < c) :
+    LinearMap.det (dilationLinear (E := E) c⁻¹) ≠ 0 := by
+
+/Volumes/ResearchSSD/Research/chronos-d45c-r1.ptef2Yv5/DimensionReferenceVolume.lean:43
+theorem inverse_det_factor
+    [FiniteDimensional ℝ E]
+    (c : ℝ) (hc : 0 < c) :
+    |(LinearMap.det
+      (dilationLinear (E := E) c⁻¹))⁻¹| =
+
+/Volumes/ResearchSSD/Research/chronos-d45c-r1.ptef2Yv5/DimensionReferenceVolume.lean:61
+theorem exact_reference_volume
+    (μ : Measure (ℝ × E)) [IsAddHaarMeasure μ]
+    (c : ℝ) (hc : 0 < c) :
+    μ (speedDiamond c) =
+      ENNReal.ofReal (c ^ Module.finrank ℝ E) *
+        μ (speedDiamond 1) := by
+
+/Volumes/ResearchSSD/Research/chronos-d45c-r1.ptef2Yv5/DimensionReferenceVolume.lean:81
+theorem reference_volume_positive
+    (μ : Measure (ℝ × E)) [IsAddHaarMeasure μ]
+    (c : ℝ) (hc : 0 < c) :
+    0 < μ (speedDiamond c) := by
+
+/Volumes/ResearchSSD/Research/chronos-d45c-r1.ptef2Yv5/DimensionReferenceVolume.lean:89
+theorem reference_volume_finite
+    (μ : Measure (ℝ × E)) [IsAddHaarMeasure μ]
+    (c : ℝ) (hc : 0 < c) :
+    μ (speedDiamond c) < ⊤ := by
+
+/Volumes/ResearchSSD/Research/chronos-d45c.0iqc94cC/DimensionReferenceVolume.lean:21
+theorem inverse_preimage
+    (c : ℝ) (hc : 0 < c) :
+    (dilationLinear (E := E) c⁻¹) ⁻¹'
+
+/Volumes/ResearchSSD/Research/chronos-d45c.0iqc94cC/DimensionReferenceVolume.lean:36
+theorem inverse_det_ne_zero
+    [FiniteDimensional ℝ E]
+    (c : ℝ) (hc : 0 < c) :
+    LinearMap.det (dilationLinear (E := E) c⁻¹) ≠ 0 := by
+
+/Volumes/ResearchSSD/Research/chronos-d45c.0iqc94cC/DimensionReferenceVolume.lean:43
+theorem inverse_det_factor
+    [FiniteDimensional ℝ E]
+    (c : ℝ) (hc : 0 < c) :
+    |(LinearMap.det
+      (dilationLinear (E := E) c⁻¹))⁻¹| =
+
+/Volumes/ResearchSSD/Research/chronos-d45c.0iqc94cC/DimensionReferenceVolume.lean:61
+theorem exact_reference_volume
+    (μ : Measure (ℝ × E)) [IsAddHaarMeasure μ]
+    (c : ℝ) (hc : 0 < c) :
+    μ (speedDiamond c) =
+      ENNReal.ofReal (c ^ Module.finrank ℝ E) *
+        μ (speedDiamond 1) := by
+
+/Volumes/ResearchSSD/Research/chronos-d45c.0iqc94cC/DimensionReferenceVolume.lean:81
+theorem reference_volume_positive
+    (μ : Measure (ℝ × E)) [IsAddHaarMeasure μ]
+    (c : ℝ) (hc : 0 < c) :
+    0 < μ (speedDiamond c) := by
+
+/Volumes/ResearchSSD/Research/chronos-d45c.0iqc94cC/DimensionReferenceVolume.lean:89
+theorem reference_volume_finite
+    (μ : Measure (ℝ × E)) [IsAddHaarMeasure μ]
+    (c : ℝ) (hc : 0 < c) :
+    μ (speedDiamond c) < ⊤ := by
+
+/Volumes/ResearchSSD/Research/chronos-d46a.wohpQI7N/DimensionGeometricVolume.lean:38
+theorem reference_volume_comparison
+    (l h r : ℝ)
+    (hl : 0 < l) (hh : 0 < h)
+    (hr : 0 ≤ r)
+    (hbudget :
+      h ^ Module.finrank ℝ E ≤
+        r * l ^ Module.finrank ℝ E) :
+    μ (speedDiamond h) ≤
+      ENNReal.ofReal r * μ (speedDiamond l) := by
+
+/Volumes/ResearchSSD/Research/chronos-d46a.wohpQI7N/DimensionGeometricVolume.lean:54
+theorem curved_volume_positive
+    (C : Set (ℝ × E))
+    (l : ℝ) (hl : 0 < l)
+    (hinner : speedDiamond l ⊆ C) :
+    0 < μ C := by
+
+/Volumes/ResearchSSD/Research/chronos-d46a.wohpQI7N/DimensionGeometricVolume.lean:63
+theorem curved_volume_finite
+    (C : Set (ℝ × E))
+    (h : ℝ) (hh : 0 < h)
+    (houter : C ⊆ speedDiamond h) :
+    μ C < ⊤ := by
+
+/Volumes/ResearchSSD/Research/chronos-d46a.wohpQI7N/DimensionGeometricVolume.lean:72
+theorem curved_volume_comparison
+    (C : Set (ℝ × E))
+    (l h r : ℝ)
+    (hl : 0 < l) (hh : 0 < h)
+    (hr : 0 ≤ r)
+    (hinner : speedDiamond l ⊆ C)
+    (houter : C ⊆ speedDiamond h)
+    (hbudget :
+      h ^ Module.finrank ℝ E ≤
+        r * l ^ Module.finrank ℝ E) :
+    0 < μ C ∧
+      μ C < ⊤ ∧
+      μ (speedDiamond l) ≤ μ C ∧
+      μ C ≤ ENNReal.ofReal r *
+        μ (speedDiamond l) := by
+
+/Volumes/ResearchSSD/Research/chronos-d46b.mHrisqOe/DimensionMetricVolumeBudget.lean:37
+theorem speed_power_identity
+    (l h ρ : ℝ)
+    (hh : 0 < h)
+    (hρ : 0 < ρ)
+    (hratio : l / h = ρ)
+    (n : ℕ) :
+    h ^ n = (1 / ρ ^ n) * l ^ n := by
+
+/Volumes/ResearchSSD/Research/chronos-d46b.mHrisqOe/DimensionMetricVolumeBudget.lean:49
+theorem metric_power_budget
+    (a l h : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hh : 0 < h)
+    (hratio : l / h = distortion a)
+    (n : ℕ) :
+    h ^ n ≤
+      (1 / (distortion a) ^ n) * l ^ n := by
+
+/Volumes/ResearchSSD/Research/chronos-d46b.mHrisqOe/DimensionMetricVolumeBudget.lean:73
+theorem metric_curved_volume_budget
+    (C : Set (ℝ × E))
+    (a l h : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hl : 0 < l) (hh : 0 < h)
+    (hratio : l / h = distortion a)
+    (hinner : speedDiamond l ⊆ C)
+    (houter : C ⊆ speedDiamond h) :
+    0 < μ C ∧
+      μ C < ⊤ ∧
+      μ (speedDiamond l) ≤ μ C ∧
+      μ C ≤
+        ENNReal.ofReal
+          (1 / (distortion a) ^ Module.finrank ℝ E) *
+        μ (speedDiamond l) := by
+
+/Volumes/ResearchSSD/Research/chronos-d46b.mHrisqOe/DimensionMetricVolumeBudget.lean:98
+theorem metric_curved_volume_ratio
+    (C : Set (ℝ × E))
+    (a l h : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hl : 0 < l) (hh : 0 < h)
+    (hratio : l / h = distortion a)
+    (hinner : speedDiamond l ⊆ C)
+    (houter : C ⊆ speedDiamond h) :
+    μ C / μ (speedDiamond l) ≤
+      ENNReal.ofReal
+        (1 / (distortion a) ^ Module.finrank ℝ E) := by
+
+/Volumes/ResearchSSD/Research/chronos-d48a-r1.stJgdxDr/DimensionPhysicalMeasureCore.lean:12
+def weightedMeasure
+    (μ : Measure X)
+    (C : Set X)
+    (ρ : X → ℝ≥0∞) : Measure X :=
+
+/Volumes/ResearchSSD/Research/chronos-d48a-r1.stJgdxDr/DimensionPhysicalMeasureCore.lean:18
+theorem weightedMeasure_apply
+    (μ : Measure X)
+    (C A : Set X)
+    (ρ : X → ℝ≥0∞)
+    (hC : MeasurableSet C)
+    (hA : MeasurableSet A) :
+    weightedMeasure μ C ρ A =
+      ∫⁻ x in C ∩ A, ρ x ∂μ := by
+
+/Volumes/ResearchSSD/Research/chronos-d48a-r1.stJgdxDr/DimensionPhysicalMeasureCore.lean:31
+theorem weightedMeasure_total
+    (μ : Measure X)
+    (C : Set X)
+    (ρ : X → ℝ≥0∞) :
+    weightedMeasure μ C ρ univ =
+      ∫⁻ x, C.indicator ρ x ∂μ := by
+
+/Volumes/ResearchSSD/Research/chronos-d48a-r1.stJgdxDr/DimensionPhysicalMeasureCore.lean:41
+theorem weightedMeasure_bounds
+    (μ : Measure X)
+    (C : Set X)
+    (ρ : X → ℝ≥0∞)
+    (lo hi : ℝ≥0∞)
+    (hC : MeasurableSet C)
+    (hlo : ∀ x ∈ C, lo ≤ ρ x)
+    (hhi : ∀ x ∈ C, ρ x ≤ hi) :
+    lo * μ C ≤ weightedMeasure μ C ρ univ ∧
+      weightedMeasure μ C ρ univ ≤ hi * μ C := by
+
+/Volumes/ResearchSSD/Research/chronos-d48a-r2.r6dASIwH/DimensionPhysicalMeasure.lean:25
+def metricMeasure
+    (μ : Measure (ℝ × Vec n))
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1)) :
+    Measure (ℝ × Vec n) :=
+
+/Volumes/ResearchSSD/Research/chronos-d48a-r2.r6dASIwH/DimensionPhysicalMeasure.lean:34
+theorem chart_density_measurable
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (hG : ContinuousOn G U) :
+    Measurable
+      (fun z : U =>
+        ENNReal.ofReal (metricDensity (G z))) := by
+
+/Volumes/ResearchSSD/Research/chronos-d48a-r2.r6dASIwH/DimensionPhysicalMeasure.lean:52
+theorem metric_measure_apply
+    (μ : Measure (ℝ × Vec n))
+    (U A : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (hU : IsOpen U)
+    (hG : ContinuousOn G U)
+    (hA : MeasurableSet A) :
+    metricMeasure μ U G A =
+      ∫⁻ z in chartDiamond U (metricTimelike G) ∩ A,
+        ENNReal.ofReal (metricDensity (G z)) ∂μ := by
+
+/Volumes/ResearchSSD/Research/chronos-d48a-r2.r6dASIwH/DimensionPhysicalMeasure.lean:70
+theorem metric_physical_measure_bounds
+    (μ : Measure (ℝ × Vec n))
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a)
+    (ha1 : a < 1)
+    (hU : IsOpen U)
+    (hG : ContinuousOn G U)
+    (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+    (hpert :
+      ∀ z ∈ U, ∀ w : Vec (n+1),
+        ‖matrixAction (G z) w -
+          referenceReflection w‖ ≤ a * ‖w‖) :
+    ENNReal.ofReal (lowerDensity (n+1) a) *
+        μ (chartDiamond U (metricTimelike G)) ≤
+      metricMeasure μ U G univ ∧
+    metricMeasure μ U G univ ≤
+      ENNReal.ofReal (upperDensity (n+1) a) *
+        μ (chartDiamond U (metricTimelike G)) := by
+
+/Volumes/ResearchSSD/Research/chronos-d48a-r2.r6dASIwH/DimensionPhysicalMeasureCore.lean:12
+def weightedMeasure
+    (μ : Measure X)
+    (C : Set X)
+    (ρ : X → ℝ≥0∞) : Measure X :=
+
+/Volumes/ResearchSSD/Research/chronos-d48a-r2.r6dASIwH/DimensionPhysicalMeasureCore.lean:18
+theorem weightedMeasure_apply
+    (μ : Measure X)
+    (C A : Set X)
+    (ρ : X → ℝ≥0∞)
+    (hC : MeasurableSet C)
+    (hA : MeasurableSet A) :
+    weightedMeasure μ C ρ A =
+      ∫⁻ x in C ∩ A, ρ x ∂μ := by
+
+/Volumes/ResearchSSD/Research/chronos-d48a-r2.r6dASIwH/DimensionPhysicalMeasureCore.lean:31
+theorem weightedMeasure_total
+    (μ : Measure X)
+    (C : Set X)
+    (ρ : X → ℝ≥0∞) :
+    weightedMeasure μ C ρ univ =
+      ∫⁻ x, C.indicator ρ x ∂μ := by
+
+/Volumes/ResearchSSD/Research/chronos-d48a-r2.r6dASIwH/DimensionPhysicalMeasureCore.lean:41
+theorem weightedMeasure_bounds
+    (μ : Measure X)
+    (C : Set X)
+    (ρ : X → ℝ≥0∞)
+    (lo hi : ℝ≥0∞)
+    (hC : MeasurableSet C)
+    (hlo : ∀ x ∈ C, lo ≤ ρ x)
+    (hhi : ∀ x ∈ C, ρ x ≤ hi) :
+    lo * μ C ≤ weightedMeasure μ C ρ univ ∧
+      weightedMeasure μ C ρ univ ≤ hi * μ C := by
+
+/Volumes/ResearchSSD/Research/chronos-d48a.twPbEEKt/DimensionPhysicalMeasureCore.lean:12
+def weightedMeasure
+    (μ : Measure X)
+    (C : Set X)
+    (ρ : X → ℝ≥0∞) : Measure X :=
+
+/Volumes/ResearchSSD/Research/chronos-d48a.twPbEEKt/DimensionPhysicalMeasureCore.lean:18
+theorem weightedMeasure_apply
+    (μ : Measure X)
+    (C A : Set X)
+    (ρ : X → ℝ≥0∞)
+    (hC : MeasurableSet C)
+    (hA : MeasurableSet A) :
+    weightedMeasure μ C ρ A =
+      ∫⁻ x in C ∩ A, ρ x ∂μ := by
+
+/Volumes/ResearchSSD/Research/chronos-d48a.twPbEEKt/DimensionPhysicalMeasureCore.lean:31
+theorem weightedMeasure_total
+    (μ : Measure X)
+    (C : Set X)
+    (ρ : X → ℝ≥0∞) :
+    weightedMeasure μ C ρ univ =
+      ∫⁻ x, C.indicator ρ x ∂μ := by
+
+/Volumes/ResearchSSD/Research/chronos-d48a.twPbEEKt/DimensionPhysicalMeasureCore.lean:41
+theorem weightedMeasure_bounds
+    (μ : Measure X)
+    (C : Set X)
+    (ρ : X → ℝ≥0∞)
+    (lo hi : ℝ≥0∞)
+    (hC : MeasurableSet C)
+    (hlo : ∀ x ∈ C, lo ≤ ρ x)
+    (hhi : ∀ x ∈ C, ρ x ≤ hi) :
+    lo * μ C ≤ weightedMeasure μ C ρ univ ∧
+      weightedMeasure μ C ρ univ ≤ hi * μ C := by
+
+/Volumes/ResearchSSD/Research/chronos-d48b-r2.ZERwbXKo/DimensionNormalizedPhysicalMeasure.lean:25
+def physicalProbability
+    (μ : Measure (ℝ × Vec n))
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1)) :
+    Measure (ℝ × Vec n) :=
+
+/Volumes/ResearchSSD/Research/chronos-d48b-r2.ZERwbXKo/DimensionNormalizedPhysicalMeasure.lean:32
+theorem metric_mass_positive_finite
+    (μ : Measure (ℝ × Vec n))
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a)
+    (ha1 : a < 1)
+    (hU : IsOpen U)
+    (hG : ContinuousOn G U)
+    (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+    (hpert :
+      ∀ z ∈ U, ∀ w : Vec (n+1),
+        ‖matrixAction (G z) w -
+          referenceReflection w‖ ≤ a * ‖w‖)
+    (hμ0 :
+      0 < μ (chartDiamond U (metricTimelike G)))
+    (hμT :
+      μ (chartDiamond U (metricTimelike G)) < ⊤) :
+    0 < metricMeasure μ U G univ ∧
+      metricMeasure μ U G univ < ⊤ := by
+
+/Volumes/ResearchSSD/Research/chronos-d48b-r2.ZERwbXKo/DimensionNormalizedPhysicalMeasure.lean:73
+theorem metric_mass_supported
+    (μ : Measure (ℝ × Vec n))
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (hU : IsOpen U)
+    (hG : ContinuousOn G U) :
+    metricMeasure μ U G
+      (chartDiamond U (metricTimelike G)) =
+    metricMeasure μ U G univ := by
+
+/Volumes/ResearchSSD/Research/chronos-d48b-r2.ZERwbXKo/DimensionNormalizedPhysicalMeasure.lean:96
+theorem metric_probability
+    (μ : Measure (ℝ × Vec n))
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a)
+    (ha1 : a < 1)
+    (hU : IsOpen U)
+    (hG : ContinuousOn G U)
+    (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+    (hpert :
+      ∀ z ∈ U, ∀ w : Vec (n+1),
+        ‖matrixAction (G z) w -
+          referenceReflection w‖ ≤ a * ‖w‖)
+    (hμ0 :
+      0 < μ (chartDiamond U (metricTimelike G)))
+    (hμT :
+      μ (chartDiamond U (metricTimelike G)) < ⊤) :
+    IsProbabilityMeasure (physicalProbability μ U G) ∧
+      physicalProbability μ U G
+        (chartDiamond U (metricTimelike G)) = 1 := by
+
+/Volumes/ResearchSSD/Research/chronos-d48b-r2.ZERwbXKo/DimensionNormalizedPhysicalMeasure.lean:143
+theorem physical_probability_from_sandwich
+    (μ : Measure (ℝ × Vec n))
+    [μ.IsAddHaarMeasure]
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a l h : ℝ)
+    (ha : 0 ≤ a)
+    (ha1 : a < 1)
+    (hl : 0 < l)
+    (hh : 0 < h)
+    (hU : IsOpen U)
+    (hG : ContinuousOn G U)
+    (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+    (hpert :
+      ∀ z ∈ U, ∀ w : Vec (n+1),
+        ‖matrixAction (G z) w -
+          referenceReflection w‖ ≤ a * ‖w‖)
+    (hinner :
+      speedDiamond l ⊆
+        chartDiamond U (metricTimelike G))
+    (houter :
+      chartDiamond U (metricTimelike G) ⊆
+        speedDiamond h) :
+    IsProbabilityMeasure (physicalProbability μ U G) ∧
+      physicalProbability μ U G
+        (chartDiamond U (metricTimelike G)) = 1 := by
+
+/Volumes/ResearchSSD/Research/chronos-d49a.76qHJjTM/DimensionPhysicalMeasureBridge.lean:16
+theorem weightedMeasure_eq_rawVolume
+    (μ : Measure X)
+    (C : Set X)
+    (J : X → ℝ≥0∞)
+    (hC : MeasurableSet C) :
+    weightedMeasure μ C J =
+      Chronos.DimensionNormalizedVolume.rawVolume μ C J := by
+
+/Volumes/ResearchSSD/Research/chronos-d49a.76qHJjTM/DimensionPhysicalMeasureBridge.lean:40
+theorem normalized_weightedMeasure_eq
+    (μ : Measure X)
+    (C : Set X)
+    (J : X → ℝ≥0∞)
+    (hC : MeasurableSet C) :
+    Chronos.DimensionPhysicalNormalizationCore.normalizeMeasure
+        (weightedMeasure μ C J) =
+      Chronos.DimensionNormalizedVolume.normalizeMeasure
+        (Chronos.DimensionNormalizedVolume.rawVolume μ C J) := by
+
+/Volumes/ResearchSSD/Research/chronos-d49d-r1.a65hvRXm/DimensionReferenceShellBridge.lean:63
+theorem base_is_haar :
+    (base μ).IsAddHaarMeasure := by
+
+/Volumes/ResearchSSD/Research/chronos-d49d-r1.a65hvRXm/DimensionReferenceShellBridge.lean:71
+theorem reference_event_law :
+    referenceProbability (base μ) 1 =
+      Chronos.GeneralDirectedMotifs.eventLaw μ := by
+
+/Volumes/ResearchSSD/Research/chronos-d49d-r1.a65hvRXm/DimensionReferenceShellBridge.lean:84
+theorem reference_inner_shell_bound
+    (m : ℕ)
+    (hdim : Module.finrank ℝ E = m+1)
+    (ρ : ℝ)
+    (hρ0 : 0 ≤ ρ)
+    (hρ1 : ρ ≤ 1) :
+
+    (((referenceProbability (base μ) 1).prod
+        (referenceProbability (base μ) 1))
+      (pairTest 1 \ pairTest ρ)).toReal ≤
+
+      (1 - ρ^(m+1)) *
+        R ((m+2 : ℕ) : ℝ) := by
+
+/Volumes/ResearchSSD/Research/chronos-d49d-r1.a65hvRXm/DimensionReferenceShellBridge.lean:103
+theorem reference_outer_shell_bound
+    (m : ℕ)
+    (hdim : Module.finrank ℝ E = m+1)
+    (ρ : ℝ)
+    (hρ0 : 0 < ρ)
+    (hρ1 : ρ ≤ 1) :
+
+    (((referenceProbability (base μ) 1).prod
+        (referenceProbability (base μ) 1))
+      (pairTest ρ⁻¹ \ pairTest 1)).toReal ≤
+
+      ((1 - ρ^(m+1)) / ρ^(m+1)) *
+        R ((m+2 : ℕ) : ℝ) := by
+
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:63
+theorem base_is_haar :
+    (base μ).IsAddHaarMeasure := by
+
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:71
+theorem reference_event_law :
+    referenceProbability (base μ) 1 =
+      eventLaw μ := by
+
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:84
+theorem reference_inner_shell_bound
+    (m : ℕ)
+    (hdim : Module.finrank ℝ E = m+1)
+    (ρ : ℝ)
+    (hρ0 : 0 ≤ ρ)
+    (hρ1 : ρ ≤ 1) :
+
+    (((referenceProbability (base μ) 1).prod
+        (referenceProbability (base μ) 1))
+      (pairTest 1 \ pairTest ρ)).toReal ≤
+
+      (1 - ρ^(m+1)) *
+        R ((m+2 : ℕ) : ℝ) := by
+
+/Volumes/ResearchSSD/Research/chronos-d49d.QREfzvDd/DimensionReferenceShellBridge.lean:103
+theorem reference_outer_shell_bound
+    (m : ℕ)
+    (hdim : Module.finrank ℝ E = m+1)
+    (ρ : ℝ)
+    (hρ0 : 0 < ρ)
+    (hρ1 : ρ ≤ 1) :
+
+    (((referenceProbability (base μ) 1).prod
+        (referenceProbability (base μ) 1))
+      (pairTest ρ⁻¹ \ pairTest 1)).toReal ≤
+
+      ((1 - ρ^(m+1)) / ρ^(m+1)) *
+        R ((m+2 : ℕ) : ℝ) := by
+
+/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean:62
+theorem scaled_speed_before
+    (c b : ℝ) (hc : 0 < c)
+    (p q : ℝ × E) :
+    speedBefore (c*b)
+      (spatialDilation c p)
+      (spatialDilation c q) ↔
+    speedBefore b p q := by
+
+/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean:97
+theorem shell_swap
+    (c b : ℝ) (p q : ℝ × E) :
+    (q,p) ∈ pairTest c \ pairTest b ↔
+      (p,q) ∈ pairTest c \ pairTest b := by
+
+/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean:124
+theorem pullback_on_chart
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (c : ℝ)
+    (p q : ℝ × Vec n)
+    (hp : spatialDilation c p ∈ U)
+    (hq : spatialDilation c q ∈ U) :
+    chartPullback U G c p q ↔
+      chartBefore U (metricTimelike G)
+        (spatialDilation c p)
+        (spatialDilation c q) := by
+
+/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean:139
+theorem outer_shell_agreement
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a*‖w‖)
+    (p q : ℝ × Vec n)
+    (hgap :
+      (p,q) ∉ pairTest 1 \
+        pairTest (innerSpeed a / outerSpeed a)) :
+    chartPullback U G (outerSpeed a) p q ↔
+      Chronos.MinkowskiDiamond.precedes p q := by
+
+/Volumes/ResearchSSD/Research/chronos-d49e-r1.cONMSxfj/DimensionCausalShellTransfer.lean:204
+theorem inner_shell_agreement
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a*‖w‖)
+    (p q : ℝ × Vec n)
+    (hgap :
+      (p,q) ∉
+        pairTest (innerSpeed a / outerSpeed a)⁻¹ \
+          pairTest 1) :
+    chartPullback U G (innerSpeed a) p q ↔
+      Chronos.MinkowskiDiamond.precedes p q := by
+
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:62
+theorem scaled_speed_before
+    (c b : ℝ) (hc : 0 < c)
+    (p q : ℝ × E) :
+    speedBefore (c*b)
+      (spatialDilation c p)
+      (spatialDilation c q) ↔
+    speedBefore b p q := by
+
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:97
+theorem shell_swap
+    (c b : ℝ) (p q : ℝ × E) :
+    (q,p) ∈ pairTest c \ pairTest b ↔
+      (p,q) ∈ pairTest c \ pairTest b := by
+
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:124
+theorem pullback_on_chart
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (c : ℝ)
+    (p q : ℝ × Vec n)
+    (hp : spatialDilation c p ∈ U)
+    (hq : spatialDilation c q ∈ U) :
+    chartPullback U G c p q ↔
+      chartBefore U (metricTimelike G)
+        (spatialDilation c p)
+        (spatialDilation c q) := by
+
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:139
+theorem outer_shell_agreement
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a*‖w‖)
+    (p q : ℝ × Vec n)
+    (hgap :
+      (p,q) ∉ pairTest 1 \
+        pairTest (innerSpeed a / outerSpeed a)) :
+    chartPullback U G (outerSpeed a) p q ↔
+      precedes p q := by
+
+/Volumes/ResearchSSD/Research/chronos-d49e.pdNg917z/DimensionCausalShellTransfer.lean:204
+theorem inner_shell_agreement
+    {n : ℕ}
+    (U : Set (ℝ × Vec n))
+    (G : ℝ × Vec n → MetricMatrix (n+1))
+    (a : ℝ)
+    (ha : 0 ≤ a) (ha1 : a < 1)
+    (hU : Convex ℝ U)
+    (hSymm : ∀ z ∈ U, (G z).IsHermitian)
+    (hpert : ∀ z ∈ U, ∀ w : Vec (n+1),
+      ‖matrixAction (G z) w -
+        referenceReflection w‖ ≤ a*‖w‖)
+    (p q : ℝ × Vec n)
+    (hgap :
+      (p,q) ∉
+        pairTest (innerSpeed a / outerSpeed a)⁻¹ \
+          pairTest 1) :
+    chartPullback U G (innerSpeed a) p q ↔
+      precedes p q := by

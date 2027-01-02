@@ -1,0 +1,26 @@
+/Volumes/ResearchSSD/Research/chronos-d47b.mP4T92tM/DimensionDiamondOpenness.lean:136:2: error: `fun_prop` was unable to prove `Continuous fun w =>
+  (((1 - ↑w.2) * w.1.1.1 + ↑w.2 * w.1.2.1, f ↑w.2 + (w.1.1.2 - p.2) + ↑w.2 • (w.1.2.2 - q.2 - (w.1.1.2 - p.2))),
+    w.1.2.1 - w.1.1.1, v ↑w.2 + (w.1.2.2 - q.2 - (w.1.1.2 - p.2)))`
+
+Issues:
+/Volumes/ResearchSSD/Research/chronos-d47b.mP4T92tM/DimensionDiamondOpenness.lean:237:8: error: Type mismatch
+  fun z => ((0, 0), z)
+has type
+  (z : ℝ × E) → (?m.30 z × ?m.31 z) × ℝ × E
+but is expected to have type
+  EndpointPair E
+'Chronos.DimensionDiamondOpenness.uniform_open_admissibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionDiamondOpenness.shifted_data_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionDiamondOpenness.shifted_data_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionDiamondOpenness.chart_before_open' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Chronos.DimensionDiamondOpenness.chart_diamond_open' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionDiamondOpenness.chart_diamond_measurable' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

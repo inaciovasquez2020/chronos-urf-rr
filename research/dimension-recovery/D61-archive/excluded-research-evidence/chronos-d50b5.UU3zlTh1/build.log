@@ -1,0 +1,24 @@
+/Volumes/ResearchSSD/Research/chronos-d50b5.UU3zlTh1/DimensionQuantitativeChartScore.lean:78:4: error: Application type mismatch: The argument
+  add_le_add_left
+    (mul_le_mul_of_nonneg_left hs
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 6)) (Eq.refl true)))
+    (1 - 1 / k ^ 4)
+has type
+  6 * (((eventLaw μ).prod (eventLaw μ)) (pairTest 1 \ pairTest (innerSpeed a / outerSpeed a))).toReal +
+      (1 - 1 / k ^ 4) ≤
+    6 * ((1 - (innerSpeed a / outerSpeed a) ^ (m + 1)) * R ↑(m + 2)) + (1 - 1 / k ^ 4)
+but is expected to have type
+  1 - 1 / k ^ 4 + 6 * (((eventLaw μ).prod (eventLaw μ)) (pairTest 1 \ pairTest (innerSpeed a / outerSpeed a))).toReal ≤
+    1 - 1 / k ^ 4 + 6 * ((1 - (innerSpeed a / outerSpeed a) ^ (m + 1)) * R ↑(m + 2))
+in the application
+  LE.le.trans ht
+    (add_le_add_left
+      (mul_le_mul_of_nonneg_left hs
+        (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 6)) (Eq.refl true)))
+      (1 - 1 / k ^ 4))
+'Chronos.DimensionQuantitativeChartScore.outer_chart_R_budget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

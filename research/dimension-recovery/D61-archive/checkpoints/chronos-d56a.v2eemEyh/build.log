@@ -1,0 +1,18 @@
+Try this:
+  [apply] exact lintegral_const_mul' (ENNReal.ofReal (c ^ 2))
+    (B.indicator fun z => ENNReal.ofReal (metricDensity (G z))) hkfin
+'Chronos.DimensionPullbackUnconditional.normalize_measure_scale_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPullbackUnconditional.metric_measure_scale_four_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPullbackUnconditional.physical_probability_scale_four_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPullbackUnconditional.failure_probability_scale_four_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPullbackUnconditional.canonical_pullback_failure_bound_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

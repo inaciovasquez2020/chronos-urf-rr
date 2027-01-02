@@ -1,0 +1,30 @@
+/Volumes/ResearchSSD/Research/chronos-d48a.twPbEEKt/DimensionPhysicalMeasureCore.lean:27:4: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.withDensity_apply`
+/Volumes/ResearchSSD/Research/chronos-d48a.twPbEEKt/DimensionPhysicalMeasureCore.lean:25:31: error: unsolved goals
+X : Type u_1
+inst✝ : MeasurableSpace X
+μ : Measure X
+C A : Set X
+ρ : X → ℝ≥0∞
+hC : MeasurableSet C
+hA : MeasurableSet A
+⊢ (μ.withDensity (C.indicator ρ)) A = ∫⁻ (x : X) in C ∩ A, ρ x ∂μ
+/Volumes/ResearchSSD/Research/chronos-d48a.twPbEEKt/DimensionPhysicalMeasureCore.lean:38:4: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.withDensity_apply`
+/Volumes/ResearchSSD/Research/chronos-d48a.twPbEEKt/DimensionPhysicalMeasureCore.lean:36:34: error: unsolved goals
+X : Type u_1
+inst✝ : MeasurableSpace X
+μ : Measure X
+C : Set X
+ρ : X → ℝ≥0∞
+⊢ (μ.withDensity (C.indicator ρ)) univ = ∫⁻ (x : X), C.indicator ρ x ∂μ
+'Chronos.DimensionPhysicalMeasureCore.weightedMeasure_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPhysicalMeasureCore.weightedMeasure_total' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionPhysicalMeasureCore.weightedMeasure_bounds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

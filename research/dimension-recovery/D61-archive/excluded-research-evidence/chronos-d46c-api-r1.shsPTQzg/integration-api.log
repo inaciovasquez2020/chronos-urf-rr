@@ -1,0 +1,189 @@
+Chronos.DimensionMetricCone.cone_speed_ratio (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) :
+  Chronos.DimensionMetricCone.innerSpeed a / Chronos.DimensionMetricCone.outerSpeed a = (1 - a) / (1 + a)
+Chronos.DimensionMetricCone.euclidean_norm_decomposition {n : ℕ} (v : Chronos.DimensionMetricDensity.Vec (n + 1)) :
+  ‖v‖ ^ 2 = v.ofLp 0 ^ 2 + Chronos.DimensionMetricCone.spatialRadius v ^ 2
+Chronos.DimensionMetricCone.innerSpeed (a : ℝ) : ℝ
+Chronos.DimensionMetricCone.inner_cone (a t r g : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) (ht : 0 < t) (hr0 : 0 ≤ r)
+  (hclose : |g - (r ^ 2 - t ^ 2)| ≤ a * (r ^ 2 + t ^ 2)) (hr : r < Chronos.DimensionMetricCone.innerSpeed a * t) : g < 0
+Chronos.DimensionMetricCone.matrix_tangent_cone_sandwich {n : ℕ}
+  (A : Chronos.DimensionMetricDensity.MetricMatrix (n + 1)) (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+  (hpert :
+    ∀ (v : Chronos.DimensionMetricDensity.Vec (n + 1)),
+      ‖Chronos.DimensionMetricDensity.matrixAction A v - Chronos.DimensionMetricDensity.referenceReflection v‖ ≤
+        a * ‖v‖)
+  (v : Chronos.DimensionMetricDensity.Vec (n + 1)) (ht : 0 < v.ofLp 0) :
+  (Chronos.DimensionMetricCone.spatialRadius v < Chronos.DimensionMetricCone.innerSpeed a * v.ofLp 0 →
+      Chronos.DimensionMetricCone.quadraticForm A v < 0) ∧
+    (Chronos.DimensionMetricCone.quadraticForm A v < 0 →
+      Chronos.DimensionMetricCone.spatialRadius v < Chronos.DimensionMetricCone.outerSpeed a * v.ofLp 0)
+Chronos.DimensionMetricCone.outerSpeed (a : ℝ) : ℝ
+Chronos.DimensionMetricCone.outer_cone (a t r g : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) (ht : 0 < t) (hr0 : 0 ≤ r)
+  (hclose : |g - (r ^ 2 - t ^ 2)| ≤ a * (r ^ 2 + t ^ 2)) (hg : g < 0) : r < Chronos.DimensionMetricCone.outerSpeed a * t
+Chronos.DimensionMetricCone.quadraticForm {d : ℕ} (A : Chronos.DimensionMetricDensity.MetricMatrix d)
+  (v : Chronos.DimensionMetricDensity.Vec d) : ℝ
+Chronos.DimensionMetricCone.quadratic_perturbation {d : ℕ} (A : Chronos.DimensionMetricDensity.MetricMatrix d) (a : ℝ)
+  (hpert :
+    ∀ (v : Chronos.DimensionMetricDensity.Vec d),
+      ‖Chronos.DimensionMetricDensity.matrixAction A v - Chronos.DimensionMetricDensity.referenceReflection v‖ ≤
+        a * ‖v‖)
+  (v : Chronos.DimensionMetricDensity.Vec d) :
+  |Chronos.DimensionMetricCone.quadraticForm A v - inner ℝ v (Chronos.DimensionMetricDensity.referenceReflection v)| ≤
+    a * ‖v‖ ^ 2
+Chronos.DimensionMetricCone.reference_quadratic {n : ℕ} (v : Chronos.DimensionMetricDensity.Vec (n + 1)) :
+  inner ℝ v (Chronos.DimensionMetricDensity.referenceReflection v) =
+    Chronos.DimensionMetricCone.spatialRadius v ^ 2 - v.ofLp 0 ^ 2
+Chronos.DimensionMetricCone.spatialRadius {n : ℕ} (v : Chronos.DimensionMetricDensity.Vec (n + 1)) : ℝ
+Chronos.DimensionMetricDensity.MetricMatrix (d : ℕ) : Type
+Chronos.DimensionMetricDensity.Vec (d : ℕ) : Type
+Chronos.DimensionMetricDensity.action_norm_band {d : ℕ} (A : Chronos.DimensionMetricDensity.MetricMatrix d) (a : ℝ)
+  (hpert :
+    ∀ (v : Chronos.DimensionMetricDensity.Vec d),
+      ‖Chronos.DimensionMetricDensity.matrixAction A v - Chronos.DimensionMetricDensity.referenceReflection v‖ ≤
+        a * ‖v‖)
+  (v : Chronos.DimensionMetricDensity.Vec d) :
+  (1 - a) * ‖v‖ ≤ ‖Chronos.DimensionMetricDensity.matrixAction A v‖ ∧
+    ‖Chronos.DimensionMetricDensity.matrixAction A v‖ ≤ (1 + a) * ‖v‖
+Chronos.DimensionMetricDensity.determinant_absolute_band {d : ℕ} {A : Chronos.DimensionMetricDensity.MetricMatrix d}
+  (hA : Matrix.IsHermitian A) (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+  (hpert :
+    ∀ (v : Chronos.DimensionMetricDensity.Vec d),
+      ‖Chronos.DimensionMetricDensity.matrixAction A v - Chronos.DimensionMetricDensity.referenceReflection v‖ ≤
+        a * ‖v‖) :
+  (1 - a) ^ d ≤ |Matrix.det A| ∧ |Matrix.det A| ≤ (1 + a) ^ d
+Chronos.DimensionMetricDensity.eigenvalue_absolute_band {d : ℕ} {A : Chronos.DimensionMetricDensity.MetricMatrix d}
+  (hA : Matrix.IsHermitian A) (a : ℝ)
+  (hpert :
+    ∀ (v : Chronos.DimensionMetricDensity.Vec d),
+      ‖Chronos.DimensionMetricDensity.matrixAction A v - Chronos.DimensionMetricDensity.referenceReflection v‖ ≤
+        a * ‖v‖)
+  (i : Fin d) : 1 - a ≤ |hA.eigenvalues i| ∧ |hA.eigenvalues i| ≤ 1 + a
+Chronos.DimensionMetricDensity.exact_density_ratio (d : ℕ) (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) :
+  (√((1 + a) ^ d) / √((1 - a) ^ d)) ^ 2 = 1 / ((1 - a) / (1 + a)) ^ d
+Chronos.DimensionMetricDensity.matrixAction {d : ℕ} (A : Chronos.DimensionMetricDensity.MetricMatrix d)
+  (v : Chronos.DimensionMetricDensity.Vec d) : Chronos.DimensionMetricDensity.Vec d
+Chronos.DimensionMetricDensity.matrix_action_eigenvector {d : ℕ} {A : Chronos.DimensionMetricDensity.MetricMatrix d}
+  (hA : Matrix.IsHermitian A) (i : Fin d) :
+  Chronos.DimensionMetricDensity.matrixAction A (hA.eigenvectorBasis i) = hA.eigenvalues i • hA.eigenvectorBasis i
+Chronos.DimensionMetricDensity.metricDensity {d : ℕ} (A : Chronos.DimensionMetricDensity.MetricMatrix d) : ℝ
+Chronos.DimensionMetricDensity.metric_density_band {d : ℕ} {A : Chronos.DimensionMetricDensity.MetricMatrix d}
+  (hA : Matrix.IsHermitian A) (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+  (hpert :
+    ∀ (v : Chronos.DimensionMetricDensity.Vec d),
+      ‖Chronos.DimensionMetricDensity.matrixAction A v - Chronos.DimensionMetricDensity.referenceReflection v‖ ≤
+        a * ‖v‖) :
+  √((1 - a) ^ d) ≤ Chronos.DimensionMetricDensity.metricDensity A ∧
+    Chronos.DimensionMetricDensity.metricDensity A ≤ √((1 + a) ^ d)
+Chronos.DimensionMetricDensity.metric_density_field_bounds.{u_1} {X : Type u_1} [MeasurableSpace X]
+  (μ : MeasureTheory.Measure X) (C : Set X) (d : ℕ) (G : X → Chronos.DimensionMetricDensity.MetricMatrix d) (a : ℝ)
+  (ha : 0 ≤ a) (ha1 : a < 1) (hSymm : ∀ (x : X), Matrix.IsHermitian (G x))
+  (hpert :
+    ∀ (x : X) (v : Chronos.DimensionMetricDensity.Vec d),
+      ‖Chronos.DimensionMetricDensity.matrixAction (G x) v - Chronos.DimensionMetricDensity.referenceReflection v‖ ≤
+        a * ‖v‖) :
+  ((fun x => ENNReal.ofReal √((1 - a) ^ d)) ≤ᵐ[μ.restrict C] fun x =>
+      ENNReal.ofReal (Chronos.DimensionMetricDensity.metricDensity (G x))) ∧
+    (fun x => ENNReal.ofReal (Chronos.DimensionMetricDensity.metricDensity (G x))) ≤ᵐ[μ.restrict C] fun x =>
+      ENNReal.ofReal √((1 + a) ^ d)
+Chronos.DimensionMetricDensity.referenceReflection {d : ℕ} (v : Chronos.DimensionMetricDensity.Vec d) :
+  Chronos.DimensionMetricDensity.Vec d
+Chronos.DimensionMetricDensity.referenceReflection_norm {d : ℕ} (v : Chronos.DimensionMetricDensity.Vec d) :
+  ‖Chronos.DimensionMetricDensity.referenceReflection v‖ = ‖v‖
+Chronos.DimensionMetricDiamond.matrix_velocity_sandwich {n : ℕ}
+  (A : Chronos.DimensionMetricDensity.MetricMatrix (n + 1)) (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
+  (hA : Matrix.IsHermitian A)
+  (hpert :
+    ∀ (w : Chronos.DimensionMetricDensity.Vec (n + 1)),
+      ‖Chronos.DimensionMetricDensity.matrixAction A w - Chronos.DimensionMetricDensity.referenceReflection w‖ ≤
+        a * ‖w‖)
+  (t : ℝ) (v : Chronos.DimensionMetricDensity.Vec n) (ht : 0 < t) :
+  (‖v‖ < Chronos.DimensionMetricCone.innerSpeed a * t →
+      Chronos.DimensionMetricCone.quadraticForm A (Chronos.DimensionMetricDiamond.velocity t v) < 0) ∧
+    (Chronos.DimensionMetricCone.quadraticForm A (Chronos.DimensionMetricDiamond.velocity t v) < 0 →
+      ‖v‖ < Chronos.DimensionMetricCone.outerSpeed a * t)
+Chronos.DimensionMetricDiamond.metricTimelike {n : ℕ}
+  (G : ℝ × Chronos.DimensionMetricDensity.Vec n → Chronos.DimensionMetricDensity.MetricMatrix (n + 1))
+  (z : ℝ × Chronos.DimensionMetricDensity.Vec n) (t : ℝ) (v : Chronos.DimensionMetricDensity.Vec n) : Prop
+Chronos.DimensionMetricDiamond.metric_diamond_sandwich {n : ℕ} (U : Set (ℝ × Chronos.DimensionMetricDensity.Vec n))
+  (G : ℝ × Chronos.DimensionMetricDensity.Vec n → Chronos.DimensionMetricDensity.MetricMatrix (n + 1)) (a : ℝ)
+  (ha : 0 ≤ a) (ha1 : a < 1) (hU : Convex ℝ U) (hp : (0, 0) ∈ U) (hq : (1, 0) ∈ U)
+  (hcontain : Chronos.DimensionCausalEndpoint.speedDiamond (Chronos.DimensionMetricCone.innerSpeed a) ⊆ U)
+  (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+  (hpert :
+    ∀ z ∈ U,
+      ∀ (w : Chronos.DimensionMetricDensity.Vec (n + 1)),
+        ‖Chronos.DimensionMetricDensity.matrixAction (G z) w - Chronos.DimensionMetricDensity.referenceReflection w‖ ≤
+          a * ‖w‖) :
+  Chronos.DimensionCausalEndpoint.speedDiamond (Chronos.DimensionMetricCone.innerSpeed a) ⊆
+      Chronos.DimensionCausalEndpoint.chartDiamond U (Chronos.DimensionMetricDiamond.metricTimelike G) ∧
+    Chronos.DimensionCausalEndpoint.chartDiamond U (Chronos.DimensionMetricDiamond.metricTimelike G) ⊆
+      Chronos.DimensionCausalEndpoint.speedDiamond (Chronos.DimensionMetricCone.outerSpeed a)
+Chronos.DimensionMetricDiamond.metric_endpoint_sandwich {n : ℕ} (U : Set (ℝ × Chronos.DimensionMetricDensity.Vec n))
+  (G : ℝ × Chronos.DimensionMetricDensity.Vec n → Chronos.DimensionMetricDensity.MetricMatrix (n + 1)) (a : ℝ)
+  (ha : 0 ≤ a) (ha1 : a < 1) (hU : Convex ℝ U) (hSymm : ∀ z ∈ U, Matrix.IsHermitian (G z))
+  (hpert :
+    ∀ z ∈ U,
+      ∀ (w : Chronos.DimensionMetricDensity.Vec (n + 1)),
+        ‖Chronos.DimensionMetricDensity.matrixAction (G z) w - Chronos.DimensionMetricDensity.referenceReflection w‖ ≤
+          a * ‖w‖)
+  (p q : ℝ × Chronos.DimensionMetricDensity.Vec n) (hp : p ∈ U) (hq : q ∈ U) :
+  (Chronos.DimensionCausalEndpoint.speedBefore (Chronos.DimensionMetricCone.innerSpeed a) p q →
+      Chronos.DimensionCausalEndpoint.chartBefore U (Chronos.DimensionMetricDiamond.metricTimelike G) p q) ∧
+    (Chronos.DimensionCausalEndpoint.chartBefore U (Chronos.DimensionMetricDiamond.metricTimelike G) p q →
+      Chronos.DimensionCausalEndpoint.speedBefore (Chronos.DimensionMetricCone.outerSpeed a) p q)
+Chronos.DimensionMetricDiamond.velocity {n : ℕ} (t : ℝ) (v : Chronos.DimensionMetricDensity.Vec n) :
+  Chronos.DimensionMetricDensity.Vec (n + 1)
+Chronos.DimensionMetricDiamond.velocity_radius {n : ℕ} (t : ℝ) (v : Chronos.DimensionMetricDensity.Vec n) :
+  Chronos.DimensionMetricCone.spatialRadius (Chronos.DimensionMetricDiamond.velocity t v) = ‖v‖
+Chronos.DimensionMetricDiamond.velocity_time {n : ℕ} (t : ℝ) (v : Chronos.DimensionMetricDensity.Vec n) :
+  (Chronos.DimensionMetricDiamond.velocity t v).ofLp 0 = t
+Chronos.DimensionVolumeRatio.comparison_constant (d : ℕ) (ρ : ℝ) (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1) :
+  ∃ k, 1 ≤ k ∧ k ^ 2 = 1 / ρ ^ (3 * d - 2)
+Chronos.DimensionVolumeRatio.dimension_density_ratio_budget (d : ℕ) (hd : 2 ≤ d) (ρ k a b : ℝ) (hρ : 0 < ρ) (hk : 1 ≤ k)
+  (ha : 0 ≤ a) (hb : 0 ≤ b) (hk2 : k ^ 2 = 1 / ρ ^ (3 * d - 2)) (ha2 : a ^ 2 ≤ 1 / ρ ^ d) (hbnd : b ≤ 1 / ρ ^ (d - 1))
+  (lo hi α β : ENNReal) (hlo0 : lo ≠ 0) (hloT : lo ≠ ⊤) (hD : hi / lo ≤ ENNReal.ofReal a)
+  (hV : β / α ≤ ENNReal.ofReal b) : hi * β / (lo * α) ≤ ENNReal.ofReal k
+Chronos.DimensionVolumeRatio.factor_ratio_bound (lo hi α β : ENNReal) (hlo0 : lo ≠ 0) (hloT : lo ≠ ⊤) (a b : ℝ)
+  (ha : 0 ≤ a) (hD : hi / lo ≤ ENNReal.ofReal a) (hV : β / α ≤ ENNReal.ofReal b) :
+  hi * β / (lo * α) ≤ ENNReal.ofReal (a * b)
+Chronos.DimensionVolumeRatio.geometric_ratio_cap (d : ℕ) (hd : 2 ≤ d) (ρ k a b : ℝ) (hρ : 0 < ρ) (hk : 1 ≤ k)
+  (ha : 0 ≤ a) (hb : 0 ≤ b) (hk2 : k ^ 2 = 1 / ρ ^ (3 * d - 2)) (ha2 : a ^ 2 ≤ 1 / ρ ^ d) (hbnd : b ≤ 1 / ρ ^ (d - 1)) :
+  a * b ≤ k
+Chronos.DimensionMetricVolumeBudget.metric_curved_volume_budget.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure (ℝ × E))
+  [μ.IsAddHaarMeasure] (C : Set (ℝ × E)) (a l h : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) (hl : 0 < l) (hh : 0 < h)
+  (hratio : l / h = Chronos.DimensionMetricVolumeBudget.distortion a)
+  (hinner : Chronos.DimensionCausalEndpoint.speedDiamond l ⊆ C)
+  (houter : C ⊆ Chronos.DimensionCausalEndpoint.speedDiamond h) :
+  0 < μ C ∧
+    μ C < ⊤ ∧
+      μ (Chronos.DimensionCausalEndpoint.speedDiamond l) ≤ μ C ∧
+        μ C ≤
+          ENNReal.ofReal (1 / Chronos.DimensionMetricVolumeBudget.distortion a ^ Module.finrank ℝ E) *
+            μ (Chronos.DimensionCausalEndpoint.speedDiamond l)
+Chronos.DimensionMetricVolumeBudget.metric_curved_volume_ratio.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure (ℝ × E))
+  [μ.IsAddHaarMeasure] (C : Set (ℝ × E)) (a l h : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) (hl : 0 < l) (hh : 0 < h)
+  (hratio : l / h = Chronos.DimensionMetricVolumeBudget.distortion a)
+  (hinner : Chronos.DimensionCausalEndpoint.speedDiamond l ⊆ C)
+  (houter : C ⊆ Chronos.DimensionCausalEndpoint.speedDiamond h) :
+  μ C / μ (Chronos.DimensionCausalEndpoint.speedDiamond l) ≤
+    ENNReal.ofReal (1 / Chronos.DimensionMetricVolumeBudget.distortion a ^ Module.finrank ℝ E)
+Chronos.DimensionCausalEndpoint.diamond_sandwich.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (U : Set (ℝ × E)) (T : ℝ × E → ℝ → E → Prop) (lo hi : ℝ) (hU : Convex ℝ U) (hp : (0, 0) ∈ U) (hq : (1, 0) ∈ U)
+  (hcontain : Chronos.DimensionCausalEndpoint.speedDiamond lo ⊆ U)
+  (hinner : ∀ z ∈ U, ∀ (t : ℝ) (v : E), 0 < t → ‖v‖ < lo * t → T z t v)
+  (houter : ∀ z ∈ U, ∀ (t : ℝ) (v : E), 0 < t → T z t v → ‖v‖ < hi * t) :
+  Chronos.DimensionCausalEndpoint.speedDiamond lo ⊆ Chronos.DimensionCausalEndpoint.chartDiamond U T ∧
+    Chronos.DimensionCausalEndpoint.chartDiamond U T ⊆ Chronos.DimensionCausalEndpoint.speedDiamond hi
+ENNReal.div_le_iff {x y z : ENNReal} (h1 : y ≠ 0) (h2 : y ≠ ⊤) : x / y ≤ z ↔ x ≤ z * y
+ENNReal.ofReal_mul {p q : ℝ} (hp : 0 ≤ p) : ENNReal.ofReal (p * q) = ENNReal.ofReal p * ENNReal.ofReal q
+ENNReal.div_mul_cancel {a b : ENNReal} (ha₀ : a ≠ 0) (ha : a ≠ ⊤) : b / a * a = b
+ENNReal.mul_div_cancel_right {a b : ENNReal} (hb₀ : b ≠ 0) (hb : b ≠ ⊤) : a * b / b = a
+Real.sq_sqrt {x : ℝ} (h : 0 ≤ x) : √x ^ 2 = x
+Real.sqrt_pos.mpr : 0 < ?m.1 → 0 < √?m.1
+Real.sqrt_le_sqrt {x y : ℝ} (h : x ≤ y) : √x ≤ √y
+Real.sqrt_div {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : √(x / y) = √x / √y
+Real.sqrt_mul {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : √(x * y) = √x * √y
+Module.finrank_prod.{u, v, v'} {R : Type u} {M : Type v} {M' : Type v'} [Semiring R] [AddCommMonoid M]
+  [AddCommMonoid M'] [Module R M] [Module R M'] [StrongRankCondition R] [Module.Free R M] [Module.Free R M']
+  [Module.Finite R M] [Module.Finite R M'] : Module.finrank R (M × M') = Module.finrank R M + Module.finrank R M'

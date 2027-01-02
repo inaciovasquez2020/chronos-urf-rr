@@ -1,0 +1,10 @@
+DimensionIntrinsicDiamond.lean:48:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+DimensionIntrinsicDiamond.lean:48:6: warning: 'exact?' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Chronos.DimensionIntrinsicDiamond.finite_iid_full_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronos.DimensionIntrinsicDiamond.intrinsic_failure_on_diamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

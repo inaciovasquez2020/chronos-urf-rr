@@ -1,0 +1,16 @@
+/Volumes/ResearchSSD/Research/chronos-d34.5vcpZdFY/DimensionMeasureReflection.lean:24:26: error: Application type mismatch: The argument
+  MeasurableSet.diff hA hB
+has type
+  MeasurableSet (A \ B)
+but is expected to have type
+  NullMeasurableSet (A \ B) μ
+in the application
+  MeasurePreserving.measure_preimage hf (MeasurableSet.diff hA hB)
+'Chronos.DimensionMeasureReflection.reflection_difference_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Chronos.DimensionMeasureReflection.reflection_overlap_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

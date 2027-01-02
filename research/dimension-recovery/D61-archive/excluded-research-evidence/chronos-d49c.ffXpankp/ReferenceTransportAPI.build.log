@@ -1,0 +1,30 @@
+@map_apply : ∀ {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : Measure α}
+  {f : α → β}, Measurable f → ∀ {s : Set β}, MeasurableSet s → (map f μ) s = μ (f ⁻¹' s)
+@Measure.map_smul : ∀ {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {R : Type u_3}
+  [inst : SMul R ℝ≥0∞] [inst_1 : IsScalarTower R ℝ≥0∞ ℝ≥0∞] (c : R) (μ : Measure α) (f : α → β),
+  map f (c • μ) = c • map f μ
+@map_mono : ∀ {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {μ ν : Measure α}
+  {f : α → β}, μ ≤ ν → Measurable f → map f μ ≤ map f ν
+@Measure.restrict_apply : ∀ {α : Type u_1} {m0 : MeasurableSpace α} {μ : Measure α} {s t : Set α},
+  MeasurableSet t → (μ.restrict s) t = μ (t ∩ s)
+@addHaar_preimage_linearMap : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure]
+  {f : E →ₗ[ℝ] E}, LinearMap.det f ≠ 0 → ∀ (s : Set E), μ (⇑f ⁻¹' s) = ENNReal.ofReal |(LinearMap.det f)⁻¹| * μ s
+@LinearMap.continuous_of_finiteDimensional : ∀ {𝕜 : Type u_1} [hnorm : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst : AddCommGroup E] [inst_1 : Module 𝕜 E] [inst_2 : TopologicalSpace E] [IsTopologicalAddGroup E]
+  [ContinuousSMul 𝕜 E] {F' : Type u_3} [inst_5 : AddCommGroup F'] [inst_6 : Module 𝕜 F'] [inst_7 : TopologicalSpace F']
+  [IsTopologicalAddGroup F'] [ContinuousSMul 𝕜 F'] [CompleteSpace 𝕜] [T2Space E] [FiniteDimensional 𝕜 E]
+  (f : E →ₗ[𝕜] F'), Continuous ⇑f
+@Chronos.DimensionReferenceVolume.inverse_preimage : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (c : ℝ),
+  0 < c →
+    ⇑(Chronos.DimensionReferenceDilation.dilationLinear c⁻¹) ⁻¹' Chronos.DimensionCausalEndpoint.speedDiamond 1 =
+      Chronos.DimensionCausalEndpoint.speedDiamond c
+@Chronos.DimensionReferenceVolume.inverse_det_factor : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] (c : ℝ),
+  0 < c → |(LinearMap.det (Chronos.DimensionReferenceDilation.dilationLinear c⁻¹))⁻¹| = c ^ Module.finrank ℝ E
+@Chronos.DimensionReferenceVolume.inverse_det_ne_zero : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] (c : ℝ),
+  0 < c → LinearMap.det (Chronos.DimensionReferenceDilation.dilationLinear c⁻¹) ≠ 0
+@Chronos.DimensionNormalizedVolume.restore_normalization : ∀ {X : Type u_1} [inst : MeasurableSpace X] (m : Measure X),
+  m univ ≠ 0 → m univ ≠ ∞ → m univ • Chronos.DimensionNormalizedVolume.normalizeMeasure m = m
